@@ -8,6 +8,6 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("libicon.png")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("temple-of-books-6.jpg")]
 
 

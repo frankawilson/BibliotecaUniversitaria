@@ -97,5 +97,11 @@
   <ItemGroup>
     <Resource Include="libIcon.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="classic-library-study-stockcake.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="temple-of-books-6.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

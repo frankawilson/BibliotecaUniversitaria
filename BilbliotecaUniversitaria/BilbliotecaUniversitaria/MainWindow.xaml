@@ -5,28 +5,234 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BilbliotecaUniversitaria"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <Rectangle x:Name="LeftBox" HorizontalAlignment="Left" Height="768" Fill="DarkCyan" Stroke="Black" VerticalAlignment="Top" Width="120" Cursor="AppStarting"/>
+        Title="Biblioteca Universitaria" Height="650" Width="900">
+    <Grid x:Name="Main_Window">
+        <Image x:Name="IMG_Backgroud" HorizontalAlignment="Center" Height="646" VerticalAlignment="Center" Width="900" Source="/temple-of-books-6.jpg" Stretch="Fill" StretchDirection="DownOnly" Opacity="0.5"/>
+        <TextBox x:Name="txtBuscar"
+                 TextChanged="txtBuscar_TextChanged" 
+                 GotFocus="txtBuscar_GotFocus"
+                 LostFocus="txtBuscar_LostFocus"
+                 Margin="200,10,347,554"
+                 BorderThickness="5"
+                 BorderBrush="DarkCyan"
+                 Background="Transparent"
+                 VerticalContentAlignment="Center"
+                 Foreground="Black"
+                 FontSize="14"/>
 
-        <Label x:Name="TxtTSGBU" Content="SGBU" FontSize="24" Foreground="White" FontWeight="Bold" HorizontalAlignment="Left" Margin="41,-4,0,0" VerticalAlignment="Top" Height="36" Width="76"/>
-        <Label x:Name="TxtTitulo" Content="Biblioteca Universitaria" FontSize="9.5" Foreground="White" FontWeight="Bold" HorizontalAlignment="Left" Margin="0,29,0,0" VerticalAlignment="Top" Height="22" Width="117"/>
-        <Label Content="MENU PRINCIPAL" FontSize="10" Foreground="White" HorizontalContentAlignment="Center" HorizontalAlignment="Left" Margin="4,56,0,0" VerticalAlignment="Top" Width="106"/>
-        <Button x:Name="btnInicio" Content="Inicio" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="White" VerticalAlignment="Top" FontSize="8" Width="113" Click="btnInicio_Click" RenderTransformOrigin="0.5,0.5" Background="DarkCyan" Foreground="White" HorizontalAlignment="Left" Height="20" Margin="4,79,0,0"/>
-        <Image HorizontalAlignment="Left" Height="36" Margin="4,4,0,0" VerticalAlignment="Top" Width="37" Source="/libIcon.png"/>
-        <!--Grid.ColumnDefinitions>
-            <ColumnDefinition Width="120"/>
-            <ColumnDefinition Width="20"/>
+        <Rectangle x:Name="LeftBox" HorizontalAlignment="Left" Height="634" Fill="DarkCyan"  
+                   VerticalAlignment="Top" Width="168" Cursor="AppStarting" Margin="1,-1,0,0"/>
+        <Image HorizontalAlignment="Left" Height="60" Margin="5,6,0,0" VerticalAlignment="Top" Width="61" Source="/libIcon.png"/>
 
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="100"/>
-            <RowDefinition Height="20"/>
-            <RowDefinition Height="20"/>
-            <RowDefinition Height="20"/>
-            <RowDefinition Height="20"/>
+        <Label x:Name="TxtTSGBU" Content="SGBU" FontSize="30" Foreground="White" FontWeight="Bold" 
+               HorizontalAlignment="Left" Margin="64,1,0,0" VerticalAlignment="Top" Height="44" Width="89"/>
+        <Label x:Name="TxtTitulo" Content="Biblioteca Universitaria" FontSize="12" Foreground="White" 
+               FontWeight="Bold" HorizontalAlignment="Left" Margin="18,45,0,0" VerticalAlignment="Top" Height="27" Width="152" RenderTransformOrigin="0.5,0.5">
+            <Label.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform AngleY="0.477"/>
+                    <RotateTransform/>
+                    <TranslateTransform Y="0.492"/>
+                </TransformGroup>
+            </Label.RenderTransform>
+        </Label>
+        <Label Content="MENU PRINCIPAL" FontSize="10" Foreground="White" HorizontalContentAlignment="Left" 
+               HorizontalAlignment="Left" Margin="8,68,0,0" VerticalAlignment="Top" Width="106"/>
+        <!--Botones-->
+        <Button x:Name="btnInicio" Content="Inicio" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1" 
+                BorderBrush="White" VerticalAlignment="Top" FontSize="12"  Click="btnInicio_Click" 
+                RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left"
+                Height="30"  Width="140" Margin="13,91,0,0">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkCyan"/>
+                    <GradientStop Color="#FF22EDDF" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+        <Button x:Name="btnCatalogo" Content="Catálogo" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+                BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" 
+                Foreground="White" HorizontalAlignment="Left" Click="btnCatalogo_Click" 
+                Height="30"  Width="140" Margin="13,148,0,0">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkCyan"/>
+                    <GradientStop Color="#FF22EDDF" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
 
+        <Button x:Name="btnUsuarios" Content="Usuarios" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+         BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" 
+         Foreground="White" HorizontalAlignment="Left" Click="btnUsuarios_Click" 
+         Height="30"  Width="140" Margin="13,206,0,0">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkCyan"/>
+                    <GradientStop Color="#FF22EDDF" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
 
-        </Grid.RowDefinitions-->
+        <Button x:Name="btnPréstamos" Content="Préstamos" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+         BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" 
+         Foreground="White" HorizontalAlignment="Left" Click="btnPréstamos_Click" 
+         Height="30"  Width="140" Margin="13,266,0,0">
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkCyan"/>
+                    <GradientStop Color="#FF22EDDF" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+        <Button x:Name="btnMultas" Content="Multas" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+            BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" 
+            Foreground="White" HorizontalAlignment="Left" Click="btnMultas_Click" 
+            Height="30"  Width="140" Margin="13,325,0,0">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkCyan"/>
+                    <GradientStop Color="#FF22EDDF" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+
+        </Button>
+        <Button x:Name="btnReportes" Content="Reportes" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+            BorderBrush="White" VerticalAlignment="Top" FontSize="12                 " RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left" Click="btnReportes_Click" 
+            Height="30"  Width="140" Margin="13,384,0,0">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkCyan"/>
+                    <GradientStop Color="#FF22EDDF" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+        <!--Fin botones/-->
+
+        <Label x:Name="Sistema" Content="SISTEMA" FontSize="10" Foreground="LightSeaGreen"  HorizontalContentAlignment="Left" 
+            HorizontalAlignment="Left" Margin="13,463,0,0" VerticalAlignment="Top" Width="106" FontWeight="Bold"/>
+        <Button x:Name="btnConfiguración" Content="Configuración" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+            BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left" Click="btnConfiguración_Click" 
+            Height="30"  Width="140" Margin="13,486,0,0" Background="DarkCyan">
+
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+        <Button x:Name="btnSalir" Content="Salir" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+            BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left" Click="btnSalir_Click" 
+            Height="30"  Width="140" Margin="13,542,0,0" Background="DarkCyan">
+
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+
+        <DataGrid x:Name="dgPrestamos"
+          AutoGenerateColumns="False"          
+          Margin="244,367,68,10"
+          Background="Transparent"
+          RowBackground="#F3F4F6"
+          AlternatingRowBackground="White" HorizontalGridLinesBrush="#FF034E45"
+          HeadersVisibility="Column"
+          RowHeaderWidth="0" SelectionChanged="dgPrestamos_SelectionChanged"
+          CanUserAddRows="False">
+
+            <!-- Header Style -->
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="Background" Value="DarkCyan"/>
+                    <Setter Property="Foreground" Value="GhostWhite"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <!-- Cell Style -->
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="Background" Value="#F3F4F6"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                    <Setter Property="BorderBrush" Value="DarkCyan"/>
+                </Style>
+            </DataGrid.CellStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Usuario"
+                            Binding="{Binding Usuario}"
+                            Width="*"/>
+
+                <DataGridTextColumn Header="Libro"
+                            Binding="{Binding Libro}"
+                            Width="*"/>
+                <DataGridTextColumn Header="ISBN"
+                            Binding="{Binding ISBN}"
+                            Width="*" />
+
+                <DataGridTextColumn Header="Vencimiento"
+                            Binding="{Binding Vencimiento}"
+                            Width="*"/>
+
+                <DataGridTextColumn Header="Estado"
+                            Binding="{Binding Estado}"
+                            Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBox x:Name="TXTBoxPrestados" HorizontalAlignment="Left" Margin="244,151,0,0" TextWrapping="Wrap" Text="📖Libros Prestados:" 
+                 VerticalAlignment="Top" Width="250" TextChanged="TextBox_TextChanged" Height="130" FontSize="16">
+            <TextBox.Effect>
+                <DropShadowEffect/>
+            </TextBox.Effect>
+        </TextBox>
+        <TextBox x:Name="TXTBoxVencidos" HorizontalAlignment="Left" Margin="582,148,0,0" TextWrapping="Wrap" Text="⚠️Préstamos Vencidos:" 
+            VerticalAlignment="Top" Width="250" TextChanged="TextBox_TextChanged" Height="130" FontSize="16">
+            <TextBox.Effect>
+                <DropShadowEffect/>
+            </TextBox.Effect>
+        </TextBox>
+        <Label x:Name="TxtPrestamos" Content="Panel de prestamos" FontSize="12" Foreground="#FF121111" 
+            FontWeight="Bold" HorizontalAlignment="Left" Margin="203,89,0,0" VerticalAlignment="Top" Height="27" Width="152" RenderTransformOrigin="0.5,0.5">
+            <Label.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform AngleY="0.477"/>
+                    <RotateTransform/>
+                    <TranslateTransform Y="0.492"/>
+                </TransformGroup>
+            </Label.RenderTransform>
+        </Label>
+        <Label x:Name="TxtBienvenida" Content="Bienvenido(a) Usuario" FontSize="24" Foreground="DarkCyan" 
+            FontWeight="Bold" HorizontalAlignment="Left" Margin="204,112,0,0" VerticalAlignment="Top" Height="50" Width="307" RenderTransformOrigin="0.5,0.5">
+            <Label.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform AngleY="0.477"/>
+                    <RotateTransform/>
+                    <TranslateTransform Y="0.492"/>
+                </TransformGroup>
+            </Label.RenderTransform>
+        </Label>
+
     </Grid>
+
+
 </Window>
