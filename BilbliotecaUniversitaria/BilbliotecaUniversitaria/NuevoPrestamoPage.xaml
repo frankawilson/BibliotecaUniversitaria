@@ -1,0 +1,45 @@
+﻿<Page x:Class="BilbliotecaUniversitaria.NuevoPrestamoPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:local="clr-namespace:BilbliotecaUniversitaria"
+      mc:Ignorable="d">
+
+        <!--Menu Principal-->
+        <Grid x:Name="Prestamos">
+          
+        <StackPanel Margin="4,200,0,0"
+            Width="400"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+
+            <TextBlock Text="Nuevo Préstamo"
+                       FontSize="24"
+                       Foreground="Cyan"
+                       FontWeight="Bold"/>
+
+            <Label Content="Usuario"
+                   Foreground="Cyan"/>
+            <TextBox x:Name="txtUsuario"/>
+            <Label Content="Libro"
+                       Foreground="Cyan"/>
+            <TextBox x:Name="txtLibro"/>
+
+                <Label Content="ISBN"
+                       Foreground="Cyan"/>
+                <TextBox x:Name="txtISBN"/>
+
+            <Button Content="Guardar"
+                    Width="120"
+                    Margin="0,20,0,0"
+                  Click="btnGuardar_Click"/>
+        </StackPanel>
+            
+            
+
+        </Grid>
+</Page>
+
+
+   
