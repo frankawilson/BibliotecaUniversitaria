@@ -4,9 +4,7 @@
         Title="Iniciar Sesión"
         Height="650"
         Width="900">
-   
         
-
     <Grid>
         <!--Imagen de fondo-->
         <Image x:Name="IMG_Backgroud" HorizontalAlignment="Center" Height="646" VerticalAlignment="Center" Width="900" Source="/temple-of-books-6.jpg" Stretch="Fill" StretchDirection="DownOnly" Opacity="0.5"/>

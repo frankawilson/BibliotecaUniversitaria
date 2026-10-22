@@ -51,12 +51,10 @@ namespace BilbliotecaUniversitaria
                 if (existe > 0)
                 {
                     ///Usuario autenticado correctamente -->
-                    //MainWindow ventana = new MainWindow();
-                    //ventana.Show();
+                    PrestamosAdminWindow login = new PrestamosAdminWindow();
+                    login.Show();
 
-                    //Window.GetWindow(this).Close();
-                    MessageBox.Show(
-                        "Login exitoso! Bienvenido (a)");
+                    this.Close();
                 }
                 else
                 {
