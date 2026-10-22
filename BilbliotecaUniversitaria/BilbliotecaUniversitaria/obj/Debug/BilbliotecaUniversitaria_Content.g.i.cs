@@ -8,6 +8,6 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("temple-of-books-6.jpg")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("libvideo.mp4")]
 
 

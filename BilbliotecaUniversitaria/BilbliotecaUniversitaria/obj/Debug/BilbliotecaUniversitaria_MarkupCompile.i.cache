@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\App.xaml
-31931368323
-
-8-1874178779
+6-488643463
+11701499425
+11-225060097
 51-1484050972
-MainWindow.xaml;NuevoPrestamoPage.xaml;PrestamosPage.xaml;
+HomeLoginWindow.xaml;LibrosPage.xaml;LoginPage.xaml;MainWindow.xaml;NuevoPrestamoPage.xaml;PrestamosPage.xaml;
 
-True
+False
 

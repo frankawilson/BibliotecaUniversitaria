@@ -1,59 +1,99 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.Data.SqlClient;
+using System;
+using System.Data;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using Microsoft.Data.SqlClient;
 
 namespace BilbliotecaUniversitaria
 {
-    /// <summary>
-    /// Interaction logic for NuevoPrestamoPage.xaml
-    /// </summary>
     public partial class NuevoPrestamoPage : Page
     {
-        // Cadena de conexión
         private string conexion =
-        "Server=localhost;Database=BibliotecaDB;Trusted_Connection=True;TrustServerCertificate=True;";
+            "Server=localhost;Database=BibliotecaDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        public NuevoPrestamoPage()
+        private int idLibro;
+
+        public NuevoPrestamoPage(int libroId, string titulo)
         {
             InitializeComponent();
+
+            idLibro = libroId;
+            txtLibro.Text = titulo;
+
+            CargarUsuarios();
         }
 
-        private void btnGuardar_Click(object sender, RoutedEventArgs e)
+        private void CargarUsuarios()
         {
-            MessageBox.Show("Préstamo guardado");
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                SqlDataAdapter da = new SqlDataAdapter(
+                    "SELECT IdUsuario, Nombre FROM Usuarios",
+                    cn);
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                cmbUsuarios.ItemsSource = dt.DefaultView;
+                cmbUsuarios.DisplayMemberPath = "Nombre";
+                cmbUsuarios.SelectedValuePath = "IdUsuario";
+            }
         }
 
-        
-
-        private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
+        private void GuardarPrestamo_Click(
+            object sender,
+            RoutedEventArgs e)
         {
+            if (cmbUsuarios.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione un usuario.");
+                return;
+            }
+
+            int idUsuario =
+                Convert.ToInt32(cmbUsuarios.SelectedValue);
+
+            using (SqlConnection cn =
+                   new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string sql = @"
+                INSERT INTO Prestamos
+                (
+                    IdUsuario,
+                    IdLibro,
+                    FechaPrestamo,
+                    FechaVencimiento,
+                    Estado
+                )
+                VALUES
+                (
+                    @IdUsuario,
+                    @IdLibro,
+                    GETDATE(),
+                    DATEADD(DAY,7,GETDATE()),
+                    'Activo'
+                )";
+
+                SqlCommand cmd =
+                    new SqlCommand(sql, cn);
+
+                cmd.Parameters.AddWithValue(
+                    "@IdUsuario",
+                    idUsuario);
+
+                cmd.Parameters.AddWithValue(
+                    "@IdLibro",
+                    idLibro);
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show(
+                    "Préstamo registrado correctamente.");
+            }
         }
-        private void btnInicio_Click(object sender, RoutedEventArgs e) { }
-
-        private void btnCatalogo_Click(object sender, RoutedEventArgs e) { }
-
-        private void btnUsuarios_Click(object sender, RoutedEventArgs e) { }
-
-        private void btnPréstamos_Click(object sender, RoutedEventArgs e) { }
-
-        private void btnMultas_Click(object sender, RoutedEventArgs e) { }
-
-        private void btnReportes_Click(object sender, RoutedEventArgs e) { }
-
-        private void btnConfiguración_Click(object sender, RoutedEventArgs e) { }
-
-        private void btnSalir_Click(object sender, RoutedEventArgs e) { }
     }
 }

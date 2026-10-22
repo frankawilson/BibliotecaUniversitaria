@@ -1,0 +1,156 @@
+﻿<Window  x:Class="BilbliotecaUniversitaria.HomeLoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Iniciar Sesión"
+        Height="650"
+        Width="900">
+   
+        
+
+    <Grid>
+        <!--Imagen de fondo-->
+        <Image x:Name="IMG_Backgroud" HorizontalAlignment="Center" Height="646" VerticalAlignment="Center" Width="900" Source="/temple-of-books-6.jpg" Stretch="Fill" StretchDirection="DownOnly" Opacity="0.5"/>
+
+
+        <!-- Menú lateral -->
+        <Rectangle x:Name="LeftBox"
+                   Fill="DarkCyan"
+                   Width="168"
+                   HorizontalAlignment="Left"/>
+
+        <!-- Logo -->
+        <Image Source="/libIcon.png"
+               Width="61"
+               Height="60"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"
+               Margin="5,6,0,0"/>
+
+        <!-- Texto lateral -->
+        <Label Content="SGBU"
+               FontSize="30"
+               FontWeight="Bold"
+               Foreground="White"
+               Margin="64,1,0,0"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"/>
+
+        <Label Content="Biblioteca Universitaria"
+               FontSize="12"
+               FontWeight="Bold"
+               Foreground="White"
+               Margin="18,45,0,0"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"/>
+
+        <!-- Títulos principales -->
+        <Label Content="SGBU"
+               FontSize="36"
+               FontWeight="Bold"
+               Foreground="DarkCyan"
+               Margin="202,18,0,0"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"/>
+
+        <Label Content="Biblioteca Universitaria"
+               FontSize="24"
+               FontWeight="Bold"
+               Foreground="DarkCyan"
+               Margin="302,69,0,0"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"/>
+
+        <Label Content="Bienvenido(a)!"
+               FontSize="24"
+               FontWeight="Bold"
+               Foreground="DarkCyan"
+               Margin="204,112,0,0"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"/>
+
+        <!-- Formulario Login -->
+        <Border Width="400"
+                Height="280"
+                BorderBrush="DarkCyan"
+                BorderThickness="2"
+                CornerRadius="10"
+                Background="White"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <StackPanel Margin="20">
+
+                <TextBlock Text="Iniciar Sesión"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="DarkCyan"
+                           
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Correo"
+                           Margin="0,20,0,5"
+                           />
+
+                <TextBox x:Name="txtCorreo"
+                         Height="30"
+                         VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Contraseña"
+                           Margin="0,15,0,5"/>
+
+                <PasswordBox x:Name="txtPassword"
+                             Height="30"
+                             VerticalContentAlignment="Center"/>
+
+
+                <!-- Botones -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,25,0,0">
+
+                    <Button x:Name="btnIngresar"
+                            Content="Ingresar"
+                            Width="140"
+                            Height="35"
+                            Margin="0,0,15,0"
+                            Click="btnIngresar_Click"
+                            Foreground="White">
+
+                        <Button.Background>
+                            <LinearGradientBrush EndPoint="0.5,1"
+                                                 StartPoint="0.5,0">
+                                <GradientStop Color="DarkCyan"/>
+                                <GradientStop Color="#FF22EDDF"
+                                              Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+
+                    </Button>
+
+                    <Button x:Name="btnRegistrarse"
+                            Content="Registrarse"
+                            Width="140"
+                            Height="35"
+                            Click="btnRegistrarse_Click"
+                            Foreground="White">
+
+                        <Button.Background>
+                            <LinearGradientBrush EndPoint="0.5,1"
+                                                 StartPoint="0.5,0">
+                                <GradientStop Color="DarkCyan"/>
+                                <GradientStop Color="#FF22EDDF"
+                                              Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+
+                    </Button>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</Window>
