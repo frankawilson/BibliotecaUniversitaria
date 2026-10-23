@@ -202,7 +202,7 @@
 
         </Border>
 
-        <!--
+        
         <TextBox x:Name="TXTBoxVencidos" HorizontalAlignment="Left" Margin="440,151,0,0" TextWrapping="Wrap" 
                  Text="⚠️Préstamos Vencidos:" Foreground="DarkCyan" VerticalAlignment="Top" Width="180" 
                  TextChanged="TextBox_TextChanged" Height="46" FontSize="16">
@@ -210,8 +210,8 @@
                 <DropShadowEffect/>
             </TextBox.Effect>
         </TextBox> 
-        -->
-        <!--<Label x:Name="TxtPrestamos" Content="Panel de prestamos" FontSize="12" Foreground="#FF121111" 
+       
+        <Label x:Name="TxtPrestamos" Content="Panel de prestamos" FontSize="12" Foreground="#FF121111" 
             FontWeight="Bold" HorizontalAlignment="Left" Margin="203,89,0,0" VerticalAlignment="Top" Height="27" Width="152" RenderTransformOrigin="0.5,0.5">
             <Label.RenderTransform>
                 <TransformGroup>
@@ -221,7 +221,8 @@
                     <TranslateTransform Y="0.492"/>
                 </TransformGroup>
             </Label.RenderTransform>
-        </Label>-->
+        </Label>
+		
         <Label x:Name="TxtBienvenida" Content="Bienvenido(a) Usuario" FontSize="24" Foreground="DarkCyan" 
             FontWeight="Bold" HorizontalAlignment="Left" Margin="204,112,0,0" VerticalAlignment="Top" Height="50" Width="307" RenderTransformOrigin="0.5,0.5">
             <Label.RenderTransform>

@@ -31,8 +31,12 @@
         <Image HorizontalAlignment="Left" Height="60" Margin="5,6,0,0" VerticalAlignment="Top" 
            Width="61" Source="/libIcon.png"/>
 
-        <!--Texto del Menu Principal-->
-        <Label x:Name="TxtTSGBU" Content="SGBU" FontSize="30" Foreground="White" FontWeight="Bold" 
+        <!--Texto SGBU-->
+        <Label x:Name="TxtTSGBU" 
+               Content="SGBU" 
+               FontSize="30" 
+               Foreground="White" 
+               FontWeight="Bold" 
            HorizontalAlignment="Left" Margin="64,1,0,0" VerticalAlignment="Top" Height="44" Width="89"/>
         <Label x:Name="TxtMenuPrincipal" Content="MENU PRINCIPAL" FontSize="10" Foreground="LightSeaGreen"  HorizontalContentAlignment="Left" 
             HorizontalAlignment="Left" Margin="10,68,0,0" VerticalAlignment="Top" Width="106" FontWeight="Bold"/>
@@ -158,167 +162,165 @@
         </Button>
         <!--Fin botones/-->
 
-        <!--Espacio Principal/-->
+        <!--Grid Principal/-->
+        <!--Prestamos/Preastamos vencidos/-->
 
-        <TextBlock x:Name="TXTBoxPrestados"
-                   FontSize="16"
-                   FontWeight="Bold"
-                   TextAlignment="Center"
-                   HorizontalAlignment="Left"
-                   VerticalAlignment="Top"
-                   Margin="244,151,0,0"/>
-
+        <!-- Libros Prestados -->
         <Border Width="180"
-                Height="100"
-                Background="White"
-                BorderBrush="DarkCyan"
-                BorderThickness="2"
-                CornerRadius="10"
-                Margin="244,151,0,0"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top">        
+        Height="100"
+        Background="White"
+        BorderBrush="DarkCyan"
+        BorderThickness="2"
+        CornerRadius="10"
+        Margin="244,151,0,0"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top">
 
             <StackPanel VerticalAlignment="Center">
 
                 <TextBlock Text="📖 Libros Prestados"
-               Foreground="DarkCyan"
-               FontSize="16"
-               FontWeight="Bold"
-               TextAlignment="Center"
-               Margin="0,10,0,5"/>
+                   Foreground="DarkCyan"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   TextAlignment="Center"
+                   Margin="0,10,0,5"/>
 
                 <TextBlock x:Name="txtCantidadPrestados"
-               Text="0"
-               Foreground="Green"
-               FontSize="32"
-               FontWeight="Bold"
-               TextAlignment="Center"/>
+                   Text="0"
+                   Foreground="Green"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   TextAlignment="Center"/>
 
             </StackPanel>
 
         </Border>
 
-        <TextBox x:Name="TXTBoxVencidos" 
-                HorizontalAlignment="Left" 
-                Margin="530,155,0,0" 
-                TextWrapping="Wrap" 
-                Text="⚠️Préstamos Vencidos:" 
-                Foreground="DarkCyan" 
-                VerticalAlignment="Top" 
-                Width="180" 
-                TextChanged="TextBox_TextChanged" 
-                Height="46" 
-                FontSize="16">
-            <TextBox.Effect>
-                <DropShadowEffect/>
-            </TextBox.Effect>
-        </TextBox>
+        <!-- Libros Vencidos -->
+        <Border Width="180"
+        Height="100"
+        Background="White"
+        BorderBrush="DarkCyan"
+        BorderThickness="2"
+        CornerRadius="10"
+        Margin="450,151,0,0"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top">
 
-        <Label x:Name="TxtPrestamos" 
-               Content="Panel de prestamos" FontSize="18" Foreground="#FF121111" 
-        FontWeight="Bold" HorizontalAlignment="Left" Margin="203,90,0,0" VerticalAlignment="Top" Height="36" Width="305" RenderTransformOrigin="0.5,0.5">
-            <Label.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform AngleY="0.477"/>
-                    <RotateTransform/>
-                    <TranslateTransform Y="0.492"/>
-                </TransformGroup>
-            </Label.RenderTransform>
-        </Label>
+            <StackPanel VerticalAlignment="Center">
 
-        <Label x:Name="TxtBienvenida" Content="Bienvenido(a) Usuario" FontSize="24" Foreground="DarkCyan" 
-        FontWeight="Bold" HorizontalAlignment="Left" Margin="204,112,0,0" VerticalAlignment="Top" Height="50" Width="307" RenderTransformOrigin="0.5,0.5">
-            <Label.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform AngleY="0.477"/>
-                    <RotateTransform/>
-                    <TranslateTransform Y="0.492"/>
-                </TransformGroup>
-            </Label.RenderTransform>
-        </Label>
+                <TextBlock Text="⚠️ Libros Vencidos"
+                   Foreground="DarkCyan"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   TextAlignment="Center"
+                   Margin="0,10,0,5"/>
+
+                <TextBlock x:Name="txtCantidadVencidos"
+                   Text="0"
+                   Foreground="Red"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   TextAlignment="Center"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <!--Texto Panel de Prestamos-->
+        <Border x:Name="BordePrestamos"
+                Width="700"
+                Background="White"
+                BorderBrush="DarkCyan"
+                BorderThickness="2"
+                CornerRadius="10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="180,268,0,0">
 
         <DataGrid x:Name="dgPrestamos"
-          Margin="180,268,20,27"
-          AutoGenerateColumns="False"
-          CanUserAddRows="False"
-          RowHeaderWidth="0">
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  RowHeaderWidth="0"
+                  BorderThickness="0"
+                 Height="Auto"
+                 VerticalAlignment="Top"
+                 MinHeight="0">
+        <!-- Encabezados -->
+        <DataGrid.ColumnHeaderStyle>
+            <Style TargetType="DataGridColumnHeader">
+                <Setter Property="Background" Value="DarkCyan"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Height" Value="40"/>
+            </Style>
+        </DataGrid.ColumnHeaderStyle>
 
-            <!-- Encabezados -->
-            <DataGrid.ColumnHeaderStyle>
-                <Style TargetType="DataGridColumnHeader">
-                    <Setter Property="Background" Value="DarkCyan"/>
-                    <Setter Property="Foreground" Value="White"/>
-                    <Setter Property="FontWeight" Value="Bold"/>
-                    <Setter Property="FontSize" Value="14"/>
-                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                    <Setter Property="VerticalContentAlignment" Value="Center"/>
-                    <Setter Property="Height" Value="40"/>
-                </Style>
-            </DataGrid.ColumnHeaderStyle>
+        <!-- Celdas -->
+        <DataGrid.CellStyle>
+            <Style TargetType="DataGridCell">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="BorderBrush" Value="DarkCyan"/>
+                <Setter Property="Foreground" Value="DarkCyan"/>
+                <Setter Property="Padding" Value="10,5"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+        </DataGrid.CellStyle>
 
-            <!-- Celdas -->
-            <DataGrid.CellStyle>
-                <Style TargetType="DataGridCell">
-                    <Setter Property="Background" Value="White"/>
-                    <Setter Property="BorderBrush" Value="DarkCyan"/>
-                    <Setter Property="Foreground" Value="DarkCyan"/>
-                    <Setter Property="Padding" Value="10,5"/>
-                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                    <Setter Property="VerticalContentAlignment" Value="Center"/>
-                </Style>
-            </DataGrid.CellStyle>
+        <DataGrid.Columns>
 
-            <DataGrid.Columns>
+            <DataGridTextColumn Header="ID"
+                                Binding="{Binding IdPrestamo}"
+                                Width="60"/>
 
-                <DataGridTextColumn Header="ID"
-                        Binding="{Binding IdPrestamo}"
-                        Width="*"/>
+            <DataGridTextColumn Header="Usuario"
+                                Binding="{Binding Usuario}"
+                                Width="*"/>
 
-                <DataGridTextColumn Header="Usuario"
-                        Binding="{Binding Usuario}"
-                        Width="*"/>
+            <DataGridTextColumn Header="Libro"
+                                Binding="{Binding Libro}"
+                                Width="*"/>
 
-                <DataGridTextColumn Header="Libro"
-                        Binding="{Binding Libro}"
-                        Width="*"/>
+            <DataGridTextColumn Header="Fecha Préstamo"
+                                Binding="{Binding FechaPrestamo}"
+                                Width="*"/>
 
-                <DataGridTextColumn Header="Fecha Préstamo"
-                        Binding="{Binding FechaPrestamo}"
-                        Width="*"/>
+            <DataGridTextColumn Header="Fecha Vencimiento"
+                                Binding="{Binding FechaVencimiento}"
+                                Width="*"/>
 
-                <DataGridTextColumn Header="Fecha Vencimiento"
-                        Binding="{Binding FechaVencimiento}"
-                        Width="*"/>
+            <DataGridTextColumn Header="Estado"
+                                Binding="{Binding Estado}"
+                                Width="90"/>
 
-                <DataGridTextColumn Header="Estado"
-                        Binding="{Binding Estado}"
-                        Width="*"/>
+            <DataGridTemplateColumn Header="Acciones"
+                                    Width="120">
 
-                <DataGridTemplateColumn Header="Acciones"
-                            Width="120">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
 
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center">
 
-                            <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Center">
+                            <Button Content="🔄 Devolver"
+                                    Margin="2"
+                                    Click="Devolver_Click"/>
 
-                                <Button Content="🔄 Devolver"
-                            Margin="2"
-                            Click="Devolver_Click"/>
+                        </StackPanel>
 
-                            </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
 
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                </DataGridTemplateColumn>
-           
-            </DataGrid.Columns>
+                </DataGrid.Columns>
 
-        </DataGrid>
-    </Grid>
-    <!--Espacio Principal/-->
+            </DataGrid>
+
+        </Border>
+     </Grid>
 </Window>

@@ -22,6 +22,7 @@ namespace BilbliotecaUniversitaria
 
             CargarPrestamos();
             CargarCantidadPrestamos();
+            AjustarAlturaTabla();
         }
 
         private void CargarPrestamos()
@@ -120,8 +121,15 @@ namespace BilbliotecaUniversitaria
 
             if (vista != null)
             {
+                string texto = txtBuscar.Text.Replace("'", "''");
+
                 vista.RowFilter =
-                    $"Convert(IdPrestamo, 'System.String') LIKE '%{txtBuscar.Text}%'";
+                    $"Convert(IdPrestamo,'System.String') LIKE '%{texto}%' " +
+                    $"OR Usuario LIKE '%{texto}%' " +
+                    $"OR Libro LIKE '%{texto}%'";
+                    
+                AjustarAlturaTabla();
+
             }
         }
 
@@ -156,7 +164,18 @@ namespace BilbliotecaUniversitaria
 
             this.Close();
         }
+        private void AjustarAlturaTabla()
+        {
+            dgPrestamos.UpdateLayout();
 
+            double altura =
+                dgPrestamos.ColumnHeaderHeight +
+                (dgPrestamos.Items.Count * 35);
+
+            dgPrestamos.Height = altura;
+
+            BordePrestamos.Height = altura + 10;
+        }
         private void btnPréstamos_Click(object sender, RoutedEventArgs e) { }
 
         private void btnCatalogo_Click(object sender, RoutedEventArgs e) { }
