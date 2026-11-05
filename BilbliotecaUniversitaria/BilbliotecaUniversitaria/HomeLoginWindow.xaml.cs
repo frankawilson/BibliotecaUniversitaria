@@ -23,7 +23,7 @@ namespace BilbliotecaUniversitaria
         // Cadena de conexión
         private string conexion =
             "Server=localhost;Database=BibliotecaDB;Trusted_Connection=True;TrustServerCertificate=True;";
-     
+
         private void btnIngresar_Click(object sender, RoutedEventArgs e)
         {
             using (SqlConnection cn = new SqlConnection(conexion))
@@ -31,47 +31,50 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string sql = @"
-                        SELECT COUNT(*)
-                        FROM Usuarios
-                        WHERE Correo = @correo
-                        AND Password = @password";                   
+            SELECT IdUsuario, Nombre
+            FROM Usuarios
+            WHERE Usuario = @usuario
+            AND Password = @password";
 
                 SqlCommand cmd = new SqlCommand(sql, cn);
 
                 cmd.Parameters.AddWithValue(
-                    "@correo",
-                    txtCorreo.Text);
+                    "@usuario",
+                    txtUsuario.Text);
 
                 cmd.Parameters.AddWithValue(
                     "@password",
                     txtPassword.Password);
 
-                int existe = (int)cmd.ExecuteScalar();
+                SqlDataReader dr = cmd.ExecuteReader();
 
-                if (existe > 0)
+                if (dr.Read())
                 {
-                    ///Usuario autenticado correctamente -->
-                    PrestamosAdminWindow login = new PrestamosAdminWindow();
-                    login.Show();
+                    int idUsuario =
+                        Convert.ToInt32(dr["IdUsuario"]);
+
+                    string nombre =
+                        dr["Nombre"].ToString();
+
+                    PrestamosAdminWindow ventana =
+                        new PrestamosAdminWindow(idUsuario, nombre);
+
+                    ventana.Show();
 
                     this.Close();
                 }
                 else
                 {
                     MessageBox.Show(
-                        "Correo o contraseña incorrectos.");
+                        "Usuario o contraseña incorrectos.");
                 }
-
-
             }
         }
 
+      
         private void btnRegistrarse_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("Página de registro en construcción.");
         }
     }
 }
-
-
- 

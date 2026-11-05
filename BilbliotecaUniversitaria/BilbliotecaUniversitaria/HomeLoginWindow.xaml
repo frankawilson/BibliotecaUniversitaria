@@ -58,14 +58,6 @@
                HorizontalAlignment="Left"
                VerticalAlignment="Top"/>
 
-        <Label Content="Bienvenido(a)!"
-               FontSize="24"
-               FontWeight="Bold"
-               Foreground="DarkCyan"
-               Margin="204,112,0,0"
-               HorizontalAlignment="Left"
-               VerticalAlignment="Top"/>
-
         <!-- Formulario Login -->
         <Border Width="400"
                 Height="280"
@@ -85,11 +77,11 @@
                            
                            HorizontalAlignment="Center"/>
 
-                <TextBlock Text="Correo"
+                <TextBlock Text="Usuario"
                            Margin="0,20,0,5"
                            />
 
-                <TextBox x:Name="txtCorreo"
+                <TextBox x:Name="txtUsuario"
                          Height="30"
                          VerticalContentAlignment="Center"/>
 

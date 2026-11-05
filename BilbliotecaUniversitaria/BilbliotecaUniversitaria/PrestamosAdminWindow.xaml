@@ -245,7 +245,7 @@
                   BorderThickness="0"
                  Height="Auto"
                  VerticalAlignment="Top"
-                 MinHeight="0">
+                 MinHeight="0" SelectionChanged="dgPrestamos_SelectionChanged_1">
         <!-- Encabezados -->
         <DataGrid.ColumnHeaderStyle>
             <Style TargetType="DataGridColumnHeader">
@@ -322,5 +322,17 @@
             </DataGrid>
 
         </Border>
-     </Grid>
+        <Label x:Name="lblBienvenida"
+            Content="Bienvenido(a) !"
+            FontSize="24"
+            FontWeight="Bold"
+            Foreground="DarkCyan"
+            Margin="204,112,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top">
+            <Label.Effect>
+                <DropShadowEffect/>
+            </Label.Effect>
+        </Label>
+    </Grid>
 </Window>

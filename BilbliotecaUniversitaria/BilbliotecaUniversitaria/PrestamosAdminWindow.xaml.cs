@@ -9,16 +9,28 @@ namespace BilbliotecaUniversitaria
 {
     public partial class PrestamosAdminWindow : Window
     {
+        
+
         // Cadena de conexión
         private string conexion =
             "Server=localhost;Database=BibliotecaDB;Trusted_Connection=True;TrustServerCertificate=True;";
-
-        public PrestamosAdminWindow()
+        private int idUsuarioActual;
+        private string nombreUsuario;
+        public PrestamosAdminWindow(int idUsuario, string nombre)
         {
             InitializeComponent();
 
             txtBuscar.Text = "🔍Buscar por libro, ISBN o usuario...";
             txtBuscar.Foreground = Brushes.DarkCyan;
+
+            idUsuarioActual = idUsuario;
+            nombreUsuario = nombre;
+
+            idUsuarioActual = idUsuario;
+            nombreUsuario = nombre;
+
+            lblBienvenida.Content =
+             "Bienvenido(a) " + nombreUsuario + "!";
 
             CargarPrestamos();
             CargarCantidadPrestamos();
@@ -66,8 +78,7 @@ namespace BilbliotecaUniversitaria
 
                 string consulta = @"
                 SELECT COUNT(*)
-                FROM Prestamos
-                WHERE Estado = 'Activo'";
+                FROM Prestamos";
 
                 SqlCommand cmd =
                     new SqlCommand(consulta, cn);
@@ -198,5 +209,10 @@ namespace BilbliotecaUniversitaria
         private void dgPrestamos_SelectionChanged(object sender, SelectionChangedEventArgs e) { }
 
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e) { }
+
+        private void dgPrestamos_SelectionChanged_1(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }
