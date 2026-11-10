@@ -31,10 +31,10 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string sql = @"
-            SELECT IdUsuario, Nombre
-            FROM Usuarios
-            WHERE Usuario = @usuario
-            AND Password = @password";
+                    SELECT IdUsuario, Nombre, Permisos
+                    FROM Usuarios
+                    WHERE Usuario = @usuario
+                    AND Password = @password";
 
                 SqlCommand cmd = new SqlCommand(sql, cn);
 
@@ -56,10 +56,27 @@ namespace BilbliotecaUniversitaria
                     string nombre =
                         dr["Nombre"].ToString();
 
-                    PrestamosAdminWindow ventana =
-                        new PrestamosAdminWindow(idUsuario, nombre);
+                    string permisos =
+                        dr["Permisos"].ToString();
 
-                    ventana.Show();
+                    if (permisos == "Administrador")
+                    {
+                        PrestamosAdminWindow ventana =
+                            new PrestamosAdminWindow(
+                                idUsuario,
+                                nombre);
+
+                        ventana.Show();
+                    }
+                    else
+                    {
+                        UsuarioPrestamosWindow ventana =
+                            new UsuarioPrestamosWindow(
+                                idUsuario,
+                                nombre);
+
+                        ventana.Show();
+                    }
 
                     this.Close();
                 }
@@ -74,7 +91,12 @@ namespace BilbliotecaUniversitaria
       
         private void btnRegistrarse_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Página de registro en construcción.");
+            RegistrarUsuarioWindow ventana =
+                    new RegistrarUsuarioWindow();
+            ventana.Show();
+            
+            this.Close();
         }
+
     }
 }

@@ -26,9 +26,6 @@ namespace BilbliotecaUniversitaria
             idUsuarioActual = idUsuario;
             nombreUsuario = nombre;
 
-            idUsuarioActual = idUsuario;
-            nombreUsuario = nombre;
-
             lblBienvenida.Content =
              "Bienvenido(a) " + nombreUsuario + "!";
 
@@ -44,18 +41,18 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string sql = @"
-                SELECT
-                    p.IdPrestamo,
-                    u.Nombre AS Usuario,
-                    l.Titulo AS Libro,
-                    p.FechaPrestamo,
-                    p.FechaVencimiento,
-                    p.Estado
-                FROM Prestamos p
-                INNER JOIN Usuarios u
-                    ON p.IdUsuario = u.IdUsuario
-                INNER JOIN Libros l
-                    ON p.IdLibro = l.IdLibro";
+        SELECT
+            p.IdPrestamo,
+            u.Nombre AS Usuario,
+            l.Titulo AS Libro,
+            p.FechaPrestamo,
+            p.FechaVencimiento,
+            p.Estado
+        FROM Prestamos p
+        INNER JOIN Usuarios u
+            ON p.IdUsuario = u.IdUsuario
+        INNER JOIN Libros l
+            ON p.IdLibro = l.IdLibro";
 
                 SqlDataAdapter da =
                     new SqlDataAdapter(sql, cn);
@@ -84,13 +81,12 @@ namespace BilbliotecaUniversitaria
                     new SqlCommand(consulta, cn);
 
                 int cantidad =
-                    (int)cmd.ExecuteScalar();
+                    Convert.ToInt32(cmd.ExecuteScalar());
 
                 txtCantidadPrestados.Text =
                     cantidad.ToString();
             }
         }
-
         private void VerPrestamo_Click(object sender, RoutedEventArgs e)
         {
             Button boton = sender as Button;
@@ -187,9 +183,28 @@ namespace BilbliotecaUniversitaria
 
             BordePrestamos.Height = altura + 10;
         }
-        private void btnPréstamos_Click(object sender, RoutedEventArgs e) { }
+        private void btnPréstamos_Click(object sender, RoutedEventArgs e)
+        {
+            PrestamosAdminWindow ventana =
+                new PrestamosAdminWindow(
+                    idUsuarioActual,
+                    nombreUsuario);
 
-        private void btnCatalogo_Click(object sender, RoutedEventArgs e) { }
+            ventana.Show();
+
+            this.Close();
+        }
+
+        private void btnCatalogo_Click(object sender, RoutedEventArgs e)         
+        {
+            CatalogoWindow ventana =
+                    new CatalogoWindow(idUsuarioActual, nombreUsuario);
+
+            ventana.Show();
+
+            this.Close();
+
+        }
 
         private void btnUsuarios_Click(object sender, RoutedEventArgs e) { }
 

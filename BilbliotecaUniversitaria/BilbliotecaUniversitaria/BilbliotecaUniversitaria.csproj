@@ -168,6 +168,19 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="CatalogoWindow.xaml.cs">
+      <DependentUpon>CatalogoWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrarUsuarioWindow.xaml.cs">
+      <DependentUpon>RegistrarUsuarioWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UsuarioPrestamos.xaml.cs">
+      <DependentUpon>UsuarioPrestamos.xaml</DependentUpon>
+    </Compile>
+    <Page Include="CatalogoWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="HomeLoginWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -203,6 +216,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="PrestamosPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RegistrarUsuarioWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UsuarioPrestamos.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
