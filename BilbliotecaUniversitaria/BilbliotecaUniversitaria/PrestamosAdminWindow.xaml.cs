@@ -25,13 +25,34 @@ namespace BilbliotecaUniversitaria
 
             idUsuarioActual = idUsuario;
             nombreUsuario = nombre;
+            // lblBienvenida.Content =
+            //"Bienvenido(a) " +perim+ nombreUsuario + "!";
 
-            lblBienvenida.Content =
-             "Bienvenido(a) " + nombreUsuario + "!";
-
+            CargarBienvenida();
             CargarPrestamos();
             CargarCantidadPrestamos();
             AjustarAlturaTabla();
+        }
+
+        private void CargarBienvenida()
+        {
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string consulta = @"
+        SELECT Permisos
+        FROM Usuarios
+        WHERE IdUsuario = @IdUsuario";
+
+                SqlCommand cmd = new SqlCommand(consulta, cn);
+                cmd.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
+
+                string rol = cmd.ExecuteScalar()?.ToString() ?? "Usuario";
+
+                lblBienvenida.Content =
+                    $"Bienvenido(a) {rol} {nombreUsuario}!";
+            }
         }
 
         private void CargarPrestamos()
@@ -41,18 +62,18 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string sql = @"
-        SELECT
-            p.IdPrestamo,
-            u.Nombre AS Usuario,
-            l.Titulo AS Libro,
-            p.FechaPrestamo,
-            p.FechaVencimiento,
-            p.Estado
-        FROM Prestamos p
-        INNER JOIN Usuarios u
-            ON p.IdUsuario = u.IdUsuario
-        INNER JOIN Libros l
-            ON p.IdLibro = l.IdLibro";
+                    SELECT
+                        p.IdPrestamo,
+                        u.Nombre AS Usuario,
+                        l.Titulo AS Libro,
+                        p.FechaPrestamo,
+                        p.FechaVencimiento,
+                        p.Estado
+                    FROM Prestamos p
+                    INNER JOIN Usuarios u
+                        ON p.IdUsuario = u.IdUsuario
+                    INNER JOIN Libros l
+                        ON p.IdLibro = l.IdLibro";
 
                 SqlDataAdapter da =
                     new SqlDataAdapter(sql, cn);

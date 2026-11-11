@@ -3,20 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\catalogowindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\catalogowindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\prestamosadminwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\prestamosadminwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\catalogowindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\catalogowindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\prestamosadminwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\prestamosadminwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\usuarioprestamos.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\usuarioprestamos.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\usuarioprestamos.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\usuarioprestamos.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\usuarioprestamos.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\usuarioprestamos.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\catalogowindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\catalogowindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -38,13 +42,38 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PrestamosAdminWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml.cs",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml.cs",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAqwC0AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T01:37:36.362Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PrestamosAdminWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\PrestamosAdminWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-11T01:37:10.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
               "Title": "UsuarioPrestamos.xaml.cs",
               "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\UsuarioPrestamos.xaml.cs",
               "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\UsuarioPrestamos.xaml.cs",
               "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\UsuarioPrestamos.xaml.cs",
               "RelativeToolTip": "BilbliotecaUniversitaria\\UsuarioPrestamos.xaml.cs",
-              "ViewState": "AgIAAGoAAAAAAAAAAIAzwIQAAAA2AAAAAAAAAA==",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAAAN8AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-09T20:43:58.271Z",
               "EditorCaption": ""
@@ -63,48 +92,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "CatalogoWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
               "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
               "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
               "RelativeToolTip": "BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAqwDQAAAAvAAAAAAAAAA==",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAAANUAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-06T14:18:24.145Z",
-              "EditorCaption": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "Orientation": 0,
-      "VerticalTabListWidth": 256,
-      "FloatingWindowState": {
-        "Id": "50c51220-9f4d-40b4-a289-053a0b732c02",
-        "Display": 0,
-        "X": 34,
-        "Y": 65,
-        "Width": 1878,
-        "Height": 787,
-        "WindowState": 0
-      },
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "CatalogoWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml",
-              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\CatalogoWindow.xaml",
-              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml",
-              "RelativeToolTip": "BilbliotecaUniversitaria\\CatalogoWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-06T03:05:48.015Z",
               "EditorCaption": ""
             }
           ]

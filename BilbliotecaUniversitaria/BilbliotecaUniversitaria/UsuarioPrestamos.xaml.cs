@@ -34,6 +34,7 @@ namespace BilbliotecaUniversitaria
 
             CargarPrestamos();
             CargarCantidadPrestamos();
+            CargarCantidadVencidos();
             AjustarAlturaTabla();
         }
 
@@ -44,19 +45,27 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string sql = @"
-                SELECT
-                    p.IdPrestamo,
-                    u.Nombre AS Usuario,
-                    l.Titulo AS Libro,
-                    p.FechaPrestamo,
-                    p.FechaVencimiento,
-                    p.Estado
-                FROM Prestamos p
-                INNER JOIN Usuarios u
-                    ON p.IdUsuario = u.IdUsuario
-                INNER JOIN Libros l
-                    ON p.IdLibro = l.IdLibro
-                WHERE p.IdUsuario = @IdUsuario";
+                        SELECT
+                            p.IdPrestamo,
+                            p.IdLibro,
+                            u.Nombre AS Usuario,
+                            l.Titulo AS Libro,
+                            p.FechaPrestamo,
+                            p.FechaVencimiento,
+                            CASE
+                                WHEN p.Estado = 'Devuelto'
+                                    THEN 'Devuelto'
+                                WHEN p.FechaVencimiento < GETDATE()
+                                    THEN 'Vencido'
+                                ELSE 'Activo'
+                            END AS Estado
+                        FROM Prestamos p
+                        INNER JOIN Usuarios u
+                            ON p.IdUsuario = u.IdUsuario
+                        INNER JOIN Libros l
+                            ON p.IdLibro = l.IdLibro
+                        WHERE p.IdUsuario = @IdUsuario
+                        AND p.Estado = 'Activo'";
 
 
                 SqlCommand cmd =
@@ -86,12 +95,12 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string consulta = @"
-                    SELECT COUNT(*)
-                    FROM Prestamos
-                    WHERE IdUsuario = @IdUsuario";
+                                SELECT COUNT(*)
+                                FROM Prestamos
+                                WHERE IdUsuario = @IdUsuario
+                                AND Estado = 'Activo'";
 
-                SqlCommand cmd =
-                    new SqlCommand(consulta, cn);
+                SqlCommand cmd = new SqlCommand(consulta, cn);
 
                 cmd.Parameters.AddWithValue(
                     "@IdUsuario",
@@ -119,21 +128,101 @@ namespace BilbliotecaUniversitaria
         private void Devolver_Click(object sender, RoutedEventArgs e)
         {
             Button boton = sender as Button;
+            DataRowView fila = boton.DataContext as DataRowView;
 
-            DataRowView fila =
-                boton.DataContext as DataRowView;
+            int idPrestamo = Convert.ToInt32(fila["IdPrestamo"]);
+            int idLibro = Convert.ToInt32(fila["IdLibro"]);
 
-            int idPrestamo =
-                Convert.ToInt32(fila["IdPrestamo"]);
+            MessageBoxResult respuesta = MessageBox.Show(
+                "¿Desea devolver este libro?",
+                "Confirmar devolución",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
 
-            string libro =
-                fila["Libro"].ToString();
+            if (respuesta != MessageBoxResult.Yes)
+                return;
 
-            MessageBox.Show(
-                $"¿Desea devolver el libro '{libro}");
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
 
-            CargarCantidadPrestamos();
+                SqlTransaction transaccion = cn.BeginTransaction();
+
+                try
+                {
+                    string sqlDevolver = @"
+                                        UPDATE Prestamos
+                                        SET Estado = 'Devuelto'
+                                        WHERE IdPrestamo = @IdPrestamo";
+
+                    SqlCommand cmdDevolver =
+                        new SqlCommand(sqlDevolver, cn, transaccion);
+
+                    cmdDevolver.Parameters.AddWithValue(
+                        "@IdPrestamo",
+                        idPrestamo);
+
+                    cmdDevolver.ExecuteNonQuery();
+
+                    string sqlStock = @"
+                                    UPDATE Libros
+                                    SET Stock = Stock + 1
+                                    WHERE IdLibro = @IdLibro";
+
+                    SqlCommand cmdStock =
+                        new SqlCommand(sqlStock, cn, transaccion);
+
+                    cmdStock.Parameters.AddWithValue(
+                        "@IdLibro",
+                        idLibro);
+
+                    cmdStock.ExecuteNonQuery();
+
+                    transaccion.Commit();
+
+                    MessageBox.Show("Libro devuelto correctamente.");
+
+                    CargarPrestamos();
+                    CargarCantidadPrestamos();
+                    AjustarAlturaTabla();
+                }
+                catch (Exception ex)
+                {
+                    transaccion.Rollback();
+
+                    MessageBox.Show(
+                        "Error: " + ex.Message);
+                }
+            }
         }
+
+        private void CargarCantidadVencidos()
+        {
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string consulta = @"
+                    SELECT COUNT(*)
+                    FROM Prestamos
+                    WHERE IdUsuario = @IdUsuario
+                    AND Estado = 'Activo'
+                    AND FechaVencimiento < GETDATE()";
+
+                SqlCommand cmd = new SqlCommand(consulta, cn);
+
+                cmd.Parameters.AddWithValue(
+                    "@IdUsuario",
+                    idUsuarioActual);
+
+                int cantidad =
+                    Convert.ToInt32(cmd.ExecuteScalar());
+
+                txtCantidadVencidos.Text =
+                    cantidad.ToString();
+            }
+        }
+
 
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {

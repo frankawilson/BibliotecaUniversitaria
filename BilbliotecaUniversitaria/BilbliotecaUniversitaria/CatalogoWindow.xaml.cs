@@ -10,7 +10,6 @@ namespace BilbliotecaUniversitaria
     public partial class CatalogoWindow : Window
     {
 
-
         // Cadena de conexión
         private string conexion =
             "Server=localhost;Database=BibliotecaDB;Trusted_Connection=True;TrustServerCertificate=True;";
@@ -53,14 +52,9 @@ namespace BilbliotecaUniversitaria
                                         L.ISBN,
                                         L.Stock,
                                         CASE
-                                            WHEN EXISTS (
-                                                SELECT 1
-                                                FROM Prestamos P
-                                                WHERE P.IdLibro = L.IdLibro
-                                                  AND P.Estado = 'Activo'
-                                            )
-                                            THEN 'Prestado'
-                                            ELSE 'Disponible'
+                                            WHEN L.Stock > 0
+                                            THEN 'Disponible'
+                                            ELSE 'Prestado'
                                         END AS Estado
                                     FROM Libros L
                                     ORDER BY L.Titulo";
@@ -104,6 +98,34 @@ namespace BilbliotecaUniversitaria
             {
                 cn.Open();
 
+                // Verificar libros vencidos
+                string validarVencidos = @"
+                                    SELECT COUNT(*)
+                                    FROM Prestamos
+                                    WHERE IdUsuario = @IdUsuario
+                                    AND Estado = 'Activo'
+                                    AND FechaVencimiento < GETDATE()";
+
+                SqlCommand cmdVencidos =
+                    new SqlCommand(validarVencidos, cn);
+
+                cmdVencidos.Parameters.AddWithValue(
+                    "@IdUsuario",
+                    idUsuarioActual);
+
+                int vencidos =
+                    Convert.ToInt32(
+                        cmdVencidos.ExecuteScalar());
+
+                if (vencidos > 0)
+                {
+                    MessageBox.Show(
+                        "Tiene libros vencidos. Debe devolverlos antes de solicitar nuevos préstamos.");
+
+                    return;
+                }
+
+                // Verificar si ya tiene prestado un mismo libro
                 string verificar = @"
                                 SELECT COUNT(*)
                                 FROM Prestamos
@@ -151,7 +173,7 @@ namespace BilbliotecaUniversitaria
                                             @IdUsuario,
                                             @IdLibro,
                                             GETDATE(),
-                                            DATEADD(DAY,15,GETDATE()),
+                                            DATEADD(MINUTE,5,GETDATE()),
                                             'Activo'
                                         )";
 
@@ -188,6 +210,8 @@ namespace BilbliotecaUniversitaria
                 }
             }
         }
+
+      
 
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {

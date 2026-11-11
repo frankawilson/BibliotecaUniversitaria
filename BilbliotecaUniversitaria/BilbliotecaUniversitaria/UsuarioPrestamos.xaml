@@ -220,6 +220,44 @@
                     </Style>
                 </DataGrid.ColumnHeaderStyle>
 
+                <!-- Estado -->
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+
+                        <Style.Triggers>
+
+                            <!-- Activo -->
+                            <DataTrigger Binding="{Binding Estado}"
+                             Value="Activo">
+                                <Setter Property="Background"
+                            Value="#D4EDDA"/>
+                                <Setter Property="Foreground"
+                            Value="DarkGreen"/>
+                            </DataTrigger>
+
+                            <!-- Vencido -->
+                            <DataTrigger Binding="{Binding Estado}"
+                             Value="Vencido">
+                                <Setter Property="Background"
+                            Value="#F8D7DA"/>
+                                <Setter Property="Foreground"
+                            Value="DarkRed"/>
+                            </DataTrigger>
+
+                            <!-- Devuelto -->
+                            <DataTrigger Binding="{Binding Estado}"
+                             Value="Devuelto">
+                                <Setter Property="Background"
+                            Value="#E2E3E5"/>
+                                <Setter Property="Foreground"
+                            Value="Gray"/>
+                            </DataTrigger>
+
+                        </Style.Triggers>
+
+                    </Style>
+                </DataGrid.RowStyle>
+
                 <!-- Celdas -->
                 <DataGrid.CellStyle>
                     <Style TargetType="DataGridCell">
