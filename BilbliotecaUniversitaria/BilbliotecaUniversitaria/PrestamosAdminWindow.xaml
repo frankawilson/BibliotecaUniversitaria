@@ -224,6 +224,38 @@
             </StackPanel>
 
         </Border>
+        
+        <!-- Alertas de vencimientos -->
+
+        <Border Width="180"
+        Height="100"
+        Background="White"
+        BorderBrush="DarkCyan"
+        BorderThickness="2"
+        CornerRadius="10"
+        Margin="656,151,0,0"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top">
+
+            <StackPanel VerticalAlignment="Center">
+
+                <TextBlock Text="⏰ Próximos a vencer"
+                   Foreground="DarkCyan"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   TextAlignment="Center"
+                   Margin="0,10,0,5"/>
+
+                <TextBlock x:Name="txtProximosVencer"
+                   Text="0"
+                   Foreground="Orange"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   TextAlignment="Center"/>
+
+            </StackPanel>
+
+        </Border>
 
         <!--Texto Panel de Prestamos-->
         <Border x:Name="BordePrestamos"
@@ -375,5 +407,19 @@
                 <DropShadowEffect/>
             </Label.Effect>
         </Label>
+        <Button x:Name="btnPréstamosAdmin" Content="Préstamos Admin" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
+            BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" 
+            Foreground="White" HorizontalAlignment="Left" Click="btnPréstamos_Click" 
+            Height="30"  Width="140" Margin="676,42,0,0">
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkCyan"/>
+                    <GradientStop Color="#FF22EDDF" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
     </Grid>
 </Window>

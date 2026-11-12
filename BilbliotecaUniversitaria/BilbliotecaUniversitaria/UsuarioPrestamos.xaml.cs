@@ -32,10 +32,13 @@ namespace BilbliotecaUniversitaria
             lblBienvenida.Content =
              "Bienvenido(a) " + nombreUsuario + "!";
 
+            MostrarAlertasVencimiento();
             CargarPrestamos();
             CargarCantidadPrestamos();
             CargarCantidadVencidos();
             AjustarAlturaTabla();
+            CargarProximosVencer();
+            
         }
 
         private void CargarPrestamos()
@@ -85,6 +88,69 @@ namespace BilbliotecaUniversitaria
 
                 dgPrestamos.ItemsSource =
                     dt.DefaultView;
+            }
+        }
+
+        private void CargarProximosVencer()
+        {
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string sql = @"
+            SELECT COUNT(*)
+            FROM Prestamos
+            WHERE Estado = 'Activo'
+            AND FechaVencimiento > GETDATE()
+            AND FechaVencimiento <= DATEADD(DAY, 2, GETDATE())";
+
+                SqlCommand cmd = new SqlCommand(sql, cn);
+
+                int cantidad = Convert.ToInt32(cmd.ExecuteScalar());
+
+                txtProximosVencer.Text = cantidad.ToString();
+            }
+        }
+        private void MostrarAlertasVencimiento()
+        {
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string sqlProximos = @"
+                                    SELECT COUNT(*)
+                                    FROM Prestamos
+                                    WHERE Estado = 'Activo'
+                                    AND IdUsuario = @IdUsuario
+                                    AND FechaVencimiento > GETDATE()
+                                    AND FechaVencimiento <= DATEADD(DAY, 2, GETDATE())";
+
+                string sqlVencidos = @"
+                                    SELECT COUNT(*)
+                                    FROM Prestamos
+                                    WHERE Estado = 'Activo'
+                                    AND IdUsuario = @IdUsuario
+                                    AND FechaVencimiento < GETDATE()";
+
+                SqlCommand cmdVencidos = new SqlCommand(sqlVencidos, cn);
+                cmdVencidos.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
+
+                int vencidos = Convert.ToInt32(cmdVencidos.ExecuteScalar());
+
+                SqlCommand cmdProximos = new SqlCommand(sqlProximos, cn);
+                cmdProximos.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
+
+                int proximos = Convert.ToInt32(cmdProximos.ExecuteScalar());
+
+                if (proximos > 0 || vencidos > 0)
+                {
+                    MessageBox.Show(
+                        $"⚠️ Vencidos: {vencidos}\n" +
+                        $"⏰ Próximos a vencer: {proximos}",
+                        "Alertas de préstamos",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                }
             }
         }
 
