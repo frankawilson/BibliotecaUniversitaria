@@ -223,7 +223,57 @@ namespace BilbliotecaUniversitaria
             }
         }
 
+        private void Renovar_Click(object sender, RoutedEventArgs e)
+        {
+            Button boton = sender as Button;
+            DataRowView fila = boton.DataContext as DataRowView;
 
+            int idPrestamo = Convert.ToInt32(fila["IdPrestamo"]);
+            DateTime fechaVencimiento = Convert.ToDateTime(fila["FechaVencimiento"]);
+
+
+            if (fila["Estado"].ToString() == "Vencido")
+            {
+                MessageBox.Show("No puede renovar un préstamo vencido.");
+                return;
+            }
+
+            MessageBoxResult respuesta = MessageBox.Show(
+                "¿Desea renovar este préstamo por 15 días más?",
+                "Renovar préstamo",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (respuesta != MessageBoxResult.Yes)
+                return;
+
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string sql = @"
+                        UPDATE Prestamos
+                        SET FechaVencimiento =
+                            DATEADD(DAY, 5, GETDATE())
+                        WHERE IdPrestamo = @IdPrestamo
+                        AND Estado = 'Activo'";
+
+                SqlCommand cmd = new SqlCommand(sql, cn);
+
+                cmd.Parameters.AddWithValue(
+                    "@IdPrestamo",
+                    idPrestamo);
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show(
+                    "Préstamo renovado correctamente.");
+
+                CargarPrestamos();
+                CargarCantidadPrestamos();
+                CargarCantidadVencidos();
+            }
+        }
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (txtBuscar.Text ==

@@ -115,7 +115,7 @@
         </Button>
         <Button x:Name="btnSalir" Content="Salir" HorizontalContentAlignment="Center" BorderThickness="1,1,1,1"
         BorderBrush="White" VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left" Click="btnSalir_Click" 
-        Height="30"  Width="140" Margin="13,582,0,0" Background="DarkCyan">
+        Height="30"  Width="140" Margin="13,567,0,0" Background="DarkCyan">
 
             <Button.Effect>
                 <DropShadowEffect/>
@@ -224,36 +224,7 @@
                 <DataGrid.RowStyle>
                     <Style TargetType="DataGridRow">
 
-                        <Style.Triggers>
-
-                            <!-- Activo -->
-                            <DataTrigger Binding="{Binding Estado}"
-                             Value="Activo">
-                                <Setter Property="Background"
-                            Value="#D4EDDA"/>
-                                <Setter Property="Foreground"
-                            Value="DarkGreen"/>
-                            </DataTrigger>
-
-                            <!-- Vencido -->
-                            <DataTrigger Binding="{Binding Estado}"
-                             Value="Vencido">
-                                <Setter Property="Background"
-                            Value="#F8D7DA"/>
-                                <Setter Property="Foreground"
-                            Value="DarkRed"/>
-                            </DataTrigger>
-
-                            <!-- Devuelto -->
-                            <DataTrigger Binding="{Binding Estado}"
-                             Value="Devuelto">
-                                <Setter Property="Background"
-                            Value="#E2E3E5"/>
-                                <Setter Property="Foreground"
-                            Value="Gray"/>
-                            </DataTrigger>
-
-                        </Style.Triggers>
+                       
 
                     </Style>
                 </DataGrid.RowStyle>
@@ -284,23 +255,65 @@
                     <DataGridTextColumn Header="Fecha Vencimiento"
                                 Binding="{Binding FechaVencimiento}"
                                 Width="*"/>
+                    
 
-                    <DataGridTextColumn Header="Estado"
-                                Binding="{Binding Estado}"
-                                Width="90"/>
-
-                    <DataGridTemplateColumn Header="Acciones"
-                                    Width="120">
+                    <DataGridTemplateColumn Header="Estado"
+                                            Width="90">
 
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
 
+                                <TextBlock Text="{Binding Estado}"
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center">        
+
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+
+                                            <Setter Property="Foreground"
+                                                    Value="Green"/>
+
+                                            <Style.Triggers>
+
+                                                <DataTrigger Binding="{Binding Estado}"
+                                                            Value="Vencido">
+                                                    <Setter Property="Foreground"
+                                                            Value="Red"/>
+                                                </DataTrigger>
+
+                                                <DataTrigger Binding="{Binding Estado}"
+                                                             Value="Activo">
+                                                    <Setter Property="Foreground"
+                                                            Value="Green"/>
+                                                </DataTrigger>
+
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </TextBlock.Style>
+
+                                </TextBlock>
+
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Acciones"
+                                    Width="*">
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
                                 <StackPanel Orientation="Horizontal"
-                                    HorizontalAlignment="Center">
+                                            HorizontalAlignment="Center">
 
                                     <Button Content="🔄 Devolver"
-                                    Margin="2"
-                                    Click="Devolver_Click"/>
+                                            Margin="2"
+                                            Click="Devolver_Click"/>
+
+                                    <Button Content="🔄 Renovar"
+                                            Margin="2"
+                                            Click="Renovar_Click"/>
 
                                 </StackPanel>
 
