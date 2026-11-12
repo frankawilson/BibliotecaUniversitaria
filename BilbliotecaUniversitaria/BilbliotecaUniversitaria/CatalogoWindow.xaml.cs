@@ -322,9 +322,12 @@ namespace BilbliotecaUniversitaria
 
         private void btnSalir_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.Shutdown();
-        }
+            HomeLoginWindow ventana =
+                 new HomeLoginWindow();
 
+            ventana.Show();
+            this.Close();
+        }
         private void dgLibros_SelectionChanged(object sender, SelectionChangedEventArgs e) { }
 
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e) { }

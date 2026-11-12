@@ -200,10 +200,6 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="NuevoPrestamoPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="PrestamosAdminWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -222,9 +218,6 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="NuevoPrestamoPage.xaml.cs">
-      <DependentUpon>NuevoPrestamoPage.xaml</DependentUpon>
-    </Compile>
     <Compile Include="PrestamosAdminWindow.xaml.cs">
       <DependentUpon>PrestamosAdminWindow.xaml</DependentUpon>
     </Compile>

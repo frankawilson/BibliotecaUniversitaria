@@ -325,7 +325,11 @@ namespace BilbliotecaUniversitaria
 
         private void btnSalir_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.Shutdown();
+            HomeLoginWindow ventana =
+                new HomeLoginWindow();
+
+            ventana.Show();
+            this.Close();
         }
 
         private void dgPrestamos_SelectionChanged(object sender, SelectionChangedEventArgs e) { }

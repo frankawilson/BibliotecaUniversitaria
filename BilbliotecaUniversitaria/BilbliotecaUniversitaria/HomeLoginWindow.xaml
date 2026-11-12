@@ -56,7 +56,11 @@
                Foreground="DarkCyan"
                Margin="302,69,0,0"
                HorizontalAlignment="Left"
-               VerticalAlignment="Top"/>
+               VerticalAlignment="Top">
+            <Label.Effect>
+                <DropShadowEffect/>
+            </Label.Effect>
+        </Label>
 
         <!-- Formulario Login -->
         <Border Width="400"

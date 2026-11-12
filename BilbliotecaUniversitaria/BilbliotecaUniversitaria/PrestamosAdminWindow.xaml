@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BilbliotecaUniversitaria"
         mc:Ignorable="d"
-        Title="PrestamosAdminWindow" Height="650" Width="900">
+        Title="PrestamosAdminWindow" Height="650" Width="1000">
     <!--Menu Principal-->
     <Grid x:Name="Main_Window">
         <Image x:Name="IMG_Backgroud" HorizontalAlignment="Center" Height="646" VerticalAlignment="Center" Width="900" Source="/temple-of-books-6.jpg" Stretch="Fill" StretchDirection="DownOnly" Opacity="0.5"/>
@@ -164,8 +164,6 @@
 
         <!--Grid Principal/-->
         <!--Prestamos/Preastamos vencidos/-->
-
-        <!-- Libros Prestados -->
         <Border Width="180"
         Height="100"
         Background="White"
@@ -275,7 +273,7 @@
 
             <DataGridTextColumn Header="ID"
                                 Binding="{Binding IdPrestamo}"
-                                Width="60"/>
+                                Width="30"/>
 
             <DataGridTextColumn Header="Usuario"
                                 Binding="{Binding Usuario}"
@@ -293,12 +291,51 @@
                                 Binding="{Binding FechaVencimiento}"
                                 Width="*"/>
 
-            <DataGridTextColumn Header="Estado"
-                                Binding="{Binding Estado}"
-                                Width="90"/>
+                    <DataGridTemplateColumn Header="Estado"
+                        Width="90">
 
-            <DataGridTemplateColumn Header="Acciones"
-                                    Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+
+                                <TextBlock Text="{Binding Estado}"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center">
+
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+
+                                            <Setter Property="Foreground"
+                                Value="Green"/>
+
+                                            <Style.Triggers>
+
+                                                <DataTrigger Binding="{Binding Estado}"
+                                         Value="Vencido">
+                                                    <Setter Property="Foreground"
+                                        Value="Red"/>
+                                                </DataTrigger>
+
+                                                <DataTrigger Binding="{Binding Estado}"
+                                         Value="Activo">
+                                                    <Setter Property="Foreground"
+                                        Value="Green"/>
+                                                </DataTrigger>
+
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </TextBlock.Style>
+
+                                </TextBlock>
+
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+
+                    </DataGridTemplateColumn>
+
+
+                    <DataGridTemplateColumn Header="Acciones"
+                                    Width="180">
 
                 <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate>
@@ -310,7 +347,11 @@
                                     Margin="2"
                                     Click="Devolver_Click"/>
 
-                        </StackPanel>
+                                    <Button Content="🔄 Renovar"
+                                            Margin="2"
+                                            Click="Renovar_Click"/>         
+
+                                </StackPanel>
 
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>

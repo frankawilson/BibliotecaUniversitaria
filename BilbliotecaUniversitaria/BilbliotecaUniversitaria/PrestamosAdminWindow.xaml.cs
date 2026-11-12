@@ -29,8 +29,9 @@ namespace BilbliotecaUniversitaria
             //"Bienvenido(a) " +perim+ nombreUsuario + "!";
 
             CargarBienvenida();
-            CargarPrestamos();
+            CargarPrestamos();            
             CargarCantidadPrestamos();
+            CargarCantidadVencidos();
             AjustarAlturaTabla();
         }
 
@@ -41,9 +42,9 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string consulta = @"
-        SELECT Permisos
-        FROM Usuarios
-        WHERE IdUsuario = @IdUsuario";
+                        SELECT Permisos
+                        FROM Usuarios
+                        WHERE IdUsuario = @IdUsuario";
 
                 SqlCommand cmd = new SqlCommand(consulta, cn);
                 cmd.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
@@ -62,18 +63,24 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string sql = @"
-                    SELECT
-                        p.IdPrestamo,
-                        u.Nombre AS Usuario,
-                        l.Titulo AS Libro,
-                        p.FechaPrestamo,
-                        p.FechaVencimiento,
-                        p.Estado
-                    FROM Prestamos p
-                    INNER JOIN Usuarios u
-                        ON p.IdUsuario = u.IdUsuario
-                    INNER JOIN Libros l
-                        ON p.IdLibro = l.IdLibro";
+                            SELECT
+                                p.IdPrestamo,
+                                p.IdLibro,
+                                u.Nombre AS Usuario,
+                                l.Titulo AS Libro,
+                                p.FechaPrestamo,
+                                p.FechaVencimiento,
+                                CASE
+                                    WHEN p.FechaVencimiento < GETDATE()
+                                        THEN 'Vencido'
+                                    ELSE 'Activo'
+                                END AS Estado
+                            FROM Prestamos p
+                            INNER JOIN Usuarios u
+                                ON p.IdUsuario = u.IdUsuario
+                            INNER JOIN Libros l
+                                ON p.IdLibro = l.IdLibro
+                            WHERE p.Estado = 'Activo'";
 
                 SqlDataAdapter da =
                     new SqlDataAdapter(sql, cn);
@@ -95,8 +102,9 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string consulta = @"
-                SELECT COUNT(*)
-                FROM Prestamos";
+                            SELECT COUNT(*)
+                            FROM Prestamos
+                            WHERE Estado = 'Activo'";
 
                 SqlCommand cmd =
                     new SqlCommand(consulta, cn);
@@ -108,6 +116,7 @@ namespace BilbliotecaUniversitaria
                     cantidad.ToString();
             }
         }
+
         private void VerPrestamo_Click(object sender, RoutedEventArgs e)
         {
             Button boton = sender as Button;
@@ -129,15 +138,80 @@ namespace BilbliotecaUniversitaria
             int idPrestamo =
                 Convert.ToInt32(fila["IdPrestamo"]);
 
-            string libro =
-                fila["Libro"].ToString();
+            int idLibro =
+                Convert.ToInt32(fila["IdLibro"]);
 
-            MessageBox.Show(
-                $"¿Desea devolver el libro '{libro}'?\n\nID del préstamo: {idPrestamo}");
+            MessageBoxResult respuesta = MessageBox.Show(
+                "¿Desea devolver este libro?",
+                "Confirmar devolución",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
 
-            CargarCantidadPrestamos();
+            if (respuesta != MessageBoxResult.Yes)
+                return;
+
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                SqlTransaction transaccion =
+                    cn.BeginTransaction();
+
+                try
+                {
+                    string sqlDevolver = @"
+            UPDATE Prestamos
+            SET Estado = 'Devuelto'
+            WHERE IdPrestamo = @IdPrestamo";
+
+                    SqlCommand cmdDevolver =
+                        new SqlCommand(
+                            sqlDevolver,
+                            cn,
+                            transaccion);
+
+                    cmdDevolver.Parameters.AddWithValue(
+                        "@IdPrestamo",
+                        idPrestamo);
+
+                    cmdDevolver.ExecuteNonQuery();
+
+                    string sqlStock = @"
+                                    UPDATE Libros
+                                    SET Stock = Stock + 1
+                                    WHERE IdLibro = @IdLibro";
+
+                    SqlCommand cmdStock =
+                        new SqlCommand(
+                            sqlStock,
+                            cn,
+                            transaccion);
+
+                    cmdStock.Parameters.AddWithValue(
+                        "@IdLibro",
+                        idLibro);
+
+                    cmdStock.ExecuteNonQuery();
+
+                    transaccion.Commit();
+
+                    MessageBox.Show(
+                        "Libro devuelto correctamente.");
+
+                    CargarPrestamos();
+                    CargarCantidadPrestamos();
+                    CargarCantidadVencidos();
+                    AjustarAlturaTabla();
+                }
+                catch (Exception ex)
+                {
+                    transaccion.Rollback();
+
+                    MessageBox.Show(
+                        "Error: " + ex.Message);
+                }
+            }
         }
-
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (txtBuscar.Text ==
@@ -227,6 +301,73 @@ namespace BilbliotecaUniversitaria
 
         }
 
+        private void CargarCantidadVencidos()
+        {
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string consulta = @"
+                                SELECT COUNT(*)
+                                FROM Prestamos
+                                WHERE Estado = 'Activo'
+                                AND FechaVencimiento < GETDATE()";
+
+                SqlCommand cmd = new SqlCommand(consulta, cn);
+
+                int cantidad =
+                    Convert.ToInt32(cmd.ExecuteScalar());
+
+                txtCantidadVencidos.Text =
+                    cantidad.ToString();
+            }
+        }
+
+        private void Renovar_Click(object sender, RoutedEventArgs e)
+        {
+            Button boton = sender as Button;
+            DataRowView fila = boton.DataContext as DataRowView;
+
+            int idPrestamo = Convert.ToInt32(fila["IdPrestamo"]);
+
+                   
+            MessageBoxResult respuesta = MessageBox.Show(
+                "¿Desea renovar este préstamo por 15 días más?",
+                "Renovar préstamo",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (respuesta != MessageBoxResult.Yes)
+                return;
+
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                string sql = @"
+                        UPDATE Prestamos
+                        SET FechaVencimiento =
+                            DATEADD(DAY, 5, GETDATE())
+                        WHERE IdPrestamo = @IdPrestamo
+                        AND Estado = 'Activo'";
+
+                SqlCommand cmd = new SqlCommand(sql, cn);
+
+                cmd.Parameters.AddWithValue(
+                    "@IdPrestamo",
+                    idPrestamo);
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show(
+                    "Préstamo renovado correctamente.");
+
+                CargarPrestamos();
+                CargarCantidadPrestamos();
+                CargarCantidadVencidos();
+            }
+        }
+
         private void btnUsuarios_Click(object sender, RoutedEventArgs e) { }
 
         private void btnMultas_Click(object sender, RoutedEventArgs e) { }
@@ -239,7 +380,11 @@ namespace BilbliotecaUniversitaria
 
         private void btnSalir_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.Shutdown();
+            HomeLoginWindow ventana =
+                new HomeLoginWindow();
+
+            ventana.Show();
+            this.Close();
         }
 
         private void dgPrestamos_SelectionChanged(object sender, SelectionChangedEventArgs e) { }
