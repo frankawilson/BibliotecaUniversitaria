@@ -19,8 +19,7 @@ namespace BilbliotecaUniversitaria
         {
             InitializeComponent();
             CargarLibros();
-
-
+            
             txtBuscar.Text = "🔍Buscar por nombre de libro o ISBN.";
             txtBuscar.Foreground = Brushes.DarkCyan;
 
@@ -74,7 +73,6 @@ namespace BilbliotecaUniversitaria
         private void Prestar_Click(object sender, RoutedEventArgs e)
         {
             Button boton = sender as Button;
-
             DataRowView fila = boton.DataContext as DataRowView;
 
             int idLibro = Convert.ToInt32(fila["IdLibro"]);
@@ -98,46 +96,61 @@ namespace BilbliotecaUniversitaria
             {
                 cn.Open();
 
+                //Obtener el rol del usuario actual
+                string queryRol = "SELECT Permisos FROM Usuarios WHERE IdUsuario = @IdUsuario";
+                SqlCommand cmdRol = new SqlCommand(queryRol, cn);
+                cmdRol.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
+                string rolUsuario = cmdRol.ExecuteScalar()?.ToString() ?? "Usuario";
+
+                // Obtener el límite y cuántos préstamos activos tiene
+                int limite = ObtenerLimitePrestamos(rolUsuario);
+                int prestamosActuales = ObtenerPrestamosActivos(idUsuarioActual);
+
+                //  Validar la regla del límite de préstamos 
+                if (prestamosActuales >= limite)
+                {
+                    string mensajeLimite = limite == int.MaxValue
+                        ? $"Como {rolUsuario}, tienes préstamos ilimitados."
+                        : $"Como {rolUsuario}, solo puedes tener {limite} libro(s) prestado(s) a la vez.\nActualmente tienes {prestamosActuales}.";
+
+                    MessageBox.Show(
+                        $"Límite alcanzado. {mensajeLimite}",
+                        "Préstamo denegado",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
                 // Verificar libros vencidos
                 string validarVencidos = @"
-                                    SELECT COUNT(*)
-                                    FROM Prestamos
-                                    WHERE IdUsuario = @IdUsuario
-                                    AND Estado = 'Activo'
-                                    AND FechaVencimiento < GETDATE()";
+                            SELECT COUNT(*)
+                            FROM Prestamos
+                            WHERE IdUsuario = @IdUsuario
+                            AND Estado = 'Activo'
+                            AND FechaVencimiento < GETDATE()";
 
-                SqlCommand cmdVencidos =
-                    new SqlCommand(validarVencidos, cn);
-
-                cmdVencidos.Parameters.AddWithValue(
-                    "@IdUsuario",
-                    idUsuarioActual);
-
-                int vencidos =
-                    Convert.ToInt32(
-                        cmdVencidos.ExecuteScalar());
+                SqlCommand cmdVencidos = new SqlCommand(validarVencidos, cn);
+                cmdVencidos.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
+                int vencidos = Convert.ToInt32(cmdVencidos.ExecuteScalar());
 
                 if (vencidos > 0)
                 {
                     MessageBox.Show(
                         "Tiene libros vencidos. Debe devolverlos antes de solicitar nuevos préstamos.");
-
                     return;
                 }
 
                 // Verificar si ya tiene prestado un mismo libro
                 string verificar = @"
-                                SELECT COUNT(*)
-                                FROM Prestamos
-                                WHERE IdUsuario = @IdUsuario
-                                AND IdLibro = @IdLibro
-                                AND Estado = 'Activo'";
+                        SELECT COUNT(*)
+                        FROM Prestamos
+                        WHERE IdUsuario = @IdUsuario
+                        AND IdLibro = @IdLibro
+                        AND Estado = 'Activo'";
 
                 SqlCommand cmdVerificar = new SqlCommand(verificar, cn);
-
                 cmdVerificar.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
                 cmdVerificar.Parameters.AddWithValue("@IdLibro", idLibro);
-
                 int existe = Convert.ToInt32(cmdVerificar.ExecuteScalar());
 
                 if (existe > 0)
@@ -146,6 +159,7 @@ namespace BilbliotecaUniversitaria
                     return;
                 }
 
+                // Confirmación del préstamo
                 MessageBoxResult respuesta = MessageBox.Show(
                     $"¿Desea prestar el libro '{titulo}'?",
                     "Confirmar préstamo",
@@ -160,47 +174,40 @@ namespace BilbliotecaUniversitaria
                 try
                 {
                     string sqlPrestamo = @"
-                                        INSERT INTO Prestamos
-                                        (
-                                            IdUsuario,
-                                            IdLibro,
-                                            FechaPrestamo,
-                                            FechaVencimiento,
-                                            Estado
-                                        )
-                                        VALUES
-                                        (
-                                            @IdUsuario,
-                                            @IdLibro,
-                                            GETDATE(),
-                                            DATEADD(MINUTE,5,GETDATE()),
-                                            'Activo'
-                                        )";
+                                INSERT INTO Prestamos
+                                (
+                                    IdUsuario,
+                                    IdLibro,
+                                    FechaPrestamo,
+                                    FechaVencimiento,
+                                    Estado
+                                )
+                                VALUES
+                                (
+                                    @IdUsuario,
+                                    @IdLibro,
+                                    GETDATE(),
+                                    DATEADD(MINUTE,5,GETDATE()),
+                                    'Activo'
+                                )";
 
-                    SqlCommand cmdPrestamo =
-                        new SqlCommand(sqlPrestamo, cn, transaccion);
-
+                    SqlCommand cmdPrestamo = new SqlCommand(sqlPrestamo, cn, transaccion);
                     cmdPrestamo.Parameters.AddWithValue("@IdUsuario", idUsuarioActual);
                     cmdPrestamo.Parameters.AddWithValue("@IdLibro", idLibro);
-
                     cmdPrestamo.ExecuteNonQuery();
 
                     string sqlStock = @"
-                                    UPDATE Libros
-                                    SET Stock = Stock - 1
-                                    WHERE IdLibro = @IdLibro";
+                            UPDATE Libros
+                            SET Stock = Stock - 1
+                            WHERE IdLibro = @IdLibro";
 
-                    SqlCommand cmdStock =
-                        new SqlCommand(sqlStock, cn, transaccion);
-
+                    SqlCommand cmdStock = new SqlCommand(sqlStock, cn, transaccion);
                     cmdStock.Parameters.AddWithValue("@IdLibro", idLibro);
-
                     cmdStock.ExecuteNonQuery();
 
                     transaccion.Commit();
 
                     MessageBox.Show("Libro prestado correctamente.");
-
                     CargarLibros();
                 }
                 catch (Exception ex)
@@ -211,7 +218,29 @@ namespace BilbliotecaUniversitaria
             }
         }
 
-      
+        // Método para saber el límite según el rol
+        private int ObtenerLimitePrestamos(string rol)
+        {
+            if (rol == "Estudiante") return 2;
+            if (rol == "Profesor") return 3;
+            if (rol == "Administrador") return int.MaxValue; // Ilimitado
+            return 1; // Límite por defecto para otros roles 
+        }
+
+        // Método para consultar cuántos libros tiene prestados actualmente
+        private int ObtenerPrestamosActivos(int idUsuario)
+        {
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+                string query = "SELECT COUNT(*) FROM Prestamos WHERE IdUsuario = @IdUsuario AND Estado = 'Activo'";
+                SqlCommand cmd = new SqlCommand(query, cn);
+                cmd.Parameters.AddWithValue("@IdUsuario", idUsuario);
+
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
 
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {
@@ -268,6 +297,8 @@ namespace BilbliotecaUniversitaria
 
             this.Close();
         }
+        
+        
         private void AjustarAlturaTabla()
         {
             dgLibros.UpdateLayout();

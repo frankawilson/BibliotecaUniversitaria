@@ -180,17 +180,6 @@ namespace BilbliotecaUniversitaria
             }
         }
 
-        private void VerPrestamo_Click(object sender, RoutedEventArgs e)
-        {
-            Button boton = sender as Button;
-
-            DataRowView fila =
-                boton.DataContext as DataRowView;
-
-            MessageBox.Show(
-                "Libro: " + fila["Libro"].ToString());
-        }
-
         private void Devolver_Click(object sender, RoutedEventArgs e)
         {
             Button boton = sender as Button;
@@ -250,6 +239,8 @@ namespace BilbliotecaUniversitaria
 
                     CargarPrestamos();
                     CargarCantidadPrestamos();
+                    CargarCantidadVencidos(); 
+                    CargarProximosVencer();  
                     AjustarAlturaTabla();
                 }
                 catch (Exception ex)
@@ -320,7 +311,7 @@ namespace BilbliotecaUniversitaria
                 string sql = @"
                         UPDATE Prestamos
                         SET FechaVencimiento =
-                            DATEADD(DAY, 5, GETDATE())
+                            DATEADD(MINUTE, 5, GETDATE())
                         WHERE IdPrestamo = @IdPrestamo
                         AND Estado = 'Activo'";
 

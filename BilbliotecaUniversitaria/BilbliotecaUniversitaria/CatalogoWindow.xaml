@@ -126,13 +126,14 @@
          <!--Texto Panel Libros-->
         <Border x:Name="BordeLibros"
                 Width="700"
+                
                 Background="White"
                 BorderBrush="DarkCyan"
                 BorderThickness="2"
                 CornerRadius="10"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
-                Margin="180,268,0,0">
+                Margin="180,175,0,0">
 
             <DataGrid x:Name="dgLibros"
                       AutoGenerateColumns="False"
@@ -140,8 +141,8 @@
                       CanUserAddRows="False"
                       RowHeaderWidth="0"
                       BorderThickness="0"
-                      Height="Auto"
-                      VerticalAlignment="Top"
+                      VerticalAlignment="Stretch"
+                      VerticalScrollBarVisibility="Auto"
                       MinHeight="0" 
                       SelectionChanged="dgLibros_SelectionChanged" 
                       Margin="0">

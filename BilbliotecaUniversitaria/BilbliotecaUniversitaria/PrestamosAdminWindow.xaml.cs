@@ -347,7 +347,7 @@ namespace BilbliotecaUniversitaria
                 string sql = @"
                         UPDATE Prestamos
                         SET FechaVencimiento =
-                            DATEADD(DAY, 5, GETDATE())
+                            DATEADD(MINUTE, 5, GETDATE())
                         WHERE IdPrestamo = @IdPrestamo
                         AND Estado = 'Activo'";
 

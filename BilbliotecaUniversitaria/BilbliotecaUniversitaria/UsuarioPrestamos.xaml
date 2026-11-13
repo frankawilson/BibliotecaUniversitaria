@@ -223,6 +223,7 @@
         <!--Texto Panel de Prestamos-->
         <Border x:Name="BordePrestamos"
                 Width="700"
+                Height="330"
                 Background="White"
                 BorderBrush="DarkCyan"
                 BorderThickness="2"
