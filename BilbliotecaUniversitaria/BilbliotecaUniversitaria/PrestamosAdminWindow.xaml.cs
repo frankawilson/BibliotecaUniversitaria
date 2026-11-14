@@ -63,35 +63,31 @@ namespace BilbliotecaUniversitaria
                 cn.Open();
 
                 string sql = @"
-                            SELECT
-                                p.IdPrestamo,
-                                p.IdLibro,
-                                u.Nombre AS Usuario,
-                                l.Titulo AS Libro,
-                                p.FechaPrestamo,
-                                p.FechaVencimiento,
-                                CASE
-                                    WHEN p.FechaVencimiento < GETDATE()
-                                        THEN 'Vencido'
-                                    ELSE 'Activo'
-                                END AS Estado
-                            FROM Prestamos p
-                            INNER JOIN Usuarios u
-                                ON p.IdUsuario = u.IdUsuario
-                            INNER JOIN Libros l
-                                ON p.IdLibro = l.IdLibro
-                            WHERE p.Estado = 'Activo'";
+                    SELECT
+                        p.IdPrestamo,
+                        p.IdLibro,
+                        u.Nombre AS Usuario,
+                        l.Titulo AS Libro,
+                        -- Aplicamos el mismo formato para quitar segundos
+                        CONVERT(VARCHAR(20), p.FechaPrestamo, 100) AS FechaPrestamo,
+                        CONVERT(VARCHAR(20), p.FechaVencimiento, 100) AS FechaVencimiento,
+                        CASE
+                            WHEN p.FechaVencimiento < GETDATE()
+                                THEN 'Vencido'
+                            ELSE 'Activo'
+                        END AS Estado
+                    FROM Prestamos p
+                    INNER JOIN Usuarios u
+                        ON p.IdUsuario = u.IdUsuario
+                    INNER JOIN Libros l
+                        ON p.IdLibro = l.IdLibro
+                    WHERE p.Estado = 'Activo'";
 
-                SqlDataAdapter da =
-                    new SqlDataAdapter(sql, cn);
-
-                DataTable dt =
-                    new DataTable();
-
+                SqlDataAdapter da = new SqlDataAdapter(sql, cn);
+                DataTable dt = new DataTable();
                 da.Fill(dt);
 
-                dgPrestamos.ItemsSource =
-                    dt.DefaultView;
+                dgPrestamos.ItemsSource = dt.DefaultView;
             }
         }
 
@@ -115,17 +111,6 @@ namespace BilbliotecaUniversitaria
                 txtCantidadPrestados.Text =
                     cantidad.ToString();
             }
-        }
-
-        private void VerPrestamo_Click(object sender, RoutedEventArgs e)
-        {
-            Button boton = sender as Button;
-
-            DataRowView fila =
-                boton.DataContext as DataRowView;
-
-            MessageBox.Show(
-                "Libro: " + fila["Libro"].ToString());
         }
 
         private void Devolver_Click(object sender, RoutedEventArgs e)

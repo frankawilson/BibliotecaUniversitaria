@@ -84,7 +84,6 @@ C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaU
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\HomeLoginWindow.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\MainWindow.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\PrestamosAdminWindow.g.cs
-C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\PrestamosPage.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\RegistrarUsuarioWindow.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\UsuarioPrestamos.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\App.g.cs
@@ -94,7 +93,6 @@ C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaU
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\CatalogoWindow.baml
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\MainWindow.baml
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\PrestamosAdminWindow.baml
-C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\PrestamosPage.baml
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\UsuarioPrestamos.baml
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\BilbliotecaUniversitaria.g.resources
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\BilbliotecaUniversitaria.Properties.Resources.resources

@@ -204,10 +204,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="PrestamosPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="RegistrarUsuarioWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -220,9 +216,6 @@
   <ItemGroup>
     <Compile Include="PrestamosAdminWindow.xaml.cs">
       <DependentUpon>PrestamosAdminWindow.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="PrestamosPage.xaml.cs">
-      <DependentUpon>PrestamosPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>

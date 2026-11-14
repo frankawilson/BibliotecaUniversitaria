@@ -317,11 +317,11 @@
 
             <DataGridTextColumn Header="Fecha Préstamo"
                                 Binding="{Binding FechaPrestamo}"
-                                Width="*"/>
+                                Width="140"/>
 
             <DataGridTextColumn Header="Fecha Vencimiento"
                                 Binding="{Binding FechaVencimiento}"
-                                Width="*"/>
+                                Width="140"/>
 
                     <DataGridTemplateColumn Header="Estado"
                         Width="90">
@@ -367,7 +367,7 @@
 
 
                     <DataGridTemplateColumn Header="Acciones"
-                                    Width="200">
+                                    Width="180">
 
                 <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate>
@@ -375,13 +375,15 @@
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center">
 
-                            <Button Content="🔄 Devolver"
-                                    Margin="2"
-                                    Click="Devolver_Click"/>
+                                    <Button Content="🔄 Devolver"
+                                            Margin="2"
+                                            Padding="5,2"
+                                            Click="Devolver_Click"/>
 
                                     <Button Content="🔄 Renovar"
                                             Margin="2"
-                                            Click="Renovar_Click"/>         
+                                            Padding="5,2"
+                                            Click="Renovar_Click"/>     
 
                                 </StackPanel>
 
