@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\
+C:\Users\Bri\source\repos\frankawilson\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\
 BilbliotecaUniversitaria
 none
 false
 DEBUG;TRACE
-C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\App.xaml
+C:\Users\Bri\source\repos\frankawilson\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\App.xaml
 61008643409
 11701499425
 10745792253
-51-1484050972
+52327851803
 CatalogoWindow.xaml;HomeLoginWindow.xaml;MainWindow.xaml;PrestamosAdminWindow.xaml;RegistrarUsuarioWindow.xaml;UsuarioPrestamos.xaml;
 
-False
+True
 
