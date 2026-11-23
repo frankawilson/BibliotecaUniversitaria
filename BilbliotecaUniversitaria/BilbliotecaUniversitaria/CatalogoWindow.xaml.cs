@@ -1,9 +1,6 @@
-﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-
+using BibliotecaUniversitaria.ViewModels;
 
 namespace BibliotecaUniversitaria
 {
@@ -13,10 +10,29 @@ namespace BibliotecaUniversitaria
         {
             InitializeComponent();
 
-            // Aquí inyectamos el ViewModel a la ventana
-            this.DataContext = new CatalogoViewModel();
+            // 1. Conectamos la vista con el ViewModel
+            this.DataContext = new CatalogoViewModel(idUsuario, nombre);
+        }
 
-            // (El resto de cosas como la Bienvenida o buscar, irían aquí o en el ViewModel)
+        // 2. Eventos del buscador
+        private void txtBuscar_GotFocus(object sender, RoutedEventArgs e)
+        {
+            if (txtBuscar.Text == "Buscar por nombre, ISBN o autor...")
+                txtBuscar.Text = "";
+        }
+
+        private void txtBuscar_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtBuscar.Text))
+                txtBuscar.Text = "Buscar por nombre, ISBN o autor...";
+        }
+
+        private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (this.DataContext is CatalogoViewModel vm)
+            {
+                vm.TextoBusqueda = txtBuscar.Text;
+            }
         }
     }
 }

@@ -131,15 +131,16 @@ namespace BibliotecaUniversitaria.ViewModels
             using (SqlConnection cn = new SqlConnection(conexion))
             {
                 cn.Open();
+                // FÍJATE QUE NO TIENE "WHERE p.IdUsuario = @Id"
                 string sql = @"
-                    SELECT p.IdPrestamo, p.IdLibro, u.Nombre AS Usuario, l.Titulo AS Libro,
-                           CONVERT(VARCHAR(20), p.FechaPrestamo, 100) AS FechaPrestamo,
-                           CONVERT(VARCHAR(20), p.FechaVencimiento, 100) AS FechaVencimiento,
-                           CASE WHEN p.FechaVencimiento < GETDATE() THEN 'Vencido' ELSE 'Activo' END AS Estado
-                    FROM Prestamos p
-                    INNER JOIN Usuarios u ON p.IdUsuario = u.IdUsuario
-                    INNER JOIN Libros l ON p.IdLibro = l.IdLibro
-                    WHERE p.Estado = 'Activo'";
+            SELECT p.IdPrestamo, p.IdLibro, u.Nombre AS Usuario, l.Titulo AS Libro,
+                   CONVERT(VARCHAR(20), p.FechaPrestamo, 100) AS FechaPrestamo,
+                   CONVERT(VARCHAR(20), p.FechaVencimiento, 100) AS FechaVencimiento,
+                   CASE WHEN p.FechaVencimiento < GETDATE() THEN 'Vencido' ELSE 'Activo' END AS Estado
+            FROM Prestamos p
+            INNER JOIN Usuarios u ON p.IdUsuario = u.IdUsuario
+            INNER JOIN Libros l ON p.IdLibro = l.IdLibro
+            WHERE p.Estado = 'Activo'"; // <-- Solo filtra los que están activos, no por usuario
 
                 SqlCommand cmd = new SqlCommand(sql, cn);
                 SqlDataReader reader = cmd.ExecuteReader();

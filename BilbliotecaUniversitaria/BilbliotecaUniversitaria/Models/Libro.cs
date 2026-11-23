@@ -9,7 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace BibliotecaUniversitaria
+namespace BibliotecaUniversitaria.Models
 {
     public class Libro
     {
