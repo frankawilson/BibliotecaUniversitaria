@@ -8,11 +8,8 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace BilbliotecaUniversitaria
+namespace BibliotecaUniversitaria
 {
-    /// <summary>
-    /// Interaction logic for HomeLoginWindow.xaml
-    /// </summary>
     public partial class HomeLoginWindow : Window
     {
         public HomeLoginWindow()

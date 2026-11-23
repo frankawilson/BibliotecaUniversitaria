@@ -171,12 +171,17 @@
     <Compile Include="CatalogoWindow.xaml.cs">
       <DependentUpon>CatalogoWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Data\LibroRepository.cs" />
+    <Compile Include="Models\Libro.cs" />
     <Compile Include="RegistrarUsuarioWindow.xaml.cs">
       <DependentUpon>RegistrarUsuarioWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="UsuarioPrestamos.xaml.cs">
       <DependentUpon>UsuarioPrestamos.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ViewModels\CatalogoViewModel.cs" />
+    <Compile Include="ViewModels\MainViewModel.cs" />
+    <Compile Include="ViewModels\PrestamoAdminViewModel.cs" />
     <Page Include="CatalogoWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

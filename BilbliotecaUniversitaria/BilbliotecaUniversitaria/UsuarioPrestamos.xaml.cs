@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace BilbliotecaUniversitaria
+namespace BibliotecaUniversitaria
 {
     public partial class UsuarioPrestamosWindow : Window
     {
