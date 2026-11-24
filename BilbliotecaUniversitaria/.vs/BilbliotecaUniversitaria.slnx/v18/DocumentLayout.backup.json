@@ -3,28 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\viewmodels\\catalogoviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\multaswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\multaswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\viewmodels\\catalogoviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\viewmodels\\catalogoviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\viewmodels\\prestamoadminviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\viewmodels\\prestamoadminviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\viewmodels\\multasviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\viewmodels\\multasviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\catalogowindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\catalogowindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\multaswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\multaswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\catalogowindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\catalogowindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\usuarioprestamos.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\usuarioprestamos.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\data\\librorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\data\\librorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\data\\multasrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\data\\multasrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|c:\\users\\bri\\documents\\1universidad\\progra4\\bibliotecauniversitaria\\bilbliotecauniversitaria\\bilbliotecauniversitaria\\models\\libro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\models\\libro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\services\\multasservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\services\\multasservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\bilbliotecauniversitaria\\services\\multa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{056157AA-F872-4BEB-986F-2D5DF609272E}|BilbliotecaUniversitaria\\BilbliotecaUniversitaria.csproj|solutionrelative:bilbliotecauniversitaria\\services\\multa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,7 +50,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -54,85 +70,136 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PrestamoAdminViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\ViewModels\\PrestamoAdminViewModel.cs",
-              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\ViewModels\\PrestamoAdminViewModel.cs",
-              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\ViewModels\\PrestamoAdminViewModel.cs*",
-              "RelativeToolTip": "BilbliotecaUniversitaria\\ViewModels\\PrestamoAdminViewModel.cs*",
-              "ViewState": "AgIAAH8AAAAAAAAAAEBBwKEAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MainWindow.xaml.cs",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAADwvxgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T21:02:10.171Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Libro.cs",
-              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Models\\Libro.cs",
-              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\Models\\Libro.cs",
-              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Models\\Libro.cs",
-              "RelativeToolTip": "BilbliotecaUniversitaria\\Models\\Libro.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T20:34:27.309Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "LibroRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Data\\LibroRepository.cs",
-              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\Data\\LibroRepository.cs",
-              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Data\\LibroRepository.cs",
-              "RelativeToolTip": "BilbliotecaUniversitaria\\Data\\LibroRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAG0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T20:33:56.113Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CatalogoWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
-              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
-              "RelativeToolTip": "BilbliotecaUniversitaria\\CatalogoWindow.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T20:20:00.812Z",
+              "WhenOpened": "2026-11-24T04:13:06.184Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "CatalogoWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml",
-              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\CatalogoWindow.xaml",
-              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\CatalogoWindow.xaml",
-              "RelativeToolTip": "BilbliotecaUniversitaria\\CatalogoWindow.xaml",
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MainWindow.xaml",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-23T20:19:50.092Z",
+              "WhenOpened": "2026-11-24T04:11:57.149Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
+              "Title": "MultasWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MultasWindow.xaml.cs",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\MultasWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MultasWindow.xaml.cs",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\MultasWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T04:05:44.171Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MultasWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MultasWindow.xaml",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\MultasWindow.xaml",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\MultasWindow.xaml",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\MultasWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-24T04:03:12.989Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UsuarioPrestamos.xaml",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\UsuarioPrestamos.xaml",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\UsuarioPrestamos.xaml",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\UsuarioPrestamos.xaml",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\UsuarioPrestamos.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-24T03:47:10.736Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "CatalogoViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\ViewModels\\CatalogoViewModel.cs",
               "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\ViewModels\\CatalogoViewModel.cs",
               "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\ViewModels\\CatalogoViewModel.cs",
               "RelativeToolTip": "BilbliotecaUniversitaria\\ViewModels\\CatalogoViewModel.cs",
-              "ViewState": "AgIAAG4AAAAAAAAAAAAAAIYAAAArAAAAAAAAAA==",
+              "ViewState": "AgIAAJoAAAAAAAAAAIBAwL8AAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T19:07:38.511Z",
+              "WhenOpened": "2026-11-24T03:34:36.39Z",
               "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MultasViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\ViewModels\\MultasViewModel.cs",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\ViewModels\\MultasViewModel.cs",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\ViewModels\\MultasViewModel.cs",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\ViewModels\\MultasViewModel.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAxwDoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T03:33:03.641Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MultasRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Data\\MultasRepository.cs",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\Data\\MultasRepository.cs",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Data\\MultasRepository.cs",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\Data\\MultasRepository.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAQwCQAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T03:30:32.72Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Multa.cs",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Services\\Multa.cs",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\Services\\Multa.cs",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Services\\Multa.cs",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\Services\\Multa.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T03:26:17.351Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MultasService.cs",
+              "DocumentMoniker": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Services\\MultasService.cs",
+              "RelativeDocumentMoniker": "BilbliotecaUniversitaria\\Services\\MultasService.cs",
+              "ToolTip": "C:\\Users\\Bri\\Documents\\1Universidad\\Progra4\\BibliotecaUniversitaria\\BilbliotecaUniversitaria\\BilbliotecaUniversitaria\\Services\\MultasService.cs",
+              "RelativeToolTip": "BilbliotecaUniversitaria\\Services\\MultasService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T03:24:27.949Z",
               "OwnerCaption": "%2"
             }
           ]

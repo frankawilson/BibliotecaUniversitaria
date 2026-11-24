@@ -261,14 +261,29 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        private void Inicio(object obj) { }
+        private void Inicio(object obj)
+        {
+            // Abre la ventana principal (MainWindow)
+            var main = new MainWindow();
+            main.Show();
+
+            // Cierra la ventana actual (PrestamosAdminWindow)
+            CerrarVentana();
+        }        
         private void IrCatalogo(object obj)
         {
             var ventana = new CatalogoWindow(_idUsuarioActual, _nombreUsuario);
             ventana.Show();
             CerrarVentana();
+        }        
+        private void Salir(object obj)
+        {
+            // Vuelve a la ventana de Login (cierra sesión)
+            var login = new HomeLoginWindow();
+            login.Show();
+
+            CerrarVentana();
         }
-        private void Salir(object obj) => Application.Current.Shutdown();
         private void CerrarVentana()
         {
             foreach (Window window in Application.Current.Windows)

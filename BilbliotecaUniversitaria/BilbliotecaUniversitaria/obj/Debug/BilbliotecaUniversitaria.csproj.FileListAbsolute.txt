@@ -101,3 +101,5 @@ C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaU
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\Bilbliot.5567D468.Up2Date
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\BilbliotecaUniversitaria.exe
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\BilbliotecaUniversitaria.pdb
+C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\MultasWindow.g.cs
+C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\MultasWindow.baml

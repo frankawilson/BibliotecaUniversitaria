@@ -86,6 +86,7 @@
                            />
 
                 <TextBox x:Name="txtUsuario"
+                         Text="{Binding Usuario, UpdateSourceTrigger=PropertyChanged}"
                          Height="30"
                          VerticalContentAlignment="Center"/>
 
@@ -93,6 +94,7 @@
                            Margin="0,15,0,5"/>
 
                 <PasswordBox x:Name="txtPassword"
+                             PasswordChanged="txtPassword_PasswordChanged"
                              Height="30"
                              VerticalContentAlignment="Center"/>
 
@@ -103,11 +105,11 @@
                             Margin="0,25,0,0">
 
                     <Button x:Name="btnIngresar"
+                            Command="{Binding IngresarCommand}"
                             Content="Ingresar"
                             Width="140"
                             Height="35"
                             Margin="0,0,15,0"
-                            Click="btnIngresar_Click"
                             Foreground="White">
 
                         <Button.Background>
@@ -123,9 +125,9 @@
 
                     <Button x:Name="btnRegistrarse"
                             Content="Registrarse"
+                            Command="{Binding RegistrarseCommand}"
                             Width="140"
                             Height="35"
-                            Click="btnRegistrarse_Click"
                             Foreground="White">
 
                         <Button.Background>

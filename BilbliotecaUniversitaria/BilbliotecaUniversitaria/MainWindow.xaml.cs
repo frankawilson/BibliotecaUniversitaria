@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Windows;
-using BibliotecaUniversitaria.ViewModels; 
+using BibliotecaUniversitaria.ViewModels;
 
 namespace BibliotecaUniversitaria
 {
@@ -9,11 +9,8 @@ namespace BibliotecaUniversitaria
         public MainWindow()
         {
             InitializeComponent();
-
-            // Conectamos la Vista con el ViewModel
             this.DataContext = new MainViewModel();
 
-            // Cargar y reproducir video
             string ruta = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "LibVideo.mp4");
             VideoPlayer.Source = new Uri(ruta);
             VideoPlayer.Play();

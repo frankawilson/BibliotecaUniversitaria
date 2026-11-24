@@ -38,7 +38,7 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // COMANDOS
+        // Comandos 
         public ICommand PrestarCommand { get; set; }
         public ICommand InicioCommand { get; set; }
         public ICommand CatalogoCommand { get; set; }
@@ -51,7 +51,7 @@ namespace BibliotecaUniversitaria.ViewModels
             _idUsuarioActual = idUsuario;
             _nombreUsuario = nombre;
 
-            // AQUÍ SE ASIGNA EL NOMBRE PARA LA BIENVENIDA
+            // La bienvenda con el nombre del usuario
             Bienvenida = $"Bienvenido(a) {_nombreUsuario}!";
 
             Libros = new ObservableCollection<Libro>();
@@ -91,7 +91,7 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // LÓGICA DE BOTONES
+        // Botones
         private void PrestarLibro(object obj)
         {
             if (obj is Libro libro)
@@ -102,28 +102,41 @@ namespace BibliotecaUniversitaria.ViewModels
                     return;
                 }
 
-                string rol = _repository.ObtenerRolUsuario(_idUsuarioActual);
-                int limite = ObtenerLimite(rol);
-                int actuales = _repository.ObtenerPrestamosActivos(_idUsuarioActual);
+                // Leemos el rol
+                string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
 
-                if (actuales >= limite)
+                // SI NO ES ADMINISTRADOR, aplicamos todas las reglas y validaciones
+                if (rol != "Administrador")
                 {
-                    MessageBox.Show($"Límite alcanzado. Como {rol}, solo puedes tener {limite} libro(s).");
-                    return;
+                    // Validar límite de libros
+                    int limite = ObtenerLimite(rol);
+                    int actuales = _repository.ObtenerPrestamosActivos(_idUsuarioActual);
+
+                    if (actuales >= limite)
+                    {
+                        MessageBox.Show($"Límite alcanzado. Como {rol}, solo puedes tener {limite} libro(s).");
+                        return;
+                    }
+
+                    // Validar que no tenga libros vencidos
+                    if (_repository.TieneLibrosVencidos(_idUsuarioActual))
+                    {
+                        MessageBox.Show("Tienes libros vencidos. Devuélvelos antes de pedir otro.");
+                        return;
+                    }
                 }
 
-                if (_repository.TieneLibrosVencidos(_idUsuarioActual))
-                {
-                    MessageBox.Show("Tienes libros vencidos. Devuélvelos antes de pedir otro.");
-                    return;
-                }
-
+                // 3. Si pasa las validaciones (o es admin), se procede con el préstamo
                 if (MessageBox.Show($"¿Deseas prestar el libro '{libro.Titulo}'?", "Confirmar", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                 {
                     if (_repository.PrestarLibro(_idUsuarioActual, libro.IdLibro))
                     {
                         MessageBox.Show("Libro prestado con éxito.");
                         CargarLibros();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Ocurrió un error al prestar el libro.");
                     }
                 }
             }
@@ -141,24 +154,53 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void Inicio(object obj)
         {
-            var ventana = new UsuarioPrestamosWindow(_idUsuarioActual, _nombreUsuario);
-            ventana.Show();
+            // Abre la ventana principal (MainWindow)
+            var main = new MainWindow();
+            main.Show();
+
+            // Cierra la ventana actual (PrestamosAdminWindow)
             CerrarVentana();
         }
 
         private void IrPrestamos(object obj)
         {
-            var ventana = new UsuarioPrestamosWindow(_idUsuarioActual, _nombreUsuario);
-            ventana.Show();
+            // Consultamos el rol del usuario actual
+            string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
+
+            // Si es Administrador, abrimos la ventana de Admin
+            if (rol == "Administrador")
+            {
+                var ventanaAdmin = new PrestamosAdminWindow(_idUsuarioActual, _nombreUsuario);
+                ventanaAdmin.Show();
+            }
+            else
+            {
+                // 3. Si es estudiante o profesor, abrimos la de usuario
+                var ventanaUsuario = new UsuarioPrestamosWindow(_idUsuarioActual, _nombreUsuario);
+                ventanaUsuario.Show();
+            }
+
             CerrarVentana();
         }
 
-        private void Multas(object obj) => MessageBox.Show("Módulo de multas en construcción.");
+        private void Multas(object obj)
+        {
+            // Consultamos el rol para pasárselo a la ventana de multas
+            string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
+
+            // Abrimos la ventana de multas
+            var ventanaMultas = new MultasWindow(_idUsuarioActual, _nombreUsuario, rol);
+            ventanaMultas.Show();
+            CerrarVentana(); // Cierra la ventana actual
+        }
+        
 
         private void Salir(object obj)
         {
+            // Vuelve a la ventana de Login (cierra sesión)
             var login = new HomeLoginWindow();
             login.Show();
+
             CerrarVentana();
         }
 

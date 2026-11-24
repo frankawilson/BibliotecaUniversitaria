@@ -119,7 +119,7 @@
 
         <Button x:Name="btnUsuarios" 
                 Content="Usuarios" 
-                 Command="{Binding UsuariosCommand}"
+                Command="{Binding UsuariosCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
                 BorderBrush="White" 
@@ -141,7 +141,7 @@
 
         <Button x:Name="btnPréstamos" 
                 Content="Préstamos" 
-                Command="{Binding CatalogoCommand}"
+                Command="{Binding PréstamosCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
                 BorderBrush="White" 

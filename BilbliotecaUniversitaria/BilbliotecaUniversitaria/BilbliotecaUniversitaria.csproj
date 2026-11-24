@@ -171,16 +171,28 @@
     <Compile Include="CatalogoWindow.xaml.cs">
       <DependentUpon>CatalogoWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="DAL\BibliotecaRepository.cs" />
     <Compile Include="Data\LibroRepository.cs" />
+    <Compile Include="Data\MultasRepository.cs" />
     <Compile Include="Models\Libro.cs" />
+    <Compile Include="Models\Multa.cs" />
+    <Compile Include="MultasWindow.xaml.cs">
+      <DependentUpon>MultasWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="RegistrarUsuarioWindow.xaml.cs">
       <DependentUpon>RegistrarUsuarioWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Security\SesionActual.cs" />
+    <Compile Include="Services\BibliotecaService.cs" />
+    <Compile Include="Services\Multa.cs" />
+    <Compile Include="Services\MultasService.cs" />
     <Compile Include="UsuarioPrestamos.xaml.cs">
       <DependentUpon>UsuarioPrestamos.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\CatalogoViewModel.cs" />
+    <Compile Include="ViewModels\LoginViewModel.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
+    <Compile Include="ViewModels\MultasViewModel.cs" />
     <Compile Include="ViewModels\PrestamoAdminViewModel.cs" />
     <Page Include="CatalogoWindow.xaml">
       <SubType>Designer</SubType>
@@ -205,6 +217,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="MultasWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="PrestamosAdminWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

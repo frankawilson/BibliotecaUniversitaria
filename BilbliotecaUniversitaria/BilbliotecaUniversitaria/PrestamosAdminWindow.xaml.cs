@@ -42,5 +42,6 @@ namespace BibliotecaUniversitaria
                 vm.TextoBusqueda = txtBuscar.Text;
             }
         }
-    }
+
+     }
 }
