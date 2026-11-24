@@ -17,18 +17,58 @@ namespace BibliotecaUniversitaria.ViewModels
         private string _rolUsuario;
 
         public string Bienvenida { get; set; }
+
+        // Lista de multas para la tabla
         public ObservableCollection<Multa> ListaMultas { get; set; }
 
-        private decimal _totalPendiente;
-        public string TotalPendiente => $"Total Pendiente: €{_totalPendiente}";
+        // Comandos
+        public ICommand PagarCommand { get; set; }
+        public ICommand InicioCommand { get; set; }
+        public ICommand CatalogoCommand { get; set; }
+        public ICommand PrestamosCommand { get; set; }
+        public ICommand MultasCommand { get; set; }
+        public ICommand SalirCommand { get; set; }
+
+        // Propiedades para las tarjetas de arriba
+        private string _cantidadPendientes;
+        public string CantidadPendientes
+        {
+            get { return _cantidadPendientes; }
+            set { _cantidadPendientes = value; OnPropertyChanged(nameof(CantidadPendientes)); }
+        }
+
+        private string _cantidadPagadas;
+        public string CantidadPagadas
+        {
+            get { return _cantidadPagadas; }
+            set { _cantidadPagadas = value; OnPropertyChanged(nameof(CantidadPagadas)); }
+        }
+
+        private string _totalDinero;
+        public string TotalDinero
+        {
+            get { return _totalDinero; }
+            set { _totalDinero = value; OnPropertyChanged(nameof(TotalDinero)); }
+        }
 
         public MultasViewModel(int idUsuario, string nombre, string rol)
         {
             _idUsuarioActual = idUsuario;
             _rolUsuario = rol;
             Bienvenida = $"Multas de: {nombre}";
+
             ListaMultas = new ObservableCollection<Multa>();
 
+            // Inicialización de comandos
+            PagarCommand = new RelayCommand(PagarMulta);
+            InicioCommand = new RelayCommand(Inicio);
+            CatalogoCommand = new RelayCommand(IrCatalogo);
+            PrestamosCommand = new RelayCommand(IrPrestamos);
+            MultasCommand = new RelayCommand(RecargarMultas);
+            SalirCommand = new RelayCommand(Salir);
+
+            // Generar multas de libros vencidos y cargar la tabla
+            _repository.GenerarMultasVencidas();
             CargarMultas();
         }
 
@@ -36,10 +76,10 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             ListaMultas.Clear();
 
-            // Si es admin, ve TODAS las multas. Si es usuario, solo las suyas.
-            var multas = _repository.ObtenerTodasLasMultas(); // (Necesitas agregar este método al repositorio)
+            // Traemos todas las multas (el admin ve todas, el usuario solo las suyas)
+            var multas = _repository.ObtenerTodasLasMultas();
 
-            if (_rolUsuario != "Administrador")
+            if (_rolUsuario.Trim() != "Administrador")
             {
                 multas = multas.Where(m => m.IdUsuario == _idUsuarioActual).ToList();
             }
@@ -49,8 +89,86 @@ namespace BibliotecaUniversitaria.ViewModels
                 ListaMultas.Add(m);
             }
 
-            _totalPendiente = multas.Where(m => !m.Pagada).Sum(m => m.Monto);
-            OnPropertyChanged(nameof(TotalPendiente));
+            // Calcular los contadores para las tarjetas
+            var pendientes = multas.Where(m => !m.Pagada).ToList();
+            var pagadas = multas.Where(m => m.Pagada).ToList();
+
+            CantidadPendientes = pendientes.Count.ToString();
+            CantidadPagadas = pagadas.Count.ToString();
+            TotalDinero = $"₡{pendientes.Sum(m => m.Monto):N2}";
+        }
+
+        private void PagarMulta(object obj)
+        {
+            if (obj is Multa multa)
+            {
+                if (multa.Pagada)
+                {
+                    MessageBox.Show("Esta multa ya está pagada.");
+                    return;
+                }
+
+                if (MessageBox.Show($"¿Desea pagar la multa de ₡{multa.Monto:N2}?", "Confirmar Pago", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                {
+                    if (_repository.PagarMulta(multa.IdMulta))
+                    {
+                        MessageBox.Show("Multa pagada correctamente.");
+                        CargarMultas(); // Recarga la tabla y los contadores
+                    }
+                    else
+                    {
+                        MessageBox.Show("Ocurrió un error al procesar el pago.");
+                    }
+                }
+            }
+        }
+
+        // --- MÉTODOS DE NAVEGACIÓN ---
+        private void RecargarMultas(object obj) => CargarMultas();
+
+        private void Inicio(object obj)
+        {
+            var main = new MainWindow();
+            main.Show();
+            CerrarVentana();
+        }
+
+        private void IrCatalogo(object obj)
+        {
+            var ventana = new CatalogoWindow(_idUsuarioActual, _nombreUsuario);
+            ventana.Show();
+            CerrarVentana();
+        }
+
+        private void IrPrestamos(object obj)
+        {
+            var rol = _repository.ObtenerRolUsuario(_idUsuarioActual); // Si tienes este método
+            if (rol == "Administrador")
+            {
+                var admin = new PrestamosAdminWindow(_idUsuarioActual, _nombreUsuario);
+                admin.Show();
+            }
+            else
+            {
+                var usuario = new UsuarioPrestamosWindow(_idUsuarioActual, _nombreUsuario);
+                usuario.Show();
+            }
+            CerrarVentana();
+        }
+
+        private void Salir(object obj)
+        {
+            var login = new HomeLoginWindow();
+            login.Show();
+            CerrarVentana();
+        }
+
+        private void CerrarVentana()
+        {
+            foreach (Window window in Application.Current.Windows)
+            {
+                if (window is MultasWindow) { window.Close(); break; }
+            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

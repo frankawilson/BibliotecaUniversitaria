@@ -10,5 +10,6 @@ namespace BibliotecaUniversitaria.Services
         public decimal Monto { get; set; }
         public bool Pagada { get; set; }
         public DateTime FechaMulta { get; set; }
+        public string NombreUsuario { get; set; }
     }
 }

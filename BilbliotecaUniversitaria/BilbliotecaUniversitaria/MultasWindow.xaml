@@ -12,8 +12,11 @@
         <Image x:Name="IMG_Backgroud" HorizontalAlignment="Center" Height="646" VerticalAlignment="Center" Width="900" Source="/temple-of-books-6.jpg" Stretch="Fill" StretchDirection="DownOnly" Opacity="0.5"/>
 
         <!--Rectangulo a la izquierda-->
-        <Rectangle x:Name="LeftBox" HorizontalAlignment="Left" Height="634" Fill="DarkCyan"  
-               VerticalAlignment="Top" Width="168" Margin="1,-1,0,0"/>
+        <Rectangle x:Name="LeftBox" 
+                   HorizontalAlignment="Left" 
+                   Height="634" Fill="DarkCyan"  
+                   VerticalAlignment="Top" 
+                   Width="168" Margin="1,-1,0,0"/>
 
         <!--Icono-->
         <Image HorizontalAlignment="Left" Height="60" Margin="5,6,0,0" VerticalAlignment="Top" 
@@ -41,7 +44,7 @@
         <!--Botones del Menú -->
         <Button x:Name="btnInicio" Content="Inicio" Command="{Binding InicioCommand}"
                 HorizontalContentAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="White" 
-                VerticalAlignment="Top" FontSize="12" Foreground="White" HorizontalAlignment="Left"
+                VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left"
                 Height="30" Width="140" Margin="13,91,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -56,7 +59,7 @@
 
         <Button x:Name="btnCatalogo" Content="Catálogo" Command="{Binding CatalogoCommand}"
                 HorizontalContentAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="White" 
-                VerticalAlignment="Top" FontSize="12" Foreground="White" HorizontalAlignment="Left" 
+                VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left" 
                 Height="30" Width="140" Margin="13,148,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -71,7 +74,7 @@
 
         <Button x:Name="btnPréstamos" Content="Préstamos" Command="{Binding PrestamosCommand}"
                 HorizontalContentAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="White" 
-                VerticalAlignment="Top" FontSize="12" Foreground="White" HorizontalAlignment="Left" 
+                VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left"                 
                 Height="30" Width="140" Margin="13,205,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -86,7 +89,7 @@
 
         <Button x:Name="btnMultas" Content="Multas" Command="{Binding MultasCommand}"
                 HorizontalContentAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="White" 
-                VerticalAlignment="Top" FontSize="12" Foreground="White" HorizontalAlignment="Left" 
+                VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left"                 
                 Height="30" Width="140" Margin="13,262,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -99,113 +102,141 @@
             </Button.Effect>
         </Button>
 
+        <Label x:Name="Sistema" Content="SISTEMA" FontSize="10" Foreground="LightSeaGreen" HorizontalContentAlignment="Left" 
+               HorizontalAlignment="Left" Margin="10,463,0,0" VerticalAlignment="Top" Width="106" FontWeight="Bold"/>
+
         <Button x:Name="btnSalir" Content="Salir" Command="{Binding SalirCommand}"
                 HorizontalContentAlignment="Center" BorderThickness="1,1,1,1" BorderBrush="White" 
-                VerticalAlignment="Top" FontSize="12" Foreground="White" HorizontalAlignment="Left" 
+                VerticalAlignment="Top" FontSize="12" RenderTransformOrigin="0.5,0.5" Foreground="White" HorizontalAlignment="Left" 
                 Height="30" Width="140" Margin="13,542,0,0" Background="DarkCyan">
             <Button.Effect>
                 <DropShadowEffect/>
             </Button.Effect>
         </Button>
 
-        <!-- Panel de Multas -->
-        <Border x:Name="BordeMultas" 
-                Width="700" 
-                Height="450"
-                Background="White" 
-                BorderBrush="DarkCyan" 
-                BorderThickness="2" 
-                CornerRadius="10" 
-                HorizontalAlignment="Left" 
-                VerticalAlignment="Top" 
-                Margin="180,100,0,0">
+        <!-- ========================================== -->
+        <!-- TARJETAS DE CONTADORES                     -->
+        <!-- ========================================== -->
+        <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="244,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="⚠️ Multas Pendientes" Foreground="DarkCyan" FontSize="14" FontWeight="Bold" TextAlignment="Center" Margin="0,10,0,5"/>
+                <TextBlock Text="{Binding CantidadPendientes}" Foreground="Red" FontSize="32" FontWeight="Bold" TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
 
-            <Grid Margin="15">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <!-- Título y Total -->
-                    <RowDefinition Height="*"/>
-                    <!-- Tabla -->
-                </Grid.RowDefinitions>
+        <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="450,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="💰 Total a Pagar" Foreground="DarkCyan" FontSize="14" FontWeight="Bold" TextAlignment="Center" Margin="0,10,0,5"/>
+                <TextBlock Text="{Binding TotalDinero}" Foreground="Red" FontSize="26" FontWeight="Bold" TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
 
-                <!-- Título y Total -->
-                <StackPanel Grid.Row="0" Margin="5,5,0,15">
-                    <Label Content="Multas Pendientes" 
-                           FontSize="26" 
-                           FontWeight="Bold" 
-                           Foreground="DarkCyan" 
-                           Padding="0"/>
+        <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="656,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="✅ Multas Pagadas" Foreground="DarkCyan" FontSize="14" FontWeight="Bold" TextAlignment="Center" Margin="0,10,0,5"/>
+                <TextBlock Text="{Binding CantidadPagadas}" Foreground="Green" FontSize="32" FontWeight="Bold" TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
 
-                    <Label Content="{Binding TotalPendiente}" 
-                           FontSize="18" 
-                           FontWeight="Bold" 
-                           Foreground="Red" 
-                           Margin="0,5,0,0" 
-                           Padding="0"/>
-                </StackPanel>
+        <!-- ========================================== -->
+        <!-- TABLA DE MULTAS                            -->
+        <!-- ========================================== -->
+        <Border x:Name="BordeMultas" Width="700" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="180,268,0,0">
+            <DataGrid x:Name="dgMultas"
+                      ItemsSource="{Binding ListaMultas}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      RowHeaderWidth="0"
+                      BorderThickness="0"
+                      Height="Auto"
+                      VerticalAlignment="Top"
+                      MinHeight="0"
+                      MaxHeight="330"
+                      VerticalScrollBarVisibility="Auto">
 
-                <!-- Tabla de Multas -->
-                <DataGrid Grid.Row="1" 
-                          ItemsSource="{Binding ListaMultas}" 
-                          AutoGenerateColumns="False" 
-                          CanUserAddRows="False" 
-                          RowHeaderWidth="0" 
-                          BorderThickness="0" 
-                          VerticalAlignment="Stretch" 
-                          VerticalScrollBarVisibility="Auto">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="DarkCyan"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="Height" Value="40"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
 
-                    <DataGrid.ColumnHeaderStyle>
-                        <Style TargetType="DataGridColumnHeader">
-                            <Setter Property="Background" Value="DarkCyan"/>
-                            <Setter Property="Foreground" Value="White"/>
-                            <Setter Property="FontWeight" Value="Bold"/>
-                            <Setter Property="FontSize" Value="14"/>
-                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                            <Setter Property="VerticalContentAlignment" Value="Center"/>
-                            <Setter Property="Height" Value="40"/>
-                        </Style>
-                    </DataGrid.ColumnHeaderStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Background" Value="White"/>
+                        <Setter Property="BorderBrush" Value="DarkCyan"/>
+                        <Setter Property="Foreground" Value="DarkCyan"/>
+                        <Setter Property="Padding" Value="10,5"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.CellStyle>
 
-                    <DataGrid.CellStyle>
-                        <Style TargetType="DataGridCell">
-                            <Setter Property="Background" Value="White"/>
-                            <Setter Property="BorderBrush" Value="DarkCyan"/>
-                            <Setter Property="Foreground" Value="DarkCyan"/>
-                            <Setter Property="Padding" Value="10,5"/>
-                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                            <Setter Property="VerticalContentAlignment" Value="Center"/>
-                        </Style>
-                    </DataGrid.CellStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding IdMulta}" Width="60"/>
+                    <DataGridTextColumn Header="Usuario" Binding="{Binding NombreUsuario}" Width="*"/>
+                    <DataGridTextColumn Header="ID Préstamo" Binding="{Binding IdPrestamo}" Width="100"/>
+                    <DataGridTextColumn Header="Monto" Binding="{Binding Monto, StringFormat=₡{0:N2}}" Width="110"/>
+                    <DataGridTextColumn Header="Fecha" Binding="{Binding FechaMulta, StringFormat={}{0:dd/MM/yyyy}}" Width="100"/>
 
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="ID Multa" Binding="{Binding IdMulta}" Width="80"/>
-                        <DataGridTextColumn Header="ID Préstamo" Binding="{Binding IdPrestamo}" Width="100"/>
-                        <DataGridTextColumn Header="Monto (₡)" Binding="{Binding Monto, StringFormat=₡{0:N2}}" Width="120"/>
-                        <DataGridTextColumn Header="Fecha" Binding="{Binding FechaMulta, StringFormat={}{0:dd/MM/yyyy}}" Width="120"/>
+                    <DataGridTemplateColumn Header="Estado" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock FontWeight="Bold" HorizontalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="Pendiente"/>
+                                            <Setter Property="Foreground" Value="Red"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Pagada}" Value="True">
+                                                    <Setter Property="Text" Value="Pagada"/>
+                                                    <Setter Property="Foreground" Value="Green"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn Header="Estado" Width="120">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock FontWeight="Bold" HorizontalAlignment="Center">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Text" Value="Pendiente"/>
-                                                <Setter Property="Foreground" Value="Red"/>
+                    <DataGridTemplateColumn Header="Acciones" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Content="💵 Pagar"
+                                            Command="{Binding DataContext.PagarCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}"
+                                            Margin="2"
+                                            Padding="5,2">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Pagada}" Value="True">
-                                                        <Setter Property="Text" Value="Pagada"/>
-                                                        <Setter Property="Foreground" Value="Green"/>
+                                                        <Setter Property="IsEnabled" Value="False"/>
+                                                        <Setter Property="Content" Value="Pagada"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </Grid>
+                                        </Button.Style>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
         </Border>
+
+        <Label x:Name="lblBienvenida" Content="{Binding Bienvenida}" FontSize="24" FontWeight="Bold" Foreground="DarkCyan" Margin="204,112,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Label.Effect>
+                <DropShadowEffect/>
+            </Label.Effect>
+        </Label>
     </Grid>
 </Window>
