@@ -9,8 +9,6 @@ using Microsoft.Data.SqlClient;
 
 namespace BibliotecaUniversitaria.ViewModels
 {
-
-    
     public class PrestamoDTO
     {
         public int IdPrestamo { get; set; }
@@ -71,12 +69,14 @@ namespace BibliotecaUniversitaria.ViewModels
             set { _proximosVencer = value; OnPropertyChanged(nameof(ProximosVencer)); }
         }
 
+        // COMANDOS
         public ICommand DevolverCommand { get; set; }
         public ICommand RenovarCommand { get; set; }
         public ICommand SalirCommand { get; set; }
         public ICommand InicioCommand { get; set; }
         public ICommand CatalogoCommand { get; set; }
         public ICommand UsuariosCommand { get; set; }
+        public ICommand PrestamosCommand { get; set; } // <-- Para el botón de préstamos
         public ICommand MultasCommand { get; set; }
         public ICommand ReportesCommand { get; set; }
         public ICommand ConfiguracionCommand { get; set; }
@@ -88,17 +88,19 @@ namespace BibliotecaUniversitaria.ViewModels
             _nombreUsuario = nombre;
 
             Prestamos = new ObservableCollection<PrestamoDTO>();
+
+            // Inicialización de todos los comandos
             DevolverCommand = new RelayCommand(Devolver);
             RenovarCommand = new RelayCommand(Renovar);
             SalirCommand = new RelayCommand(Salir);
             InicioCommand = new RelayCommand(Inicio);
             CatalogoCommand = new RelayCommand(IrCatalogo);
             UsuariosCommand = new RelayCommand(Usuarios);
+            PrestamosCommand = new RelayCommand(RecargarPrestamos); // Botón de préstamos
             MultasCommand = new RelayCommand(Multas);
             ReportesCommand = new RelayCommand(Reportes);
             ConfiguracionCommand = new RelayCommand(Configuracion);
             AyudaCommand = new RelayCommand(Ayuda);
-
 
             CargarDatos();
             MostrarAlertasVencimiento();
@@ -131,16 +133,15 @@ namespace BibliotecaUniversitaria.ViewModels
             using (SqlConnection cn = new SqlConnection(conexion))
             {
                 cn.Open();
-                // FÍJATE QUE NO TIENE "WHERE p.IdUsuario = @Id"
                 string sql = @"
-            SELECT p.IdPrestamo, p.IdLibro, u.Nombre AS Usuario, l.Titulo AS Libro,
-                   CONVERT(VARCHAR(20), p.FechaPrestamo, 100) AS FechaPrestamo,
-                   CONVERT(VARCHAR(20), p.FechaVencimiento, 100) AS FechaVencimiento,
-                   CASE WHEN p.FechaVencimiento < GETDATE() THEN 'Vencido' ELSE 'Activo' END AS Estado
-            FROM Prestamos p
-            INNER JOIN Usuarios u ON p.IdUsuario = u.IdUsuario
-            INNER JOIN Libros l ON p.IdLibro = l.IdLibro
-            WHERE p.Estado = 'Activo'"; // <-- Solo filtra los que están activos, no por usuario
+                    SELECT p.IdPrestamo, p.IdLibro, u.Nombre AS Usuario, l.Titulo AS Libro,
+                           CONVERT(VARCHAR(20), p.FechaPrestamo, 100) AS FechaPrestamo,
+                           CONVERT(VARCHAR(20), p.FechaVencimiento, 100) AS FechaVencimiento,
+                           CASE WHEN p.FechaVencimiento < GETDATE() THEN 'Vencido' ELSE 'Activo' END AS Estado
+                    FROM Prestamos p
+                    INNER JOIN Usuarios u ON p.IdUsuario = u.IdUsuario
+                    INNER JOIN Libros l ON p.IdLibro = l.IdLibro
+                    WHERE p.Estado = 'Activo'";
 
                 SqlCommand cmd = new SqlCommand(sql, cn);
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -165,7 +166,6 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             if (_todosLosPrestamos == null) return;
 
-            // Solo validamos si está vacío
             if (string.IsNullOrWhiteSpace(TextoBusqueda))
             {
                 Prestamos = new ObservableCollection<PrestamoDTO>(_todosLosPrestamos);
@@ -179,6 +179,7 @@ namespace BibliotecaUniversitaria.ViewModels
                 Prestamos = new ObservableCollection<PrestamoDTO>(filtrados);
             }
         }
+
         private void CargarContadores()
         {
             using (SqlConnection cn = new SqlConnection(conexion))
@@ -261,29 +262,62 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
+        // --- MÉTODOS DE LOS BOTONES DEL MENÚ LATERAL ---
+
         private void Inicio(object obj)
         {
-            // Abre la ventana principal (MainWindow)
             var main = new MainWindow();
             main.Show();
-
-            // Cierra la ventana actual (PrestamosAdminWindow)
             CerrarVentana();
-        }        
+        }
+
         private void IrCatalogo(object obj)
         {
             var ventana = new CatalogoWindow(_idUsuarioActual, _nombreUsuario);
             ventana.Show();
             CerrarVentana();
-        }        
-        private void Salir(object obj)
-        {
-            // Vuelve a la ventana de Login (cierra sesión)
-            var login = new HomeLoginWindow();
-            login.Show();
+        }
 
+        private void RecargarPrestamos(object obj)
+        {
+            CargarDatos(); // Refresca la tabla de préstamos
+            MessageBox.Show("Lista de préstamos actualizada.");
+        }
+
+        private void Usuarios(object obj)
+        {
+            MessageBox.Show("Módulo de Usuarios en construcción.");
+        }
+
+        private void Multas(object obj)
+        {
+            var ventana = new MultasWindow(_idUsuarioActual, _nombreUsuario, "Administrador");
+            ventana.Show();
             CerrarVentana();
         }
+
+        private void Reportes(object obj)
+        {
+            MessageBox.Show("Módulo de Reportes en construcción.");
+        }
+
+        private void Configuracion(object obj)
+        {
+            MessageBox.Show("Módulo de Configuración en construcción.");
+        }
+
+        private void Ayuda(object obj)
+        {
+            MessageBox.Show("Módulo de Ayuda en construcción.");
+        }
+
+        private void Salir(object obj)
+        {
+            var login = new HomeLoginWindow();
+            login.Show();
+            CerrarVentana();
+        }
+
         private void CerrarVentana()
         {
             foreach (Window window in Application.Current.Windows)
@@ -291,16 +325,8 @@ namespace BibliotecaUniversitaria.ViewModels
                 if (window is PrestamosAdminWindow) { window.Close(); break; }
             }
         }
-        private void Usuarios(object obj) {  }
-        private void Multas(object obj) {  }
-        private void Reportes(object obj) { }
-        private void Configuracion(object obj) { }
-        private void Ayuda(object obj) { }
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-
     }
-
-
 }

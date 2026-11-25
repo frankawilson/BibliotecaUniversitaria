@@ -194,6 +194,7 @@
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\MultasViewModel.cs" />
     <Compile Include="ViewModels\PrestamoAdminViewModel.cs" />
+    <Compile Include="ViewModels\UsuarioPrestamosViewModel.cs" />
     <Page Include="CatalogoWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

@@ -18,6 +18,20 @@
                    VerticalAlignment="Top" 
                    Width="168" Margin="1,-1,0,0"/>
 
+        <!--Busqueda-->
+        <TextBox x:Name="txtBuscar"
+                 Text="Buscar multa por usuario o ID..."
+                 GotFocus="txtBuscar_GotFocus"
+                 LostFocus="txtBuscar_LostFocus"
+                 TextChanged="txtBuscar_TextChanged"
+                 Margin="200,10,347,554"
+                 BorderThickness="5"
+                 BorderBrush="DarkCyan"
+                 Background="Transparent"
+                 VerticalContentAlignment="Center"
+                 Foreground="DarkCyan"
+                 FontSize="18"/>
+
         <!--Icono-->
         <Image HorizontalAlignment="Left" Height="60" Margin="5,6,0,0" VerticalAlignment="Top" 
            Width="61" Source="/libIcon.png"/>
@@ -114,9 +128,7 @@
             </Button.Effect>
         </Button>
 
-        <!-- ========================================== -->
-        <!-- TARJETAS DE CONTADORES                     -->
-        <!-- ========================================== -->
+        <!-- Tarjetas de contadores -->
         <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="244,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="⚠️ Multas Pendientes" Foreground="DarkCyan" FontSize="14" FontWeight="Bold" TextAlignment="Center" Margin="0,10,0,5"/>

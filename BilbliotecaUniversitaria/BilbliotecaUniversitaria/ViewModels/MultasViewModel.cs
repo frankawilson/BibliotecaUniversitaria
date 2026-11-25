@@ -16,6 +16,9 @@ namespace BibliotecaUniversitaria.ViewModels
         private int _idUsuarioActual;
         private string _rolUsuario;
 
+        // 1. AGREGAMOS LA VARIABLE AQUÍ
+        private string _nombreUsuario;
+
         public string Bienvenida { get; set; }
 
         // Lista de multas para la tabla
@@ -51,11 +54,33 @@ namespace BibliotecaUniversitaria.ViewModels
             set { _totalDinero = value; OnPropertyChanged(nameof(TotalDinero)); }
         }
 
+        private string _textoBusqueda;
+        public string TextoBusqueda
+        {
+            get { return _textoBusqueda; }
+            set
+            {
+                _textoBusqueda = value;
+                CargarMultas();
+                OnPropertyChanged(nameof(TextoBusqueda));
+            }
+        }
+
         public MultasViewModel(int idUsuario, string nombre, string rol)
         {
             _idUsuarioActual = idUsuario;
-            _rolUsuario = rol;
-            Bienvenida = $"Multas de: {nombre}";
+            _rolUsuario = rol.Trim();
+            _nombreUsuario = nombre;
+
+            // LÓGICA DEL TÍTULO
+            if (_rolUsuario == "Administrador")
+            {
+                Bienvenida = "Gestión Global de Multas (Todos los Usuarios)";
+            }
+            else
+            {
+                Bienvenida = $"Mis Multas: {nombre}";
+            }
 
             ListaMultas = new ObservableCollection<Multa>();
 
@@ -76,12 +101,21 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             ListaMultas.Clear();
 
-            // Traemos todas las multas (el admin ve todas, el usuario solo las suyas)
             var multas = _repository.ObtenerTodasLasMultas();
 
+            // FILTRO POR ROL
             if (_rolUsuario.Trim() != "Administrador")
             {
                 multas = multas.Where(m => m.IdUsuario == _idUsuarioActual).ToList();
+            }
+
+            // FILTRO POR BÚSQUEDA
+            if (!string.IsNullOrWhiteSpace(TextoBusqueda) && TextoBusqueda != "Buscar multa por usuario o ID...")
+            {
+                multas = multas.Where(m =>
+                    m.IdMulta.ToString().Contains(TextoBusqueda) ||
+                    m.NombreUsuario.ToLower().Contains(TextoBusqueda.ToLower())
+                ).ToList();
             }
 
             foreach (var m in multas)
@@ -89,7 +123,7 @@ namespace BibliotecaUniversitaria.ViewModels
                 ListaMultas.Add(m);
             }
 
-            // Calcular los contadores para las tarjetas
+            // Calcular los contadores (con la lista ya filtrada)
             var pendientes = multas.Where(m => !m.Pagada).ToList();
             var pagadas = multas.Where(m => m.Pagada).ToList();
 
@@ -123,7 +157,6 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // --- MÉTODOS DE NAVEGACIÓN ---
         private void RecargarMultas(object obj) => CargarMultas();
 
         private void Inicio(object obj)
@@ -135,6 +168,7 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void IrCatalogo(object obj)
         {
+            // Ahora sí encontrará _nombreUsuario
             var ventana = new CatalogoWindow(_idUsuarioActual, _nombreUsuario);
             ventana.Show();
             CerrarVentana();
@@ -142,8 +176,8 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void IrPrestamos(object obj)
         {
-            var rol = _repository.ObtenerRolUsuario(_idUsuarioActual); // Si tienes este método
-            if (rol == "Administrador")
+            // Usamos la variable _rolUsuario que ya guardamos al inicio
+            if (_rolUsuario.Trim() == "Administrador")
             {
                 var admin = new PrestamosAdminWindow(_idUsuarioActual, _nombreUsuario);
                 admin.Show();
