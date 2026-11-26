@@ -12,12 +12,13 @@ namespace BibliotecaUniversitaria.ViewModels
     {
         private string conexion = "Server=localhost;Database=BibliotecaDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        // Propiedades para los TextBox y PasswordBox
+        // Propiedades normales
         public string Nombre { get; set; }
-        public string Telefono { get; set; }
-        public string Correo { get; set; }
         public string Usuario { get; set; }
+        public string RolSeleccionado { get; set; }
+        public List<string> ListaRoles { get; set; }
 
+        // Propiedades para las contraseñas
         private string _password;
         public string Password
         {
@@ -32,9 +33,48 @@ namespace BibliotecaUniversitaria.ViewModels
             set { _confirmarPassword = value; OnPropertyChanged(nameof(ConfirmarPassword)); }
         }
 
-        public string RolSeleccionado { get; set; }
+        // --- PROPIEDADES CON VALIDACIÓN EN TIEMPO REAL (Solo una vez) ---
 
-        public List<string> ListaRoles { get; set; }
+        private string _correo;
+        public string Correo
+        {
+            get => _correo;
+            set
+            {
+                _correo = value;
+                // Si hay texto y no es válido, ErrorCorreo se pone true
+                ErrorCorreo = !string.IsNullOrEmpty(value) && !ValidacionesService.ValidarCorreo(value);
+                OnPropertyChanged(nameof(Correo));
+            }
+        }
+
+        private string _telefono;
+        public string Telefono
+        {
+            get => _telefono;
+            set
+            {
+                _telefono = value;
+                // Si hay texto y no son 8 dígitos, ErrorTelefono se pone true
+                ErrorTelefono = !string.IsNullOrEmpty(value) && !ValidacionesService.ValidarTelefono(value);
+                OnPropertyChanged(nameof(Telefono));
+            }
+        }
+
+        // Propiedades que usa el XAML para pintar el borde rojo
+        private bool _errorCorreo;
+        public bool ErrorCorreo
+        {
+            get => _errorCorreo;
+            set { _errorCorreo = value; OnPropertyChanged(nameof(ErrorCorreo)); }
+        }
+
+        private bool _errorTelefono;
+        public bool ErrorTelefono
+        {
+            get => _errorTelefono;
+            set { _errorTelefono = value; OnPropertyChanged(nameof(ErrorTelefono)); }
+        }
 
         // Comandos
         public ICommand RegistrarseCommand { get; set; }
@@ -58,28 +98,25 @@ namespace BibliotecaUniversitaria.ViewModels
                 return;
             }
 
-            // 2. Validar Correo
+            // 2. Validaciones de formato (por si acaso)
             if (!ValidacionesService.ValidarCorreo(Correo.Trim()))
             {
-                MessageBox.Show("El correo electrónico no tiene un formato válido (ej: usuario@dominio.com).");
+                MessageBox.Show("El correo electrónico no tiene un formato válido.");
                 return;
             }
 
-            // 3. Validar Teléfono
             if (!ValidacionesService.ValidarTelefono(Telefono.Trim()))
             {
                 MessageBox.Show("El teléfono debe tener exactamente 8 dígitos numéricos.");
                 return;
             }
 
-            // 4. Validar Contraseñas
             if (Password != ConfirmarPassword)
             {
                 MessageBox.Show("Las contraseñas no coinciden.");
                 return;
             }
 
-            // 5. Validar Rol
             if (string.IsNullOrWhiteSpace(RolSeleccionado))
             {
                 MessageBox.Show("Debe seleccionar un rol.");
