@@ -3,6 +3,7 @@ using BibliotecaUniversitaria.Services;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
+using System.Data;
 
 namespace BibliotecaUniversitaria.Data
 {
@@ -76,13 +77,17 @@ namespace BibliotecaUniversitaria.Data
             using (SqlConnection cn = new SqlConnection(conexion))
             {
                 cn.Open();
-                string query = "UPDATE Multas SET Pagada = 1 WHERE IdMulta = @IdMulta";
-
-                using (SqlCommand cmd = new SqlCommand(query, cn))
+                try
                 {
+                    SqlCommand cmd = new SqlCommand("sp_PagarMulta", cn);
+                    cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@IdMulta", idMulta);
-                    int filasAfectadas = cmd.ExecuteNonQuery();
-                    return filasAfectadas > 0;
+                    cmd.ExecuteNonQuery();
+                    return true;
+                }
+                catch
+                {
+                    return false;
                 }
             }
         }

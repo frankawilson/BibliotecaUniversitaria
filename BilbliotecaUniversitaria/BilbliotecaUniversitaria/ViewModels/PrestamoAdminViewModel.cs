@@ -1,11 +1,12 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Data;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using Microsoft.Data.SqlClient;
 
 namespace BibliotecaUniversitaria.ViewModels
 {
@@ -210,24 +211,19 @@ namespace BibliotecaUniversitaria.ViewModels
                     using (SqlConnection cn = new SqlConnection(conexion))
                     {
                         cn.Open();
-                        SqlTransaction transaccion = cn.BeginTransaction();
                         try
                         {
-                            SqlCommand cmdDev = new SqlCommand("UPDATE Prestamos SET Estado = 'Devuelto' WHERE IdPrestamo = @Id", cn, transaccion);
-                            cmdDev.Parameters.AddWithValue("@Id", prestamo.IdPrestamo);
-                            cmdDev.ExecuteNonQuery();
+                            SqlCommand cmd = new SqlCommand("sp_DevolverPrestamo", cn);
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.AddWithValue("@IdPrestamo", prestamo.IdPrestamo);
+                            cmd.Parameters.AddWithValue("@IdLibro", prestamo.IdLibro);
 
-                            SqlCommand cmdStock = new SqlCommand("UPDATE Libros SET Stock = Stock + 1 WHERE IdLibro = @IdLibro", cn, transaccion);
-                            cmdStock.Parameters.AddWithValue("@IdLibro", prestamo.IdLibro);
-                            cmdStock.ExecuteNonQuery();
-
-                            transaccion.Commit();
+                            cmd.ExecuteNonQuery();
                             MessageBox.Show("Libro devuelto correctamente.");
                             CargarDatos(); // Recargar tabla y contadores
                         }
                         catch (Exception ex)
                         {
-                            transaccion.Rollback();
                             MessageBox.Show("Error: " + ex.Message);
                         }
                     }
@@ -244,11 +240,21 @@ namespace BibliotecaUniversitaria.ViewModels
                     using (SqlConnection cn = new SqlConnection(conexion))
                     {
                         cn.Open();
-                        SqlCommand cmd = new SqlCommand("UPDATE Prestamos SET FechaVencimiento = DATEADD(MINUTE, 5, GETDATE()) WHERE IdPrestamo = @Id", cn);
-                        cmd.Parameters.AddWithValue("@Id", prestamo.IdPrestamo);
-                        cmd.ExecuteNonQuery();
-                        MessageBox.Show("Préstamo renovado.");
-                        CargarDatos();
+                        try
+                        {
+                            SqlCommand cmd = new SqlCommand("sp_RenovarPrestamo", cn);
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.AddWithValue("@IdPrestamo", prestamo.IdPrestamo);
+                            cmd.Parameters.AddWithValue("@DiasExtra", 15); // 15 días extra
+
+                            cmd.ExecuteNonQuery();
+                            MessageBox.Show("Préstamo renovado.");
+                            CargarDatos();
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Error: " + ex.Message);
+                        }
                     }
                 }
             }

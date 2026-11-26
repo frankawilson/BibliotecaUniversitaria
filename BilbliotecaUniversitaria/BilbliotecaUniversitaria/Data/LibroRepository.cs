@@ -1,8 +1,9 @@
+using BibliotecaUniversitaria.Models; 
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using BibliotecaUniversitaria.Models; // Asegúrate de que Libro esté aquí
+using System.Windows;
 
 namespace BibliotecaUniversitaria.Data
 {
@@ -46,29 +47,26 @@ namespace BibliotecaUniversitaria.Data
             using (SqlConnection cn = new SqlConnection(conexion))
             {
                 cn.Open();
-                SqlTransaction transaccion = cn.BeginTransaction();
                 try
                 {
-                    string sqlPrestamo = @"
-                        INSERT INTO Prestamos (IdUsuario, IdLibro, FechaPrestamo, FechaVencimiento, Estado)
-                        VALUES (@IdUsuario, @IdLibro, GETDATE(), DATEADD(MINUTE, 5, GETDATE()), 'Activo')";
+                    // Usamos el Stored Procedure
+                    SqlCommand cmd = new SqlCommand("sp_RegistrarPrestamo", cn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@IdUsuario", idUsuario);
+                    cmd.Parameters.AddWithValue("@IdLibro", idLibro);
 
-                    SqlCommand cmdP = new SqlCommand(sqlPrestamo, cn, transaccion);
-                    cmdP.Parameters.AddWithValue("@IdUsuario", idUsuario);
-                    cmdP.Parameters.AddWithValue("@IdLibro", idLibro);
-                    cmdP.ExecuteNonQuery();
-
-                    string sqlStock = "UPDATE Libros SET Stock = Stock - 1 WHERE IdLibro = @IdLibro";
-                    SqlCommand cmdS = new SqlCommand(sqlStock, cn, transaccion);
-                    cmdS.Parameters.AddWithValue("@IdLibro", idLibro);
-                    cmdS.ExecuteNonQuery();
-
-                    transaccion.Commit();
+                    cmd.ExecuteNonQuery();
                     return true;
                 }
-                catch
+                catch (SqlException ex)
                 {
-                    transaccion.Rollback();
+                    // Capturamos los errores lanzados por el SP (ej: "No hay ejemplares")
+                    MessageBox.Show(ex.Message, "Error en Préstamo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
                     return false;
                 }
             }
