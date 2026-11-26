@@ -186,6 +186,7 @@
     <Compile Include="Services\BibliotecaService.cs" />
     <Compile Include="Services\Multa.cs" />
     <Compile Include="Services\MultasService.cs" />
+    <Compile Include="Services\ValidacionesService.cs" />
     <Compile Include="UsuarioPrestamos.xaml.cs">
       <DependentUpon>UsuarioPrestamos.xaml</DependentUpon>
     </Compile>
@@ -194,6 +195,7 @@
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\MultasViewModel.cs" />
     <Compile Include="ViewModels\PrestamoAdminViewModel.cs" />
+    <Compile Include="ViewModels\RegistrarUsuarioViewModel.cs" />
     <Compile Include="ViewModels\UsuarioPrestamosViewModel.cs" />
     <Page Include="CatalogoWindow.xaml">
       <SubType>Designer</SubType>

@@ -65,6 +65,7 @@
                            />
 
                 <TextBox x:Name="txtNombre"
+                         Text="{Binding Nombre, UpdateSourceTrigger=PropertyChanged}"
                          Height="30"
                          VerticalContentAlignment="Center"/>
 
@@ -74,6 +75,8 @@
                            />
 
                 <ComboBox x:Name="rolComboBx"
+                           ItemsSource="{Binding ListaRoles}" 
+                           SelectedItem="{Binding RolSeleccionado}"
                             />
               
                 <!-- Teléfono -->
@@ -82,24 +85,27 @@
                            />
 
                 <TextBox x:Name="txtTelefono"
+                         Text="{Binding Telefono, UpdateSourceTrigger=PropertyChanged}"
                          Height="30"
                          VerticalContentAlignment="Center"/>
 
                 <!-- Correo Electrónico -->
                 <TextBlock Text="Correo Electrónico"
-                            Margin="0,20,0,5"/>
+                           Margin="0,20,0,5"/>
 
                 <TextBox x:Name="txtCorreo"
+                         Text="{Binding Correo, UpdateSourceTrigger=PropertyChanged}"
                          Height="30"
-                         VerticalContentAlignment="Center" TextChanged="txtCorreo_TextChanged"/>
+                         VerticalContentAlignment="Center" 
+                         />
 
                 <!-- Usuario -->
                 <TextBlock Text="Usuario"
                            Margin="0,20,0,5"
                            />
                 <TextBox x:Name="txtUsuario"
-                         Height="30"
-                         
+                         Text="{Binding Usuario, UpdateSourceTrigger=PropertyChanged}" 
+                         Height="30"                         
                          VerticalContentAlignment="Center"/>
 
                 <!-- Contraseña -->
@@ -107,6 +113,7 @@
                            Margin="0,15,0,5"/>
 
                 <PasswordBox x:Name="txtPassword"
+                             PasswordChanged="txtPassword_PasswordChanged" 
                              Height="30"
                              VerticalContentAlignment="Center"/>
 
@@ -114,6 +121,7 @@
                            Margin="0,10,0,5"/>
 
                 <PasswordBox x:Name="txtConfirmarPassword"
+                             PasswordChanged="txtConfirmarPassword_PasswordChanged"
                              Height="30"
                              VerticalContentAlignment="Center"/>
 
@@ -125,6 +133,7 @@
 
                     <Button x:Name="btnCancelar"
                             Content="Cancelar"
+                            Command="{Binding CancelarCommand}"
                             Width="140"
                             Height="35"
                             Margin="0,0,15,0"
@@ -144,6 +153,7 @@
 
                     <Button x:Name="btnRegistrarse"
                             Content="Registrarse"
+                            Command="{Binding RegistrarseCommand}"
                             Width="140"
                             Height="35"
                             
