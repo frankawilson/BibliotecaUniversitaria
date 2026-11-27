@@ -7,11 +7,7 @@ using System.Data;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-<<<<<<< HEAD
-using Microsoft.Data.SqlClient;
 using BibliotecaUniversitaria;
-=======
->>>>>>> e59e3661f461fdf9b9762be652e83cc57bb0688e
 
 namespace BibliotecaUniversitaria.ViewModels
 {
@@ -82,7 +78,7 @@ namespace BibliotecaUniversitaria.ViewModels
         public ICommand InicioCommand { get; set; }
         public ICommand CatalogoCommand { get; set; }
         public ICommand UsuariosCommand { get; set; }
-        public ICommand PrestamosCommand { get; set; } // <-- Para el botón de préstamos
+        public ICommand PrestamosCommand { get; set; } 
         public ICommand MultasCommand { get; set; }
         public ICommand ReportesCommand { get; set; }
         public ICommand ConfiguracionCommand { get; set; }
@@ -102,7 +98,7 @@ namespace BibliotecaUniversitaria.ViewModels
             InicioCommand = new RelayCommand(Inicio);
             CatalogoCommand = new RelayCommand(IrCatalogo);
             UsuariosCommand = new RelayCommand(Usuarios);
-            PrestamosCommand = new RelayCommand(RecargarPrestamos); // Botón de préstamos
+            PrestamosCommand = new RelayCommand(RecargarPrestamos); 
             MultasCommand = new RelayCommand(Multas);
             ReportesCommand = new RelayCommand(Reportes);
             ConfiguracionCommand = new RelayCommand(Configuracion);
@@ -273,8 +269,8 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // --- MÉTODOS DE LOS BOTONES DEL MENÚ LATERAL ---
 
+        // Botones de navegación
         private void Inicio(object obj)
         {
             var main = new MainWindow();

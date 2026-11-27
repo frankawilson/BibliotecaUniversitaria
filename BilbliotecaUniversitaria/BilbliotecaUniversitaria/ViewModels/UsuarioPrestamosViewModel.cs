@@ -9,7 +9,7 @@ using Microsoft.Data.SqlClient;
 
 namespace BibliotecaUniversitaria.ViewModels
 {
-    // Clase para la tabla (igual que en Admin)
+    // Clase para la tabla
     public class PrestamoUsuarioDTO
     {
         public int IdPrestamo { get; set; }
@@ -37,9 +37,26 @@ namespace BibliotecaUniversitaria.ViewModels
         }
 
         // Contadores
-        public string CantidadPrestados { get; set; }
-        public string CantidadVencidos { get; set; }
-        public string ProximosVencer { get; set; }
+        private string _cantidadPrestados;
+        public string CantidadPrestados
+        {
+            get => _cantidadPrestados;
+            set { _cantidadPrestados = value; OnPropertyChanged(nameof(CantidadPrestados)); }
+        }
+
+        private string _cantidadVencidos;
+        public string CantidadVencidos
+        {
+            get => _cantidadVencidos;
+            set { _cantidadVencidos = value; OnPropertyChanged(nameof(CantidadVencidos)); }
+        }
+
+        private string _proximosVencer;
+        public string ProximosVencer
+        {
+            get => _proximosVencer;
+            set { _proximosVencer = value; OnPropertyChanged(nameof(ProximosVencer)); }
+        }
 
         // Comandos
         public ICommand DevolverCommand { get; set; }
@@ -74,6 +91,86 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             CargarPrestamos();
             CargarContadores();
+            MostrarAvisosUsuario();
+        }
+        private void MostrarAvisosUsuario()
+        {
+            using (SqlConnection cn = new SqlConnection(conexion))
+            {
+                cn.Open();
+
+                // Consultar libros vencidos del usuario actual
+                string sqlVencidos = @"
+            SELECT COUNT(*)
+            FROM Prestamos
+            WHERE IdUsuario = @IdUsuario
+            AND Estado = 'Activo'
+            AND FechaVencimiento < GETDATE()";
+
+                int vencidos;
+
+                using (SqlCommand cmd = new SqlCommand(sqlVencidos, cn))
+                {
+                    cmd.Parameters.AddWithValue("@IdUsuario", _idUsuarioActual);
+                    vencidos = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+
+                // Consultar multas pendientes del usuario actual
+                string sqlMultas = @"
+            SELECT COUNT(*), ISNULL(SUM(Monto), 0)
+            FROM Multas
+            WHERE IdUsuario = @IdUsuario
+            AND Pagada = 0";
+
+                int cantidadMultas;
+                decimal totalMultas;
+
+                using (SqlCommand cmd = new SqlCommand(sqlMultas, cn))
+                {
+                    cmd.Parameters.AddWithValue("@IdUsuario", _idUsuarioActual);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        reader.Read();
+
+                        cantidadMultas = Convert.ToInt32(reader[0]);
+                        totalMultas = Convert.ToDecimal(reader[1]);
+                    }
+                }
+
+                // Mostrar notificaciones
+                if (vencidos > 0 || cantidadMultas > 0)
+                {
+                    string mensaje = "";
+
+                    if (vencidos > 0)
+                    {
+                        mensaje += $"⚠️ Tiene {vencidos} libro(s) vencido(s).\n\n";
+                    }
+
+                    if (cantidadMultas > 0)
+                    {
+                        mensaje += $"Tiene {cantidadMultas} multa(s) pendiente(s).\n";
+                        mensaje += $"Total pendiente: ₡{totalMultas:N2}";
+                    }
+
+                    MessageBox.Show(
+                        mensaje,
+                        "Notificaciones de Biblioteca",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning
+                    );
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "No tiene préstamos vencidos ni multas pendientes.",
+                        "Estado de cuenta",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information
+                    );
+                }
+            }
         }
 
         private void CargarPrestamos()
@@ -138,7 +235,7 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // --- ACCIONES ---
+        // Acciones de los botones
         private void Devolver(object obj)
         {
             if (obj is PrestamoUsuarioDTO prestamo)
@@ -198,7 +295,7 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // --- NAVEGACIÓN ---
+        // Navegación entre ventanas
         private void RecargarPrestamos(object obj) => CargarDatos();
 
         private void Inicio(object obj)
