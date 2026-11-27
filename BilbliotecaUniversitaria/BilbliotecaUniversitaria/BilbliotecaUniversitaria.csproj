@@ -61,10 +61,6 @@
     <Reference Include="Microsoft.Extensions.Caching.Memory, Version=10.0.0.13, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Extensions.Caching.Memory.10.0.13\lib\net462\Microsoft.Extensions.Caching.Memory.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=10.0.0.13, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.10.0.13\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
     <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=10.0.0.13, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.10.0.13\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
     </Reference>
@@ -171,6 +167,9 @@
     <Compile Include="CatalogoWindow.xaml.cs">
       <DependentUpon>CatalogoWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ConfiguracionWindow.xaml.cs">
+      <DependentUpon>ConfiguracionWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="DAL\BibliotecaRepository.cs" />
     <Compile Include="Data\LibroRepository.cs" />
     <Compile Include="Data\MultasRepository.cs" />
@@ -184,6 +183,7 @@
     </Compile>
     <Compile Include="Security\SesionActual.cs" />
     <Compile Include="Services\BibliotecaService.cs" />
+    <Compile Include="Services\ConfiguracionAplicacion.cs" />
     <Compile Include="Services\Multa.cs" />
     <Compile Include="Services\MultasService.cs" />
     <Compile Include="Services\ValidacionesService.cs" />
@@ -191,6 +191,7 @@
       <DependentUpon>UsuarioPrestamos.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\CatalogoViewModel.cs" />
+    <Compile Include="ViewModels\ConfiguracionViewModel.cs" />
     <Compile Include="ViewModels\LoginViewModel.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\MultasViewModel.cs" />
@@ -200,6 +201,10 @@
     <Page Include="CatalogoWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ConfiguracionWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="HomeLoginWindow.xaml">
       <SubType>Designer</SubType>

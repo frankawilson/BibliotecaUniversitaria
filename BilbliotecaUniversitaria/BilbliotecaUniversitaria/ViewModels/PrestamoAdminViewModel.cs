@@ -262,7 +262,7 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // --- MÉTODOS DE LOS BOTONES DEL MENÚ LATERAL ---
+        // Botones de navegación
 
         private void Inicio(object obj)
         {
@@ -303,7 +303,8 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void Configuracion(object obj)
         {
-            MessageBox.Show("Módulo de Configuración en construcción.");
+            var ventana = new ConfiguracionWindow();
+            ventana.ShowDialog();
         }
 
         private void Ayuda(object obj)

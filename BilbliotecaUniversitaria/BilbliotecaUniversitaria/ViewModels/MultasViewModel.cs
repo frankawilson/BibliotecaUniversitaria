@@ -15,13 +15,9 @@ namespace BibliotecaUniversitaria.ViewModels
         private MultasRepository _repository = new MultasRepository();
         private int _idUsuarioActual;
         private string _rolUsuario;
-
-        // 1. AGREGAMOS LA VARIABLE AQUÍ
         private string _nombreUsuario;
 
         public string Bienvenida { get; set; }
-
-        // Lista de multas para la tabla
         public ObservableCollection<Multa> ListaMultas { get; set; }
 
         // Comandos
@@ -32,7 +28,12 @@ namespace BibliotecaUniversitaria.ViewModels
         public ICommand MultasCommand { get; set; }
         public ICommand SalirCommand { get; set; }
 
-        // Propiedades para las tarjetas de arriba
+        // Comandos extra (por si el XAML los pide)
+        public ICommand UsuariosCommand { get; set; }
+        public ICommand ReportesCommand { get; set; }
+        public ICommand ConfiguracionCommand { get; set; }
+
+        // Contadores
         private string _cantidadPendientes;
         public string CantidadPendientes
         {
@@ -72,15 +73,10 @@ namespace BibliotecaUniversitaria.ViewModels
             _rolUsuario = rol.Trim();
             _nombreUsuario = nombre;
 
-            // LÓGICA DEL TÍTULO
             if (_rolUsuario == "Administrador")
-            {
-                Bienvenida = "Gestión Global de Multas (Todos los Usuarios)";
-            }
+                Bienvenida = "Gestión Global de Multas";
             else
-            {
                 Bienvenida = $"Mis Multas: {nombre}";
-            }
 
             ListaMultas = new ObservableCollection<Multa>();
 
@@ -92,7 +88,11 @@ namespace BibliotecaUniversitaria.ViewModels
             MultasCommand = new RelayCommand(RecargarMultas);
             SalirCommand = new RelayCommand(Salir);
 
-            // Generar multas de libros vencidos y cargar la tabla
+            // Inicialización de comandos extra
+            UsuariosCommand = new RelayCommand(obj => MessageBox.Show("Módulo no disponible aquí."));
+            ReportesCommand = new RelayCommand(obj => MessageBox.Show("Módulo no disponible aquí."));
+            ConfiguracionCommand = new RelayCommand(obj => MessageBox.Show("Módulo no disponible aquí."));
+
             _repository.GenerarMultasVencidas();
             CargarMultas();
         }
@@ -104,7 +104,7 @@ namespace BibliotecaUniversitaria.ViewModels
             var multas = _repository.ObtenerTodasLasMultas();
 
             // FILTRO POR ROL
-            if (_rolUsuario.Trim() != "Administrador")
+            if (_rolUsuario != "Administrador")
             {
                 multas = multas.Where(m => m.IdUsuario == _idUsuarioActual).ToList();
             }
@@ -123,7 +123,6 @@ namespace BibliotecaUniversitaria.ViewModels
                 ListaMultas.Add(m);
             }
 
-            // Calcular los contadores (con la lista ya filtrada)
             var pendientes = multas.Where(m => !m.Pagada).ToList();
             var pagadas = multas.Where(m => m.Pagada).ToList();
 
@@ -147,7 +146,7 @@ namespace BibliotecaUniversitaria.ViewModels
                     if (_repository.PagarMulta(multa.IdMulta))
                     {
                         MessageBox.Show("Multa pagada correctamente.");
-                        CargarMultas(); // Recarga la tabla y los contadores
+                        CargarMultas();
                     }
                     else
                     {
@@ -168,7 +167,6 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void IrCatalogo(object obj)
         {
-            // Ahora sí encontrará _nombreUsuario
             var ventana = new CatalogoWindow(_idUsuarioActual, _nombreUsuario);
             ventana.Show();
             CerrarVentana();
@@ -176,8 +174,7 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void IrPrestamos(object obj)
         {
-            // Usamos la variable _rolUsuario que ya guardamos al inicio
-            if (_rolUsuario.Trim() == "Administrador")
+            if (_rolUsuario == "Administrador")
             {
                 var admin = new PrestamosAdminWindow(_idUsuarioActual, _nombreUsuario);
                 admin.Show();
