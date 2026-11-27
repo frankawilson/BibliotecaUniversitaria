@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Input;
+using BibliotecaUniversitaria;
 
 namespace BibliotecaUniversitaria.ViewModels
 {
@@ -8,12 +9,14 @@ namespace BibliotecaUniversitaria.ViewModels
     {
         // Comandos para los botones
         public ICommand IniciarSesionCommand { get; set; }
+        public ICommand ConfiguracionCommand { get; set; }
         public ICommand SalirCommand { get; set; }
 
         public MainViewModel()
         {
             // Asignamos la lógica a cada comando
             IniciarSesionCommand = new RelayCommand(IniciarSesion);
+            ConfiguracionCommand = new RelayCommand(Configuracion);
             SalirCommand = new RelayCommand(Salir);
         }
 
@@ -37,6 +40,12 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             // Cierra la aplicación por completo
             Application.Current.Shutdown();
+        }
+
+        private void Configuracion(object obj)
+        {
+            var ventana = new ConfiguracionWindow();
+            ventana.ShowDialog();
         }
     }
 

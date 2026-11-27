@@ -32,5 +32,11 @@ namespace BibliotecaUniversitaria
                 vm.TextoBusqueda = txtBuscar.Text;
             }
         }
+
+        private void btnConfiguración_Click(object sender, RoutedEventArgs e)
+        {
+            var ventana = new ConfiguracionWindow();
+            ventana.ShowDialog();
+        }
     }
 }

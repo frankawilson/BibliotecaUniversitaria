@@ -90,8 +90,10 @@ C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaU
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\UsuarioPrestamos.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\App.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\BilbliotecaUniversitaria_Content.g.cs
+C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\GeneratedInternalTypeHelper.g.cs
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\BilbliotecaUniversitaria_MarkupCompile.cache
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\BilbliotecaUniversitaria_MarkupCompile.lref
+C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\App.baml
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\CatalogoWindow.baml
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\MainWindow.baml
 C:\Users\Bri\Documents\1Universidad\Progra4\BibliotecaUniversitaria\BilbliotecaUniversitaria\BilbliotecaUniversitaria\obj\Debug\MultasWindow.baml

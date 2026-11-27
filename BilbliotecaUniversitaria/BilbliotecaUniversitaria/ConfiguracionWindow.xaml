@@ -1,7 +1,7 @@
 <Window x:Class="BibliotecaUniversitaria.ConfiguracionWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"        
+        DataContext="{StaticResource ConfiguracionViewModel}"
         Title="{DynamicResource TextoConfiguracion}"
         Width="360"
         Height="300"

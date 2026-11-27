@@ -254,7 +254,8 @@
                 <DropShadowEffect/>
             </Button.Effect>
         </Button>
-
+        <!-- Fin de Botones del Menú -->
+        
         <!--Contadores -->
         <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="244,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">

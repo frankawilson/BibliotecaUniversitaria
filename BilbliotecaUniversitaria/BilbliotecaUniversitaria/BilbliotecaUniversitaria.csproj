@@ -187,6 +187,7 @@
     <Compile Include="Services\Multa.cs" />
     <Compile Include="Services\MultasService.cs" />
     <Compile Include="Services\ValidacionesService.cs" />
+    <Compile Include="Services\ConfiguracionAplicacion.cs" />
     <Compile Include="UsuarioPrestamos.xaml.cs">
       <DependentUpon>UsuarioPrestamos.xaml</DependentUpon>
     </Compile>
@@ -198,6 +199,7 @@
     <Compile Include="ViewModels\PrestamoAdminViewModel.cs" />
     <Compile Include="ViewModels\RegistrarUsuarioViewModel.cs" />
     <Compile Include="ViewModels\UsuarioPrestamosViewModel.cs" />
+    <Compile Include="ViewModels\ConfiguracionViewModel.cs" />
     <Page Include="CatalogoWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -207,6 +209,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="HomeLoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ConfiguracionWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -220,6 +226,9 @@
     </Compile>
     <Compile Include="HomeLoginWindow.xaml.cs">
       <DependentUpon>HomeLoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ConfiguracionWindow.xaml.cs">
+      <DependentUpon>ConfiguracionWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
