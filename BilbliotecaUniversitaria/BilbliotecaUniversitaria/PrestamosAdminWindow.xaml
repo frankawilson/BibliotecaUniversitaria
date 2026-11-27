@@ -17,17 +17,17 @@
          LostFocus="txtBuscar_LostFocus"
          Margin="200,10,347,554"
          BorderThickness="5"
-         BorderBrush="DarkCyan"
+         BorderBrush="{DynamicResource ColorAcento}"
          Background="Transparent"
          VerticalContentAlignment="Center"
-         Foreground="DarkCyan"
+         Foreground="{DynamicResource ColorAcento}"
          FontSize="18"
          TextChanged="txtBuscar_TextChanged"/>
 
         <!--Rectangulo a la izquierda-->
         <Rectangle x:Name="LeftBox" 
                    HorizontalAlignment="Left" 
-                   Height="634" Fill="DarkCyan"  
+                   Height="634" Fill="{DynamicResource ColorAcento}"  
                    VerticalAlignment="Top" 
                    Width="168" Cursor="AppStarting" Margin="1,-1,0,0"/>
 
@@ -37,7 +37,7 @@
 
         <!--Texto SGBU-->
         <Label x:Name="TxtTSGBU" 
-               Content="SGBU" 
+               Content="{DynamicResource TextoSgbu}" 
                FontSize="30" 
                Foreground="White" 
                FontWeight="Bold" 
@@ -46,7 +46,7 @@
                VerticalAlignment="Top" 
                Height="44" Width="89"/>
         <Label x:Name="TxtMenuPrincipal" 
-               Content="MENU PRINCIPAL" 
+               Content="{DynamicResource TextoMenuPrincipal}" 
                FontSize="10" 
                Foreground="LightSeaGreen"  
                HorizontalContentAlignment="Left" 
@@ -55,7 +55,7 @@
                VerticalAlignment="Top" 
                Width="106" FontWeight="Bold"/>
         <Label x:Name="TxtTitulo" 
-               Content="Biblioteca Universitaria" 
+               Content="{DynamicResource TextoBiblioteca}" 
                FontSize="12" Foreground="White" 
                FontWeight="Bold" HorizontalAlignment="Left" 
                Margin="18,45,0,0" VerticalAlignment="Top" 
@@ -72,7 +72,7 @@
 
         <!--Botones del Menú -->
         <Button x:Name="btnInicio" 
-                Content="Inicio" 
+                Content="{DynamicResource TextoInicio}" 
                 Command="{Binding InicioCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1" 
@@ -95,7 +95,7 @@
         </Button>
 
         <Button x:Name="btnCatalogo" 
-                Content="Catálogo" 
+                Content="{DynamicResource TextoCatalogo}" 
                 Command="{Binding CatalogoCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
@@ -118,7 +118,7 @@
         </Button>
 
         <Button x:Name="btnUsuarios" 
-                Content="Usuarios" 
+                Content="{DynamicResource TextoUsuarios}" 
                 Command="{Binding UsuariosCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
@@ -140,7 +140,7 @@
         </Button>
 
         <Button x:Name="btnPréstamos" 
-                Content="Préstamos" 
+                Content="{DynamicResource TextoPrestamos}" 
                 Command="{Binding PréstamosCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
@@ -163,7 +163,7 @@
         </Button>
 
         <Button x:Name="btnMultas" 
-                Content="Multas" 
+                Content="{DynamicResource TextoMultas}" 
                 Command="{Binding MultasCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
@@ -186,7 +186,7 @@
         </Button>
 
         <Button x:Name="btnReportes" 
-                Content="Reportes" 
+                Content="{DynamicResource TextoReportes}" 
                 Command="{Binding ReportesCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
@@ -220,7 +220,7 @@
                FontWeight="Bold"/>
 
         <Button x:Name="btnConfiguración" 
-                Content="Configuración" 
+                 Content="{DynamicResource TextoConfiguracion}" 
                 Command="{Binding ConfiguracionCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
@@ -238,7 +238,7 @@
         </Button>
 
         <Button x:Name="btnSalir" 
-                Content="Salir" 
+                 Content="{DynamicResource TextoSalir}" 
                 Command="{Binding SalirCommand}"
                 HorizontalContentAlignment="Center" 
                 BorderThickness="1,1,1,1"
@@ -249,12 +249,13 @@
                 Foreground="White" 
                 HorizontalAlignment="Left" 
                 Height="30" Width="140"
-                Margin="13,542,0,0" Background="DarkCyan">
+                Margin="13,542,0,0" Background="{DynamicResource ColorBoton}">
             <Button.Effect>
                 <DropShadowEffect/>
             </Button.Effect>
         </Button>
-
+        <!-- Fin de Botones del Menú -->
+        
         <!--Contadores -->
         <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="244,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">

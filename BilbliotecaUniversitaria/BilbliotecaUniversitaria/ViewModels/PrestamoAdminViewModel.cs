@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using Microsoft.Data.SqlClient;
+using BibliotecaUniversitaria;
 
 namespace BibliotecaUniversitaria.ViewModels
 {
@@ -262,7 +263,7 @@ namespace BibliotecaUniversitaria.ViewModels
             }
         }
 
-        // --- MÉTODOS DE LOS BOTONES DEL MENÚ LATERAL ---
+        // Botones: Inicio, Catálogo, Usuarios, Préstamos, Multas, Reportes, Configuración, Ayuda y Salir ---
 
         private void Inicio(object obj)
         {
@@ -303,7 +304,8 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void Configuracion(object obj)
         {
-            MessageBox.Show("Módulo de Configuración en construcción.");
+            var ventana = new ConfiguracionWindow();
+            ventana.ShowDialog();
         }
 
         private void Ayuda(object obj)
