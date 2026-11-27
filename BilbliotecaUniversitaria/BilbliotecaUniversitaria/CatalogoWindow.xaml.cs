@@ -10,7 +10,7 @@ namespace BibliotecaUniversitaria
         {
             InitializeComponent();
 
-            // 1. Conectamos la vista con el ViewModel
+            // Conectamos la vista con el ViewModel
             this.DataContext = new CatalogoViewModel(idUsuario, nombre);
         }
 
@@ -33,6 +33,11 @@ namespace BibliotecaUniversitaria
             {
                 vm.TextoBusqueda = txtBuscar.Text;
             }
+        }
+
+        private void btnConfiguracion_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Click recibido");
         }
     }
 }

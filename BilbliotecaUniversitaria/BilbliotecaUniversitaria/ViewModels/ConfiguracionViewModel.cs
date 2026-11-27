@@ -49,6 +49,7 @@ namespace BibliotecaUniversitaria.ViewModels
             if (parametro is bool ingles)
             {
                 _configuracion.Ingles = ingles;
+                _configuracion.Guardar();
             }
         }
 
@@ -57,6 +58,7 @@ namespace BibliotecaUniversitaria.ViewModels
             if (parametro is bool oscuro)
             {
                 _configuracion.Oscuro = oscuro;
+                _configuracion.Guardar();
             }
         }
 
@@ -67,6 +69,8 @@ namespace BibliotecaUniversitaria.ViewModels
                 ventana.Close();
             }
         }
+
+
 
         private void Configuracion_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {

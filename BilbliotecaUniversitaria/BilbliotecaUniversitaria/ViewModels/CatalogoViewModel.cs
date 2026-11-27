@@ -45,6 +45,9 @@ namespace BibliotecaUniversitaria.ViewModels
         public ICommand PrestamosCommand { get; set; }
         public ICommand MultasCommand { get; set; }
         public ICommand SalirCommand { get; set; }
+        public ICommand ConfiguracionCommand { get; set; }   
+        public ICommand UsuariosCommand { get; set; }        
+        public ICommand ReportesCommand { get; set; }       
 
         public CatalogoViewModel(int idUsuario, string nombre)
         {
@@ -64,6 +67,9 @@ namespace BibliotecaUniversitaria.ViewModels
             PrestamosCommand = new RelayCommand(IrPrestamos);
             MultasCommand = new RelayCommand(Multas);
             SalirCommand = new RelayCommand(Salir);
+            ConfiguracionCommand = new RelayCommand(AbrirConfiguracion); 
+            UsuariosCommand = new RelayCommand(IrUsuarios);               
+            ReportesCommand = new RelayCommand(IrReportes);               
 
             CargarLibros();
         }
@@ -102,13 +108,10 @@ namespace BibliotecaUniversitaria.ViewModels
                     return;
                 }
 
-                // Leemos el rol
                 string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
 
-                // SI NO ES ADMINISTRADOR, aplicamos todas las reglas y validaciones
                 if (rol != "Administrador")
                 {
-                    // Validar límite de libros
                     int limite = ObtenerLimite(rol);
                     int actuales = _repository.ObtenerPrestamosActivos(_idUsuarioActual);
 
@@ -118,7 +121,6 @@ namespace BibliotecaUniversitaria.ViewModels
                         return;
                     }
 
-                    // Validar que no tenga libros vencidos
                     if (_repository.TieneLibrosVencidos(_idUsuarioActual))
                     {
                         MessageBox.Show("Tienes libros vencidos. Devuélvelos antes de pedir otro.");
@@ -126,7 +128,6 @@ namespace BibliotecaUniversitaria.ViewModels
                     }
                 }
 
-                // 3. Si pasa las validaciones (o es admin), se procede con el préstamo
                 if (MessageBox.Show($"¿Deseas prestar el libro '{libro.Titulo}'?", "Confirmar", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                 {
                     if (_repository.PrestarLibro(_idUsuarioActual, libro.IdLibro))
@@ -154,20 +155,15 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void Inicio(object obj)
         {
-            // Abre la ventana principal (MainWindow)
             var main = new MainWindow();
             main.Show();
-
-            // Cierra la ventana actual (PrestamosAdminWindow)
             CerrarVentana();
         }
 
         private void IrPrestamos(object obj)
         {
-            // Consultamos el rol del usuario actual
             string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
 
-            // Si es Administrador, abrimos la ventana de Admin
             if (rol == "Administrador")
             {
                 var ventanaAdmin = new PrestamosAdminWindow(_idUsuarioActual, _nombreUsuario);
@@ -175,7 +171,6 @@ namespace BibliotecaUniversitaria.ViewModels
             }
             else
             {
-                // 3. Si es estudiante o profesor, abrimos la de usuario
                 var ventanaUsuario = new UsuarioPrestamosWindow(_idUsuarioActual, _nombreUsuario);
                 ventanaUsuario.Show();
             }
@@ -185,23 +180,39 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void Multas(object obj)
         {
-            // Consultamos el rol para pasárselo a la ventana de multas
             string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
-
-            // Abrimos la ventana de multas
             var ventanaMultas = new MultasWindow(_idUsuarioActual, _nombreUsuario, rol);
             ventanaMultas.Show();
-            CerrarVentana(); // Cierra la ventana actual
+            CerrarVentana();
         }
-        
 
         private void Salir(object obj)
         {
-            // Vuelve a la ventana de Login (cierra sesión)
             var login = new HomeLoginWindow();
             login.Show();
-
             CerrarVentana();
+        }
+
+      
+
+        private void AbrirConfiguracion(object obj)
+        {
+            var ventana = new ConfiguracionWindow();
+            if (Application.Current.MainWindow != null)
+                ventana.Owner = Application.Current.MainWindow;
+            ventana.ShowDialog();
+        }
+
+        private void IrUsuarios(object obj)
+        {
+            MessageBox.Show("La ventana de Usuarios aún no está implementada.");
+
+        }
+
+        private void IrReportes(object obj)
+        {
+            MessageBox.Show("La ventana de Reportes aún no está implementada.");
+
         }
 
         private void CerrarVentana()

@@ -1,7 +1,7 @@
-﻿using BibliotecaUniversitaria.Services;
-using System.Windows;
+﻿using System.Windows;
+using BibliotecaUniversitaria.Services;
 
-namespace BibliotecaUniversitaria
+namespace BilbliotecaUniversitaria
 {
     public partial class App : Application
     {
@@ -9,7 +9,15 @@ namespace BibliotecaUniversitaria
         {
             base.OnStartup(e);
 
+            // Carga preferencias guardadas y aplica idioma/tema ANTES de mostrar ventanas
+            ConfiguracionAplicacion.Instancia.Cargar();
             ConfiguracionAplicacion.Instancia.Inicializar();
+        }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            ConfiguracionAplicacion.Instancia.Guardar();
+            base.OnExit(e);
         }
     }
 }

@@ -207,25 +207,64 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             if (obj is PrestamoDTO prestamo)
             {
-                if (MessageBox.Show("¿Desea devolver este libro?", "Confirmar", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                if (MessageBox.Show(
+                    "¿Desea devolver este libro?",
+                    "Confirmar devolución",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question) != MessageBoxResult.Yes)
+                    return;
+
+                using (SqlConnection cn = new SqlConnection(conexion))
                 {
-                    using (SqlConnection cn = new SqlConnection(conexion))
+                    cn.Open();
+
+                    using (SqlTransaction trans = cn.BeginTransaction())
                     {
-                        cn.Open();
                         try
                         {
-                            SqlCommand cmd = new SqlCommand("sp_DevolverPrestamo", cn);
-                            cmd.CommandType = CommandType.StoredProcedure;
-                            cmd.Parameters.AddWithValue("@IdPrestamo", prestamo.IdPrestamo);
-                            cmd.Parameters.AddWithValue("@IdLibro", prestamo.IdLibro);
+                            string actualizarPrestamo = @"
+                        UPDATE Prestamos
+                        SET Estado = 'Devuelto'
+                        WHERE IdPrestamo = @IdPrestamo
+                        AND Estado = 'Activo'";
 
-                            cmd.ExecuteNonQuery();
+                            int filas;
+
+                            using (SqlCommand cmd = new SqlCommand(actualizarPrestamo, cn, trans))
+                            {
+                                cmd.Parameters.Add("@IdPrestamo", SqlDbType.Int).Value =
+                                    prestamo.IdPrestamo;
+
+                                filas = cmd.ExecuteNonQuery();
+                            }
+
+                            if (filas == 0)
+                                throw new Exception("El préstamo ya fue devuelto o no existe.");
+
+                            string actualizarStock = @"
+                        UPDATE Libros
+                        SET Stock = Stock + 1
+                        WHERE IdLibro = @IdLibro";
+
+                            using (SqlCommand cmd = new SqlCommand(actualizarStock, cn, trans))
+                            {
+                                cmd.Parameters.Add("@IdLibro", SqlDbType.Int).Value =
+                                    prestamo.IdLibro;
+
+                                if (cmd.ExecuteNonQuery() == 0)
+                                    throw new Exception("No se pudo actualizar el inventario.");
+                            }
+
+                            trans.Commit();
+
                             MessageBox.Show("Libro devuelto correctamente.");
-                            CargarDatos(); // Recargar tabla y contadores
+
+                            CargarDatos();
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show("Error: " + ex.Message);
+                            trans.Rollback();
+                            MessageBox.Show("Error al devolver: " + ex.Message);
                         }
                     }
                 }
@@ -236,26 +275,43 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             if (obj is PrestamoDTO prestamo)
             {
-                if (MessageBox.Show("¿Desea renovar este préstamo por 5 minutos más?", "Renovar", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                {
-                    using (SqlConnection cn = new SqlConnection(conexion))
-                    {
-                        cn.Open();
-                        try
-                        {
-                            SqlCommand cmd = new SqlCommand("sp_RenovarPrestamo", cn);
-                            cmd.CommandType = CommandType.StoredProcedure;
-                            cmd.Parameters.AddWithValue("@IdPrestamo", prestamo.IdPrestamo);
-                            cmd.Parameters.AddWithValue("@DiasExtra", 15); // 15 días extra
+                if (MessageBox.Show(
+                    "¿Desea renovar este préstamo por 5 minutos más?",
+                    "Renovar préstamo",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question) != MessageBoxResult.Yes)
+                    return;
 
-                            cmd.ExecuteNonQuery();
-                            MessageBox.Show("Préstamo renovado.");
-                            CargarDatos();
-                        }
-                        catch (Exception ex)
+                using (SqlConnection cn = new SqlConnection(conexion))
+                {
+                    cn.Open();
+
+                    try
+                    {
+                        string sql = @"
+                    UPDATE Prestamos
+                    SET FechaVencimiento = DATEADD(MINUTE, 5, FechaVencimiento)
+                    WHERE IdPrestamo = @IdPrestamo
+                    AND Estado = 'Activo'";
+
+                        using (SqlCommand cmd = new SqlCommand(sql, cn))
                         {
-                            MessageBox.Show("Error: " + ex.Message);
+                            cmd.Parameters.Add("@IdPrestamo", SqlDbType.Int).Value =
+                                prestamo.IdPrestamo;
+
+                            int filas = cmd.ExecuteNonQuery();
+
+                            if (filas == 0)
+                                throw new Exception("El préstamo ya no está activo.");
                         }
+
+                        MessageBox.Show("Préstamo renovado por 5 minutos.");
+
+                        CargarDatos();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error al renovar: " + ex.Message);
                     }
                 }
             }

@@ -1,5 +1,7 @@
 using System;
 using System.ComponentModel;
+using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
 
@@ -8,12 +10,14 @@ namespace BibliotecaUniversitaria.Services
     public sealed class ConfiguracionAplicacion : INotifyPropertyChanged
     {
         private static readonly ConfiguracionAplicacion _instancia = new ConfiguracionAplicacion();
+        private static readonly string RutaArchivo = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "BibliotecaUniversitaria", "config.json");
+
         private bool _ingles;
         private bool _oscuro;
 
-        private ConfiguracionAplicacion()
-        {
-        }
+        private ConfiguracionAplicacion() { }
 
         public static ConfiguracionAplicacion Instancia => _instancia;
 
@@ -33,10 +37,7 @@ namespace BibliotecaUniversitaria.Services
         public bool Espanol
         {
             get => !_ingles;
-            set
-            {
-                if (value) Ingles = false;
-            }
+            set { if (value) Ingles = false; }
         }
 
         public bool Oscuro
@@ -55,10 +56,7 @@ namespace BibliotecaUniversitaria.Services
         public bool Claro
         {
             get => !_oscuro;
-            set
-            {
-                if (value) Oscuro = false;
-            }
+            set { if (value) Oscuro = false; }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -69,6 +67,40 @@ namespace BibliotecaUniversitaria.Services
             AplicarTema();
         }
 
+        // Persistencia
+        public void Guardar()
+        {
+            try
+            {
+                var dir = Path.GetDirectoryName(RutaArchivo);
+                if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+
+                var datos = new DatosConfiguracion { Ingles = _ingles, Oscuro = _oscuro };
+                File.WriteAllText(RutaArchivo, JsonSerializer.Serialize(datos));
+            }
+            catch {  }
+        }
+
+        public void Cargar()
+        {
+            try
+            {
+                if (!File.Exists(RutaArchivo)) return;
+                var datos = JsonSerializer.Deserialize<DatosConfiguracion>(File.ReadAllText(RutaArchivo));
+                if (datos == null) return;
+                _ingles = datos.Ingles;
+                _oscuro = datos.Oscuro;
+            }
+            catch {  }
+        }
+
+        private class DatosConfiguracion
+        {
+            public bool Ingles { get; set; }
+            public bool Oscuro { get; set; }
+        }
+
+        // Aplicación 
         private void AplicarIdioma()
         {
             if (Application.Current == null) return;
@@ -120,18 +152,12 @@ namespace BibliotecaUniversitaria.Services
         }
 
         private static SolidColorBrush Brush(string color)
-        {
-            return new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
-        }
+            => new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
 
         private static void SetResource(string key, object value)
-        {
-            Application.Current.Resources[key] = value;
-        }
+            => Application.Current.Resources[key] = value;
 
         private void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
