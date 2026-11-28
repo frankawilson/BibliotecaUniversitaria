@@ -135,6 +135,19 @@ namespace BibliotecaUniversitaria.Services
             SetResource("TextoCorreo", Ingles ? "Email" : "Correo Electrónico");
             SetResource("TextoConfirmarContrasena", Ingles ? "Confirm password" : "Confirmar Contraseña");
             SetResource("TextoRegistrarUsuario", Ingles ? "Register user" : "Registrar Usuario");
+            SetResource("TextoMultasPendientes", Ingles ? "⚠️ Pending Fines" : "⚠️ Multas Pendientes");
+            SetResource("TextoTotalPagar", Ingles ? "💰 Total to Pay" : "💰 Total a Pagar");
+            SetResource("TextoMultasPagadas", Ingles ? "✅ Paid Fines" : "✅ Multas Pagadas");
+            SetResource("TextoLibro", Ingles ? "Book" : "Libro");
+            SetResource("TextoUsuario", Ingles ? "User" : "Usuario");
+            SetResource("TextoIdPrestamo", Ingles ? "Loan ID" : "ID Préstamo");
+            SetResource("TextoMonto", Ingles ? "Amount" : "Monto");
+            SetResource("TextoFecha", Ingles ? "Date" : "Fecha");
+            SetResource("TextoEstado", Ingles ? "Status" : "Estado");
+            SetResource("TextoPendiente", Ingles ? "Pending" : "Pendiente");
+            SetResource("TextoPagada", Ingles ? "Paid" : "Pagada");
+            SetResource("TextoAcciones", Ingles ? "Actions" : "Acciones");
+            SetResource("TextoPagar", Ingles ? "💵 Pay" : "💵 Pagar");
         }
 
         private void AplicarTema()

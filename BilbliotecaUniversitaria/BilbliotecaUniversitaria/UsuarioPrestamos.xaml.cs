@@ -41,17 +41,17 @@ namespace BibliotecaUniversitaria
 
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {
-            // 1. Corregimos el nombre del ViewModel
+            
             if (this.DataContext is UsuarioPrestamosViewModel vm)
             {
-                // 2. Evitamos que el Placeholder filtre la tabla (buscando la frase)
+                
                 if (txtBuscar.Text != "Buscar libro por nombre, ISBN o autor")
                 {
                     vm.TextoBusqueda = txtBuscar.Text;
                 }
                 else
                 {
-                    vm.TextoBusqueda = ""; // Si está el placeholder, mostramos todo
+                    vm.TextoBusqueda = ""; 
                 }
             }
         }

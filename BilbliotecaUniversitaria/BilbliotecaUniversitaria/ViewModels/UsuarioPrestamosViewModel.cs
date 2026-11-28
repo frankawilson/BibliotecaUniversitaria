@@ -79,6 +79,7 @@ namespace BibliotecaUniversitaria.ViewModels
         public ICommand CatalogoCommand { get; set; }
         public ICommand PrestamosCommand { get; set; }
         public ICommand MultasCommand { get; set; }
+        public ICommand ConfiguracionCommand { get; set; }
         public ICommand SalirCommand { get; set; }
 
         public UsuarioPrestamosViewModel(int idUsuario, string nombre)
@@ -95,7 +96,8 @@ namespace BibliotecaUniversitaria.ViewModels
             InicioCommand = new RelayCommand(Inicio);
             CatalogoCommand = new RelayCommand(IrCatalogo);
             PrestamosCommand = new RelayCommand(RecargarPrestamos);
-            MultasCommand = new RelayCommand(IrMultas); 
+            MultasCommand = new RelayCommand(IrMultas);
+            ConfiguracionCommand = new RelayCommand(AbrirConfiguracion);
             SalirCommand = new RelayCommand(Salir);
 
             CargarDatos();
@@ -355,7 +357,13 @@ namespace BibliotecaUniversitaria.ViewModels
             ventana.Show();
             CerrarVentana();
         }
-
+        private void AbrirConfiguracion(object obj)
+        {
+            var ventana = new ConfiguracionWindow();
+            if (Application.Current.MainWindow != null)
+                ventana.Owner = Application.Current.MainWindow;
+            ventana.ShowDialog();
+        }
         private void Salir(object obj)
         {
             var login = new HomeLoginWindow();

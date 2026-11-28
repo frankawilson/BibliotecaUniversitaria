@@ -18,6 +18,8 @@ namespace BibliotecaUniversitaria.ViewModels
         private string _nombreUsuario;
 
         public string Bienvenida { get; set; }
+        public bool EsAdministrador { get; set; }
+
         public ObservableCollection<Multa> ListaMultas { get; set; }
 
         // Comandos
@@ -27,8 +29,6 @@ namespace BibliotecaUniversitaria.ViewModels
         public ICommand PrestamosCommand { get; set; }
         public ICommand MultasCommand { get; set; }
         public ICommand SalirCommand { get; set; }
-
-        // Comandos extra (por si el XAML los pide)
         public ICommand UsuariosCommand { get; set; }
         public ICommand ReportesCommand { get; set; }
         public ICommand ConfiguracionCommand { get; set; }
@@ -80,18 +80,19 @@ namespace BibliotecaUniversitaria.ViewModels
 
             ListaMultas = new ObservableCollection<Multa>();
 
+            // ¡AQUÍ ESTÁ LA CORRECCIÓN!
+            EsAdministrador = (_rolUsuario == "Administrador");
+
             // Inicialización de comandos
             PagarCommand = new RelayCommand(PagarMulta);
             InicioCommand = new RelayCommand(Inicio);
             CatalogoCommand = new RelayCommand(IrCatalogo);
             PrestamosCommand = new RelayCommand(IrPrestamos);
             MultasCommand = new RelayCommand(RecargarMultas);
+            UsuariosCommand = new RelayCommand(IrUsuarios);
+            ReportesCommand = new RelayCommand(IrReportes);
             SalirCommand = new RelayCommand(Salir);
-
-            // Inicialización de comandos extra
-            UsuariosCommand = new RelayCommand(obj => MessageBox.Show("Módulo no disponible aquí."));
-            ReportesCommand = new RelayCommand(obj => MessageBox.Show("Módulo no disponible aquí."));
-            ConfiguracionCommand = new RelayCommand(obj => MessageBox.Show("Módulo no disponible aquí."));
+            ConfiguracionCommand = new RelayCommand(AbrirConfiguracion);
 
             _repository.GenerarMultasVencidas();
             CargarMultas();
@@ -103,7 +104,7 @@ namespace BibliotecaUniversitaria.ViewModels
 
             var multas = _repository.ObtenerTodasLasMultas();
 
-            // FILTRO POR ROL
+            // Filtro por usuario si no es administrador
             if (_rolUsuario != "Administrador")
             {
                 multas = multas.Where(m => m.IdUsuario == _idUsuarioActual).ToList();
@@ -186,13 +187,51 @@ namespace BibliotecaUniversitaria.ViewModels
             }
             CerrarVentana();
         }
+        private void IrUsuarios(object obj)
+        {
 
+
+            if (!EsAdministrador)
+            {
+                MessageBox.Show("Acceso denegado. Solo los administradores pueden gestionar usuarios.",
+                                "Permiso Denegado", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Si es admin, abrimos la ventana (aquí pon tu código real)
+            MessageBox.Show("Abriendo ventana de Usuarios...");
+            // var ventana = new UsuariosWindow(); ventana.Show(); CerrarVentana();
+        }
+
+        private void IrReportes(object obj)
+        {
+            
+            if (!EsAdministrador)
+            {
+                MessageBox.Show("Acceso denegado. Solo los administradores pueden ver los reportes.",
+                                "Permiso Denegado", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Si es admin, abrimos la ventana (aquí pon tu código real)
+            MessageBox.Show("Abriendo ventana de Reportes...");
+            // var ventana = new ReportesWindow(); ventana.Show(); CerrarVentana();
+        }
+        private void AbrirConfiguracion(object obj)
+        {
+            var ventana = new ConfiguracionWindow();
+            if (Application.Current.MainWindow != null)
+                ventana.Owner = Application.Current.MainWindow;
+            ventana.ShowDialog();
+        }
         private void Salir(object obj)
         {
             var login = new HomeLoginWindow();
             login.Show();
             CerrarVentana();
         }
+
+
 
         private void CerrarVentana()
         {

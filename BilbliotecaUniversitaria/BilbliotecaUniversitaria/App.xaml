@@ -8,6 +8,8 @@
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <viewModels:ConfiguracionViewModel x:Key="ConfiguracionViewModel" />
+
+        <!-- Colores -->
         <SolidColorBrush x:Key="ColorFondo" Color="#FFFFFFFF" />
         <SolidColorBrush x:Key="ColorSuperficie" Color="#FFF5F7F8" />
         <SolidColorBrush x:Key="ColorTexto" Color="#FF202124" />
@@ -16,6 +18,8 @@
         <SolidColorBrush x:Key="ColorAcento" Color="#FF008B8B" />
         <SolidColorBrush x:Key="ColorBoton" Color="#FF008B8B" />
         <SolidColorBrush x:Key="ColorOverlay" Color="#00000000" />
+
+        <!-- Textos Generales -->
         <sys:String x:Key="TextoIdioma">Idioma</sys:String>
         <sys:String x:Key="TextoTema">Tema</sys:String>
         <sys:String x:Key="TextoClaro">Claro</sys:String>
@@ -46,5 +50,23 @@
         <sys:String x:Key="TextoCorreo">Correo Electrónico</sys:String>
         <sys:String x:Key="TextoConfirmarContrasena">Confirmar Contraseña</sys:String>
         <sys:String x:Key="TextoRegistrarUsuario">Registrar Usuario</sys:String>
+
+        <!-- Textos para la ventana de Multas -->
+        <sys:String x:Key="TextoMultasPendientes">⚠️ Multas Pendientes</sys:String>
+        <sys:String x:Key="TextoTotalPagar">💰 Total a Pagar</sys:String>
+        <sys:String x:Key="TextoMultasPagadas">✅ Multas Pagadas</sys:String>
+
+        <!-- Textos para las columnas de la tabla -->
+        <sys:String x:Key="TextoLibro">Libro</sys:String>
+        <sys:String x:Key="TextoIdPrestamo">ID Préstamo</sys:String>
+        <sys:String x:Key="TextoMonto">Monto</sys:String>
+        <sys:String x:Key="TextoFecha">Fecha</sys:String>
+        <sys:String x:Key="TextoEstado">Estado</sys:String>
+
+        <!-- Textos de Estado y Acciones -->
+        <sys:String x:Key="TextoPendiente">Pendiente</sys:String>
+        <sys:String x:Key="TextoPagada">Pagada</sys:String>
+        <sys:String x:Key="TextoAcciones">Acciones</sys:String>
+        <sys:String x:Key="TextoPagar">💵 Pagar</sys:String>
     </Application.Resources>
 </Application>
