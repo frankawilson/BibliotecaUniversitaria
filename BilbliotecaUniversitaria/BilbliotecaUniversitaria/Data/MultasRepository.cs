@@ -3,6 +3,7 @@ using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Windows;
 
 namespace BibliotecaUniversitaria.Data
@@ -142,18 +143,20 @@ namespace BibliotecaUniversitaria.Data
                 cn.Open();
 
                 string query = @"
-                    SELECT
-                        m.IdMulta,
-                        m.IdUsuario,
-                        m.IdPrestamo,
-                        m.Monto,
-                        m.Pagada,
-                        m.FechaMulta,
-                        u.Nombre AS NombreUsuario
-                    FROM Multas m
-                    LEFT JOIN Usuarios u
-                        ON m.IdUsuario = u.IdUsuario
-                    ORDER BY m.FechaMulta DESC";
+                        SELECT
+                            m.IdMulta,
+                            m.IdUsuario,
+                            m.IdPrestamo,
+                            m.Monto,
+                            m.Pagada,
+                            m.FechaMulta,
+                            u.Nombre AS NombreUsuario,
+                            l.Titulo AS TituloLibro
+                        FROM Multas m
+                        LEFT JOIN Usuarios u ON m.IdUsuario = u.IdUsuario
+                        LEFT JOIN Prestamos p ON m.IdPrestamo = p.IdPrestamo
+                        LEFT JOIN Libros l ON p.IdLibro = l.IdLibro
+                        ORDER BY m.FechaMulta DESC";
 
                 using (SqlCommand cmd = new SqlCommand(query, cn))
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -169,8 +172,11 @@ namespace BibliotecaUniversitaria.Data
                             Pagada = Convert.ToBoolean(reader["Pagada"]),
                             FechaMulta = Convert.ToDateTime(reader["FechaMulta"]),
                             NombreUsuario = reader["NombreUsuario"] == DBNull.Value
-                                ? "Usuario desconocido"
-                                : reader["NombreUsuario"].ToString()
+                                    ? "Usuario desconocido"
+                                    : reader["NombreUsuario"].ToString(),
+                            TituloLibro = reader["TituloLibro"] == DBNull.Value
+                                    ? "Libro eliminado"
+                                    : reader["TituloLibro"].ToString() 
                         });
                     }
                 }
@@ -179,7 +185,7 @@ namespace BibliotecaUniversitaria.Data
             return lista;
         }
 
-        // 5. OBTENER MULTAS PENDIENTES DE UN USUARIO
+        //  Multas Pendientes del Usuario
         public List<Multa> ObtenerMultasPendientes(int idUsuario)
         {
             List<Multa> lista = new List<Multa>();
@@ -189,20 +195,22 @@ namespace BibliotecaUniversitaria.Data
                 cn.Open();
 
                 string query = @"
-                    SELECT
-                        m.IdMulta,
-                        m.IdUsuario,
-                        m.IdPrestamo,
-                        m.Monto,
-                        m.Pagada,
-                        m.FechaMulta,
-                        u.Nombre AS NombreUsuario
-                    FROM Multas m
-                    LEFT JOIN Usuarios u
-                        ON m.IdUsuario = u.IdUsuario
-                    WHERE m.IdUsuario = @IdUsuario
-                    AND m.Pagada = 0
-                    ORDER BY m.FechaMulta DESC";
+                        SELECT
+                            m.IdMulta,
+                            m.IdUsuario,
+                            m.IdPrestamo,
+                            m.Monto,
+                            m.Pagada,
+                            m.FechaMulta,
+                            u.Nombre AS NombreUsuario,
+                            l.Titulo AS TituloLibro
+                        FROM Multas m
+                        LEFT JOIN Usuarios u ON m.IdUsuario = u.IdUsuario
+                        LEFT JOIN Prestamos p ON m.IdPrestamo = p.IdPrestamo
+                        LEFT JOIN Libros l ON p.IdLibro = l.IdLibro
+                        WHERE m.IdUsuario = @IdUsuario
+                        AND m.Pagada = 0
+                        ORDER BY m.FechaMulta DESC";
 
                 using (SqlCommand cmd = new SqlCommand(query, cn))
                 {
@@ -221,8 +229,11 @@ namespace BibliotecaUniversitaria.Data
                                 Pagada = Convert.ToBoolean(reader["Pagada"]),
                                 FechaMulta = Convert.ToDateTime(reader["FechaMulta"]),
                                 NombreUsuario = reader["NombreUsuario"] == DBNull.Value
-                                    ? "Usuario desconocido"
-                                    : reader["NombreUsuario"].ToString()
+                                                ? "Usuario desconocido"
+                                                : reader["NombreUsuario"].ToString(),
+                                TituloLibro = reader["TituloLibro"] == DBNull.Value
+                                                 ? "Libro eliminado"
+                                                : reader["TituloLibro"].ToString()
                             });
                         }
                     }

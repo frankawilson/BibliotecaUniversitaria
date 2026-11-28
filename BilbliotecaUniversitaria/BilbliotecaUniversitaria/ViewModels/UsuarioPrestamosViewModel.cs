@@ -26,6 +26,8 @@ namespace BibliotecaUniversitaria.ViewModels
         private int _idUsuarioActual;
         private string _nombreUsuario;
 
+        private List<PrestamoUsuarioDTO> _todosLosPrestamos;
+
         public string Bienvenida { get; set; }
 
         // Lista de la tabla
@@ -34,6 +36,18 @@ namespace BibliotecaUniversitaria.ViewModels
         {
             get => _prestamos;
             set { _prestamos = value; OnPropertyChanged(nameof(Prestamos)); }
+        }
+
+        private string _textoBusqueda;
+        public string TextoBusqueda
+        {
+            get { return _textoBusqueda; }
+            set
+            {
+                _textoBusqueda = value;
+                FiltrarPrestamos(); 
+                OnPropertyChanged(nameof(TextoBusqueda));
+            }
         }
 
         // Contadores
@@ -81,7 +95,7 @@ namespace BibliotecaUniversitaria.ViewModels
             InicioCommand = new RelayCommand(Inicio);
             CatalogoCommand = new RelayCommand(IrCatalogo);
             PrestamosCommand = new RelayCommand(RecargarPrestamos);
-            MultasCommand = new RelayCommand(IrMultas); // <-- Lógica para el botón de multas
+            MultasCommand = new RelayCommand(IrMultas); 
             SalirCommand = new RelayCommand(Salir);
 
             CargarDatos();
@@ -175,30 +189,32 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void CargarPrestamos()
         {
-            Prestamos.Clear();
             using (SqlConnection cn = new SqlConnection(conexion))
             {
                 cn.Open();
                 string sql = @"
-                    SELECT p.IdPrestamo, p.IdLibro, l.Titulo AS Libro,
-                           CONVERT(VARCHAR(20), p.FechaPrestamo, 100) AS FechaPrestamo,
-                           CONVERT(VARCHAR(20), p.FechaVencimiento, 100) AS FechaVencimiento,
-                           CASE 
-                               WHEN p.Estado = 'Devuelto' THEN 'Devuelto'
-                               WHEN p.FechaVencimiento < GETDATE() THEN 'Vencido'
-                               ELSE 'Activo'
-                           END AS Estado
-                    FROM Prestamos p
-                    INNER JOIN Libros l ON p.IdLibro = l.IdLibro
-                    WHERE p.IdUsuario = @IdUsuario AND p.Estado = 'Activo'";
+                SELECT p.IdPrestamo, p.IdLibro, l.Titulo AS Libro,
+                       CONVERT(VARCHAR(20), p.FechaPrestamo, 100) AS FechaPrestamo,
+                       CONVERT(VARCHAR(20), p.FechaVencimiento, 100) AS FechaVencimiento,
+                       CASE 
+                           WHEN p.Estado = 'Devuelto' THEN 'Devuelto'
+                           WHEN p.FechaVencimiento < GETDATE() THEN 'Vencido'
+                           ELSE 'Activo'
+                       END AS Estado
+                FROM Prestamos p
+                INNER JOIN Libros l ON p.IdLibro = l.IdLibro
+                WHERE p.IdUsuario = @IdUsuario AND p.Estado = 'Activo'";
 
                 SqlCommand cmd = new SqlCommand(sql, cn);
                 cmd.Parameters.AddWithValue("@IdUsuario", _idUsuarioActual);
                 SqlDataReader reader = cmd.ExecuteReader();
 
+                // Llenamos la lista temporal
+                _todosLosPrestamos = new List<PrestamoUsuarioDTO>();
+
                 while (reader.Read())
                 {
-                    Prestamos.Add(new PrestamoUsuarioDTO
+                    _todosLosPrestamos.Add(new PrestamoUsuarioDTO
                     {
                         IdPrestamo = (int)reader["IdPrestamo"],
                         IdLibro = (int)reader["IdLibro"],
@@ -209,8 +225,28 @@ namespace BibliotecaUniversitaria.ViewModels
                     });
                 }
             }
-        }
 
+            // 2. Al final, llamamos al filtro para que muestre todo
+            FiltrarPrestamos();
+        }
+        private void FiltrarPrestamos()
+        {
+            if (_todosLosPrestamos == null) return;
+
+            if (string.IsNullOrWhiteSpace(TextoBusqueda) || TextoBusqueda == "Buscar libro por nombre, ISBN o autor")
+            {
+                Prestamos = new ObservableCollection<PrestamoUsuarioDTO>(_todosLosPrestamos);
+            }
+            else
+            {
+                var filtrados = _todosLosPrestamos.Where(p =>
+                    p.IdPrestamo.ToString().Contains(TextoBusqueda) ||
+                    p.Libro.ToLower().Contains(TextoBusqueda.ToLower()));
+                // Nota: Quité p.Usuario porque no existe en PrestamoUsuarioDTO
+
+                Prestamos = new ObservableCollection<PrestamoUsuarioDTO>(filtrados);
+            }
+        }
         private void CargarContadores()
         {
             using (SqlConnection cn = new SqlConnection(conexion))

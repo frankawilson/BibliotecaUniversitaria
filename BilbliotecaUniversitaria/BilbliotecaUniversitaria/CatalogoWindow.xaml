@@ -120,6 +120,7 @@
         <Button x:Name="btnUsuarios"
                 Content="{DynamicResource TextoUsuarios}"
                 Command="{Binding UsuariosCommand}"
+                IsEnabled="{Binding EsAdministrador}" 
                 HorizontalContentAlignment="Center"
                 BorderThickness="1,1,1,1"
                 BorderBrush="White"
@@ -127,7 +128,7 @@
                 RenderTransformOrigin="0.5,0.5"
                 Foreground="White"
                 HorizontalAlignment="Left"
-                Height="30" Width="140" Margin="13,206,0,0">
+                Height="30" Width="140" Margin="13,338,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="DarkCyan"/>
@@ -141,7 +142,7 @@
 
         <Button x:Name="btnPréstamos"
                 Content="{DynamicResource TextoPrestamos}"
-                Command="{Binding PréstamosCommand}"
+                Command="{Binding PrestamosCommand}"
                 HorizontalContentAlignment="Center"
                 BorderThickness="1,1,1,1"
                 BorderBrush="White"
@@ -150,7 +151,7 @@
                 RenderTransformOrigin="0.5,0.5"
                 Foreground="White"
                 HorizontalAlignment="Left"
-                Height="30" Width="140" Margin="13,266,0,0">
+                Height="30" Width="140" Margin="13,211,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="DarkCyan"/>
@@ -173,7 +174,7 @@
                 RenderTransformOrigin="0.5,0.5"
                 Foreground="White"
                 HorizontalAlignment="Left"
-                Height="30" Width="140" Margin="13,325,0,0">
+                Height="30" Width="140" Margin="13,275,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="DarkCyan"/>
@@ -188,6 +189,7 @@
         <Button x:Name="btnReportes"
                 Content="{DynamicResource TextoReportes}"
                 Command="{Binding ReportesCommand}"
+                IsEnabled="{Binding EsAdministrador}" 
                 HorizontalContentAlignment="Center"
                 BorderThickness="1,1,1,1"
                 BorderBrush="White"
@@ -196,7 +198,7 @@
                 RenderTransformOrigin="0.5,0.5"
                 Foreground="White"
                 HorizontalAlignment="Left"
-                Height="30" Width="140" Margin="13,384,0,0">
+                Height="30" Width="140" Margin="13,401,0,0">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="DarkCyan"/>

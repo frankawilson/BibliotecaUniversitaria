@@ -16,8 +16,8 @@ namespace BibliotecaUniversitaria.ViewModels
         private int _idUsuarioActual;
         private string _nombreUsuario;
         private List<Libro> _todosLosLibros;
-
         public string Bienvenida { get; set; }
+        public bool EsAdministrador { get; set; }
 
         private ObservableCollection<Libro> _libros;
         public ObservableCollection<Libro> Libros
@@ -54,13 +54,16 @@ namespace BibliotecaUniversitaria.ViewModels
             _idUsuarioActual = idUsuario;
             _nombreUsuario = nombre;
 
+            string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
+            EsAdministrador = (rol == "Administrador");
+
             // La bienvenda con el nombre del usuario
             Bienvenida = $"Bienvenido(a) {_nombreUsuario}!";
 
             Libros = new ObservableCollection<Libro>();
             _todosLosLibros = new List<Libro>();
 
-            // INICIALIZACIÓN DE COMANDOS
+            // Inicialización de comandos
             PrestarCommand = new RelayCommand(PrestarLibro);
             InicioCommand = new RelayCommand(Inicio);
             CatalogoCommand = new RelayCommand(RecargarCatalogo);
@@ -192,9 +195,6 @@ namespace BibliotecaUniversitaria.ViewModels
             login.Show();
             CerrarVentana();
         }
-
-      
-
         private void AbrirConfiguracion(object obj)
         {
             var ventana = new ConfiguracionWindow();
@@ -205,14 +205,38 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void IrUsuarios(object obj)
         {
-            MessageBox.Show("La ventana de Usuarios aún no está implementada.");
+            // Verificamos el rol consultando a la base de datos
+            string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
 
+            // Si no es admin, lanzamos el mensaje y detenemos la ejecución
+            if (rol != "Administrador")
+            {
+                MessageBox.Show("Acceso denegado. Solo los administradores pueden gestionar usuarios.",
+                                "Permiso Denegado", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Si es admin, continúa (aquí pones tu código para abrir la ventana)
+            MessageBox.Show("Abriendo ventana de Usuarios...");
+            // var ventana = new UsuariosWindow(); ventana.Show(); CerrarVentana();
         }
 
         private void IrReportes(object obj)
         {
-            MessageBox.Show("La ventana de Reportes aún no está implementada.");
+            // 1. Verificamos el rol
+            string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
 
+            // 2. Si no es admin, bloqueamos
+            if (rol != "Administrador")
+            {
+                MessageBox.Show("Acceso denegado. Solo los administradores pueden ver los reportes.",
+                                "Permiso Denegado", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // 3. Si es admin, continúa
+            MessageBox.Show("Abriendo ventana de Reportes...");
+            // var ventana = new ReportesWindow(); ventana.Show(); CerrarVentana();
         }
 
         private void CerrarVentana()
