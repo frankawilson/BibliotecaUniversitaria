@@ -5,10 +5,22 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BibliotecaUniversitaria"
         mc:Ignorable="d"
-        Title="UsuarioPrestamosWindow" Height="650" Width="900">
+        Title="Usuario Prestamos Window"
+        Height="650" Width="900"
+        Background="{DynamicResource ColorFondo}"
+        Foreground="{DynamicResource ColorTexto}">
     <!--Menu Principal-->
-    <Grid x:Name="Main_Window">
-        <Image x:Name="IMG_Backgroud" HorizontalAlignment="Center" Height="646" VerticalAlignment="Center" Width="900" Source="/temple-of-books-6.jpg" Stretch="Fill" StretchDirection="DownOnly" Opacity="0.5"/>
+    <Grid x:Name="Main_Window" Background="{DynamicResource ColorFondo}">
+        <Image x:Name="IMG_Backgroud"
+       HorizontalAlignment="Center"
+       Height="646"
+       VerticalAlignment="Center"
+       Width="900"
+       Source="/temple-of-books-6.jpg"
+       Stretch="Fill"
+       StretchDirection="DownOnly"
+       Opacity="{DynamicResource OpacidadFondo}"
+       IsHitTestVisible="False"/>
 
         <!--Busqueda-->
         <TextBox x:Name="txtBuscar"
@@ -178,7 +190,8 @@
         Foreground="White" 
         HorizontalAlignment="Left"                
         Height="30" Width="140" 
-        Margin="13,460,0,0" Background="DarkCyan">
+        Margin="13,460,0,0" 
+        Background="{DynamicResource ColorBoton}">
             <Button.Effect>
                 <DropShadowEffect/>
             </Button.Effect>
@@ -204,8 +217,8 @@
         <!-- Contadores -->
         <Border Width="180" 
                 Height="100" 
-                Background="White" 
-                BorderBrush="DarkCyan" 
+                Background="{DynamicResource ColorSuperficie}"
+                BorderBrush="{DynamicResource ColorAcento}"
                 BorderThickness="2" 
                 CornerRadius="10" 
                 Margin="244,151,0,0" 
@@ -227,10 +240,16 @@
             </StackPanel>
         </Border>
 
-        <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="450,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Border Width="180" Height="100" 
+                Background="{DynamicResource ColorSuperficie}"
+                BorderBrush="{DynamicResource ColorAcento}"
+                BorderThickness="2" CornerRadius="10" 
+                Margin="450,151,0,0" 
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="⚠️ Libros Vencidos" 
-                           Foreground="DarkCyan" 
+                           Foreground="{DynamicResource ColorAcento}"
                            FontSize="16" 
                            FontWeight="Bold" 
                            TextAlignment="Center" 
@@ -245,10 +264,17 @@
             </StackPanel>
         </Border>
 
-        <Border Width="180" Height="100" Background="White" BorderBrush="DarkCyan" BorderThickness="2" CornerRadius="10" Margin="656,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Border Width="180" Height="100" 
+                Background="{DynamicResource ColorSuperficie}"
+                BorderBrush="{DynamicResource ColorAcento}"
+                BorderThickness="2" 
+                CornerRadius="10" 
+                Margin="656,151,0,0" 
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="⏰ Próximos a vencer" 
-                           Foreground="DarkCyan" 
+                           Foreground="{DynamicResource ColorAcento}"
                            FontSize="16" 
                            FontWeight="Bold" 
                            TextAlignment="Center" 
@@ -266,8 +292,8 @@
         <!-- Tabla de Préstamos -->
                <Border x:Name="BordePrestamos" 
                 Width="700" 
-                Background="White" 
-                BorderBrush="DarkCyan" 
+                Background="{DynamicResource ColorSuperficie}"
+                BorderBrush="{DynamicResource ColorAcento}"
                 BorderThickness="2" 
                 CornerRadius="10" 
                 HorizontalAlignment="Left" 
@@ -285,11 +311,14 @@
                       MinHeight="0"
                       MaxHeight="330"
                       VerticalScrollBarVisibility="Auto"
-                      Background="White">
+                      Background="{DynamicResource ColorSuperficie}"
+                      Foreground="{DynamicResource ColorTexto}"
+                      RowBackground="{DynamicResource ColorSuperficie}"
+                      AlternatingRowBackground="{DynamicResource ColorFondo}">        
 
                 <DataGrid.ColumnHeaderStyle>
                     <Style TargetType="DataGridColumnHeader">
-                        <Setter Property="Background" Value="DarkCyan"/>
+                        <Setter Property="Background" Value="{DynamicResource ColorAcento}"/>
                         <Setter Property="Foreground" Value="White"/>
                         <Setter Property="FontWeight" Value="Bold"/>
                         <Setter Property="FontSize" Value="14"/>
@@ -307,6 +336,9 @@
                         <Setter Property="Padding" Value="10,5"/>
                         <Setter Property="HorizontalContentAlignment" Value="Center"/>
                         <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="Background" Value="{DynamicResource ColorSuperficie}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource ColorAcento}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ColorTexto}"/>
                     </Style>
                 </DataGrid.CellStyle>
 
@@ -357,7 +389,13 @@
             </DataGrid>
         </Border>
 
-        <Label x:Name="lblBienvenida" Content="{Binding Bienvenida}" FontSize="24" FontWeight="Bold" Foreground="DarkCyan" Margin="204,112,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Label x:Name="lblBienvenida" 
+               Content="{Binding Bienvenida}" 
+               FontSize="24" FontWeight="Bold" 
+               Foreground="{DynamicResource ColorAcento}"
+               Margin="204,112,0,0" 
+               HorizontalAlignment="Left" 
+               VerticalAlignment="Top">
             <Label.Effect>
                 <DropShadowEffect/>
             </Label.Effect>

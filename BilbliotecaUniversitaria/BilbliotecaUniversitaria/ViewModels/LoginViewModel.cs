@@ -59,7 +59,7 @@ namespace BibliotecaUniversitaria.ViewModels
                 {
                     int idUsuario = Convert.ToInt32(dr["IdUsuario"]);
                     string nombre = dr["Nombre"].ToString();
-                    string permisos = dr["Permisos"].ToString().Trim(); // Para quitar espacios
+                    string permisos = dr["Permisos"].ToString().Trim(); 
 
                     // Validación del Rol
                     if (permisos == "Administrador")

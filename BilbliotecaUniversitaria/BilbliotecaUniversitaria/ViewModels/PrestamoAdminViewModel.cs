@@ -71,7 +71,7 @@ namespace BibliotecaUniversitaria.ViewModels
             set { _proximosVencer = value; OnPropertyChanged(nameof(ProximosVencer)); }
         }
 
-        // COMANDOS
+        // Comandos
         public ICommand DevolverCommand { get; set; }
         public ICommand RenovarCommand { get; set; }
         public ICommand SalirCommand { get; set; }
@@ -344,7 +344,6 @@ namespace BibliotecaUniversitaria.ViewModels
         private void RecargarPrestamos(object obj)
         {
             CargarDatos(); // Refresca la tabla de préstamos
-            MessageBox.Show("Lista de préstamos actualizada.");
         }
 
         private void Usuarios(object obj)

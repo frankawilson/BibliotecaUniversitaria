@@ -68,5 +68,7 @@
         <sys:String x:Key="TextoPagada">Pagada</sys:String>
         <sys:String x:Key="TextoAcciones">Acciones</sys:String>
         <sys:String x:Key="TextoPagar">💵 Pagar</sys:String>
+
+        <sys:Double x:Key="OpacidadFondo">0.35</sys:Double>
     </Application.Resources>
 </Application>

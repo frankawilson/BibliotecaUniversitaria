@@ -5,10 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BibliotecaUniversitaria"
         mc:Ignorable="d"
-        Title="CatalogoWindow" Height="650" Width="900">
+        Title="Catalogo"
+        Height="650" Width="900"
+        Background="{DynamicResource ColorFondo}"
+        Foreground="{DynamicResource ColorTexto}">
 
-    <Grid x:Name="Main_Window">
-        <Image x:Name="IMG_Backgroud" HorizontalAlignment="Center" Height="646" VerticalAlignment="Center" Width="900" Source="/temple-of-books-6.jpg" Stretch="Fill" StretchDirection="DownOnly" Opacity="0.5"/>
+    <Grid x:Name="Main_Window"
+            Background="{DynamicResource ColorFondo}">
+        <Image x:Name="IMG_Backgroud" 
+               HorizontalAlignment="Center" 
+               Height="646" 
+               VerticalAlignment="Center" 
+               Width="900" 
+               Source="/temple-of-books-6.jpg" 
+               Stretch="Fill" 
+               StretchDirection="DownOnly" Opacity="0.5"/>
 
         <!--Busqueda-->
         <TextBox x:Name="txtBuscar"
@@ -210,17 +221,6 @@
             </Button.Effect>
         </Button>
 
-        <Label x:Name="Sistema"
-               Content="SISTEMA"
-               FontSize="10"
-               Foreground="LightSeaGreen"
-               HorizontalContentAlignment="Left"
-               HorizontalAlignment="Left"
-               Margin="10,463,0,0"
-               VerticalAlignment="Top"
-               Width="106"
-               FontWeight="Bold"/>
-
         <Button x:Name="btnConfiguracion" 
                 Content="{DynamicResource TextoConfiguracion}"
                 Command="{Binding ConfiguracionCommand}"
@@ -260,9 +260,9 @@
 
         <!--Tabla de Libros (mismo formato que dgPrestamos, sin contadores) -->
         <Border x:Name="BordeLibros"
+                Background="{DynamicResource ColorSuperficie}"
+                BorderBrush="{DynamicResource ColorAcento}"
                 Width="700"
-                Background="White"
-                BorderBrush="DarkCyan"
                 BorderThickness="2"
                 CornerRadius="10"
                 HorizontalAlignment="Left"
@@ -270,6 +270,10 @@
                 Margin="180,151,0,0">
             <DataGrid x:Name="dgLibros"
                       ItemsSource="{Binding Libros}"
+                      Background="{DynamicResource ColorSuperficie}"
+                      Foreground="{DynamicResource ColorTexto}"
+                      RowBackground="{DynamicResource ColorSuperficie}"
+                      AlternatingRowBackground="{DynamicResource ColorFondo}"
                       AutoGenerateColumns="False"
                       CanUserAddRows="False"
                       RowHeaderWidth="0"
@@ -280,7 +284,7 @@
 
                 <DataGrid.ColumnHeaderStyle>
                     <Style TargetType="DataGridColumnHeader">
-                        <Setter Property="Background" Value="DarkCyan"/>
+                        <Setter Property="Background" Value="{DynamicResource ColorAcento}"/>
                         <Setter Property="Foreground" Value="White"/>
                         <Setter Property="FontWeight" Value="Bold"/>
                         <Setter Property="FontSize" Value="14"/>
@@ -298,6 +302,9 @@
                         <Setter Property="Padding" Value="10,5"/>
                         <Setter Property="HorizontalContentAlignment" Value="Center"/>
                         <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="Background" Value="{DynamicResource ColorSuperficie}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource ColorAcento}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ColorTexto}"/>
                     </Style>
                 </DataGrid.CellStyle>
 

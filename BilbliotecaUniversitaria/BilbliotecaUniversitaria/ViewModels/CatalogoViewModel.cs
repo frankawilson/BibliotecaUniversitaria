@@ -216,17 +216,17 @@ namespace BibliotecaUniversitaria.ViewModels
                 return;
             }
 
-            // Si es admin, continúa (aquí pones tu código para abrir la ventana)
+            // Si es admin, continúa 
             MessageBox.Show("Abriendo ventana de Usuarios...");
             // var ventana = new UsuariosWindow(); ventana.Show(); CerrarVentana();
         }
 
         private void IrReportes(object obj)
         {
-            // 1. Verificamos el rol
+            // Verificamos el rol
             string rol = _repository.ObtenerRolUsuario(_idUsuarioActual).Trim();
 
-            // 2. Si no es admin, bloqueamos
+            // Si no es admin, no tiene acceso a los reportes
             if (rol != "Administrador")
             {
                 MessageBox.Show("Acceso denegado. Solo los administradores pueden ver los reportes.",
@@ -234,7 +234,7 @@ namespace BibliotecaUniversitaria.ViewModels
                 return;
             }
 
-            // 3. Si es admin, continúa
+            // Si es admin, continúa
             MessageBox.Show("Abriendo ventana de Reportes...");
             // var ventana = new ReportesWindow(); ventana.Show(); CerrarVentana();
         }

@@ -223,17 +223,6 @@
             </Button.Effect>
         </Button>
 
-        <Label x:Name="Sistema"
-       Content="SISTEMA"
-       FontSize="10"
-       Foreground="LightSeaGreen"
-       HorizontalContentAlignment="Left"
-       HorizontalAlignment="Left"
-       Margin="10,463,0,0"
-       VerticalAlignment="Top"
-       Width="106"
-       FontWeight="Bold"/>
-
         <Button x:Name="btnConfiguracion" 
         Content="{DynamicResource TextoConfiguracion}"
         Command="{Binding ConfiguracionCommand}"
@@ -281,22 +270,63 @@
                 HorizontalAlignment="Left" 
                 VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{DynamicResource TextoMultasPendientes}" Foreground="{DynamicResource ColorTexto}" FontSize="14" FontWeight="Bold" TextAlignment="Center" Margin="0,10,0,5"/>
-                <TextBlock Text="{Binding CantidadPendientes}" Foreground="Red" FontSize="32" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Text="{DynamicResource TextoMultasPendientes}" 
+                           Foreground="{DynamicResource ColorAcento}" 
+                           FontSize="14" 
+                           FontWeight="Bold" 
+                           TextAlignment="Center" 
+                           Margin="0,10,0,5"/>
+                <TextBlock Text="{Binding CantidadPendientes}" 
+                           Foreground="Red" 
+                           FontSize="32" 
+                           FontWeight="Bold" 
+                           TextAlignment="Center"/>
             </StackPanel>
         </Border>
 
-        <Border Width="180" Height="100" Background="{DynamicResource ColorSuperficie}" BorderBrush="{DynamicResource ColorAcento}" BorderThickness="2" CornerRadius="10" Margin="450,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Border Width="180" 
+                Height="100" 
+                Background="{DynamicResource ColorSuperficie}" 
+                BorderBrush="{DynamicResource ColorAcento}" 
+                BorderThickness="2" CornerRadius="10" 
+                Margin="450,151,0,0" 
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{DynamicResource TextoTotalPagar}" Foreground="{DynamicResource ColorTexto}" FontSize="14" FontWeight="Bold" TextAlignment="Center" Margin="0,10,0,5"/>
-                <TextBlock Text="{Binding TotalDinero}" Foreground="Red" FontSize="26" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Text="{DynamicResource TextoTotalPagar}" 
+                           Foreground="{DynamicResource ColorAcento}" 
+                           FontSize="14" 
+                           FontWeight="Bold" 
+                           TextAlignment="Center" 
+                           Margin="0,10,0,5"/>
+                <TextBlock Text="{Binding TotalDinero}" 
+                           Foreground="Red" 
+                           FontSize="26" 
+                           FontWeight="Bold" 
+                           TextAlignment="Center"/>
             </StackPanel>
         </Border>
 
-        <Border Width="180" Height="100" Background="{DynamicResource ColorSuperficie}" BorderBrush="{DynamicResource ColorAcento}" BorderThickness="2" CornerRadius="10" Margin="656,151,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Border Width="180" 
+                Height="100" 
+                Background="{DynamicResource ColorSuperficie}" 
+                BorderBrush="{DynamicResource ColorAcento}" 
+                BorderThickness="2" CornerRadius="10" 
+                Margin="656,151,0,0" 
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Top">
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{DynamicResource TextoMultasPagadas}" Foreground="{DynamicResource ColorTexto}" FontSize="14" FontWeight="Bold" TextAlignment="Center" Margin="0,10,0,5"/>
-                <TextBlock Text="{Binding CantidadPagadas}" Foreground="Green" FontSize="32" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Text="{DynamicResource TextoMultasPagadas}" 
+                           Foreground="{DynamicResource ColorAcento}" 
+                           FontSize="14" 
+                           FontWeight="Bold" 
+                           TextAlignment="Center" 
+                           Margin="0,10,0,5"/>
+                <TextBlock Text="{Binding CantidadPagadas}" 
+                           Foreground="Green" 
+                           FontSize="32" 
+                           FontWeight="Bold" 
+                           TextAlignment="Center"/>
             </StackPanel>
         </Border>
 
