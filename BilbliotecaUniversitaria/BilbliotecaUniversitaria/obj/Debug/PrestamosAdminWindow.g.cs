@@ -228,7 +228,7 @@ namespace BibliotecaUniversitaria {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BilbliotecaUniversitaria;component/prestamosadminwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BibliotecaUniversitaria;component/prestamosadminwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\PrestamosAdminWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

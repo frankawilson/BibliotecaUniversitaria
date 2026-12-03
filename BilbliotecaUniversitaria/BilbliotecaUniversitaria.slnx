@@ -1,4 +1,5 @@
 <Solution>
   <Folder Name="/Solution Items/" />
+  <Project Path="BibliotecaUniversitariaInstaller/BibliotecaUniversitariaInstaller.vdproj" Type="Installer" />
   <Project Path="BilbliotecaUniversitaria/BilbliotecaUniversitaria.csproj" Id="056157aa-f872-4beb-986f-2d5df609272e" />
 </Solution>

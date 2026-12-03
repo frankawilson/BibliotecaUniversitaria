@@ -33,52 +33,67 @@ namespace BibliotecaUniversitaria.ViewModels
 
         private void Ingresar(object obj)
         {
-            if (string.IsNullOrWhiteSpace(Usuario) || string.IsNullOrWhiteSpace(Password))
+            try
             {
-                MessageBox.Show("Debe ingresar usuario y contraseña.");
-                return;
-            }
-
-            using (SqlConnection cn = new SqlConnection(conexion))
-            {
-                cn.Open();
-
-                string sql = @"
-                    SELECT IdUsuario, Nombre, Permisos
-                    FROM Usuarios
-                    WHERE Usuario = @usuario
-                    AND Password = @password";
-
-                SqlCommand cmd = new SqlCommand(sql, cn);
-                cmd.Parameters.AddWithValue("@usuario", Usuario);
-                cmd.Parameters.AddWithValue("@password", Password);
-
-                SqlDataReader dr = cmd.ExecuteReader();
-
-                if (dr.Read())
+                if (string.IsNullOrWhiteSpace(Usuario) ||
+                    string.IsNullOrWhiteSpace(Password))
                 {
-                    int idUsuario = Convert.ToInt32(dr["IdUsuario"]);
-                    string nombre = dr["Nombre"].ToString();
-                    string permisos = dr["Permisos"].ToString().Trim(); 
+                    MessageBox.Show("Debe ingresar usuario y contraseña.");
+                    return;
+                }
 
-                    // Validación del Rol
-                    if (permisos == "Administrador")
+                using (SqlConnection cn = new SqlConnection(conexion))
+                {
+                    cn.Open();
+
+                    string sql = @"
+                SELECT IdUsuario, Nombre, Permisos
+                FROM Usuarios
+                WHERE Usuario = @usuario
+                AND Password = @password";
+
+                    SqlCommand cmd = new SqlCommand(sql, cn);
+                    cmd.Parameters.AddWithValue("@usuario", Usuario);
+                    cmd.Parameters.AddWithValue("@password", Password);
+
+                    SqlDataReader dr = cmd.ExecuteReader();
+
+                    if (dr.Read())
                     {
-                        PrestamosAdminWindow ventana = new PrestamosAdminWindow(idUsuario, nombre);
-                        ventana.Show();
+                        int idUsuario = Convert.ToInt32(dr["IdUsuario"]);
+                        string nombre = dr["Nombre"].ToString();
+                        string permisos = dr["Permisos"].ToString().Trim();
+
+                        if (permisos == "Administrador")
+                        {
+                            PrestamosAdminWindow ventana =
+                                new PrestamosAdminWindow(idUsuario, nombre);
+
+                            ventana.Show();
+                        }
+                        else
+                        {
+                            UsuarioPrestamosWindow ventana =
+                                new UsuarioPrestamosWindow(idUsuario, nombre);
+
+                            ventana.Show();
+                        }
+
+                        CerrarLogin();
                     }
                     else
                     {
-                        UsuarioPrestamosWindow ventana = new UsuarioPrestamosWindow(idUsuario, nombre);
-                        ventana.Show();
+                        MessageBox.Show("Usuario o contraseña incorrectos.");
                     }
-
-                    CerrarLogin();
                 }
-                else
-                {
-                    MessageBox.Show("Usuario o contraseña incorrectos.");
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
 

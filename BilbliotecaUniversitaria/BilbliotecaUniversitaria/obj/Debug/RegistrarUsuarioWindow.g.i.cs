@@ -140,7 +140,7 @@ namespace BibliotecaUniversitaria {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BilbliotecaUniversitaria;component/registrarusuariowindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BibliotecaUniversitaria;component/registrarusuariowindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\RegistrarUsuarioWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

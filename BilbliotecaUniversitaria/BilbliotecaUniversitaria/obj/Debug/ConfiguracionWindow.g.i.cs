@@ -51,7 +51,7 @@ namespace BibliotecaUniversitaria {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BilbliotecaUniversitaria;component/configuracionwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BibliotecaUniversitaria;component/configuracionwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\ConfiguracionWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
